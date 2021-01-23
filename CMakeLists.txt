@@ -46,6 +46,7 @@ set(SPLASH_FILE splash.svg)
 set(AUTOPILOT_DIR lomiri_filemanager_app)
 set(CONTENT_HUB_JSON content-hub.json)
 set(MANIFEST_PATH "manifest.json.in" CACHE INTERNAL "Relative path to the manifest file")
+set(URL_DISPATCHER filemanager.url-dispatcher)
 
 # global FILE definitions for stat system call, it works for any sub module
 add_definitions(-D_LARGEFILE_SOURCE)
@@ -108,7 +109,7 @@ if(CLICK_MODE)
          manifest.json.in *.apparmor)
 
     add_custom_target(filemanager_ubports_CLICKFiles ALL SOURCES ${CLICK_FILES})
-    install(FILES ${CMAKE_CURRENT_BINARY_DIR}/manifest.json filemanager.apparmor ${CONTENT_HUB_JSON} DESTINATION ${CMAKE_INSTALL_PREFIX})
+    install(FILES ${CMAKE_CURRENT_BINARY_DIR}/manifest.json filemanager.apparmor ${CONTENT_HUB_JSON} ${URL_DISPATCHER} DESTINATION ${CMAKE_INSTALL_PREFIX})
     get_filename_component(BLD_CONFIGURATION_NAME ${CMAKE_BINARY_DIR} NAME)
 
     install(PROGRAMS lomiri-filemanager-app-migrate.py DESTINATION "${DATA_DIR}")

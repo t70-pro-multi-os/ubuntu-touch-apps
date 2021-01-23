@@ -6,7 +6,8 @@
         "filemanager": {
             "apparmor": "filemanager.apparmor",
             "desktop": "lomiri-filemanager-app.desktop",
-            "content-hub": "content-hub.json"
+            "content-hub": "content-hub.json",
+            "urls" : "@URL_DISPATCHER@"
         }
     },
     "icon": "filemanager.svg",
