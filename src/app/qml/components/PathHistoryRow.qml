@@ -275,7 +275,7 @@ ListView {
 
                 Label {
                     anchors.verticalCenter: parent.verticalCenter
-                    width: visible ? Math.min(implicitWidth, labelMaximumWidth) : 0
+                    width: Math.min(implicitWidth, labelMaximumWidth)
                     textSize: labelTextSize
                     elide: Text.ElideMiddle
                     text: delIcon.visible ? "" : styledItem.name
