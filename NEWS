@@ -1,0 +1,4 @@
+Overview of changes in lomiri-filemanager-app 1.0.4
+
+  - Fix incorrect initialization of PathHistoryRow (@AlTeveDev).
+  - Translation updates.

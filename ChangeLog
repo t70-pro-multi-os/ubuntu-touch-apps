@@ -1,6 +1,97 @@
+2024-01-25 Mike Gabriel
+
+        * Release 1.0.4 (HEAD -> main, tag: 1.0.4)
+
+2024-01-10 Mike Gabriel
+
+        * Merge branch 'cherry-pick-cd5f84b0' into 'main' (3c8d7f42)
+
+2023-08-30 Debian
+
+        * Fix incorrect initialization of PathHistoryRow (0b986722)
+
+2023-12-27 Hosted Weblate
+
+        * Update translation files (c506680a)
+
+2023-12-27 Weblate
+
+        * Added translation using Weblate (Chinese (Simplified)
+          (zh_LATN@pinyin)) (40bbd1d4)
+        * Added translation using Weblate (Tamil (Sri Lanka)) (c3e7ba30)
+        * Added translation using Weblate (German (Walser)) (0a6460e5)
+        * Added translation using Weblate (Meadow Mari) (af7748e7)
+        * Added translation using Weblate (Crimean Tatar) (769fed80)
+        * Added translation using Weblate (Chuvash) (8643e9ee)
+        * Added translation using Weblate (Silesian) (1fd46aa5)
+        * Added translation using Weblate (Latin) (d8c94246)
+        * Added translation using Weblate (Venetian) (55733114)
+        * Added translation using Weblate (Ossetian) (1950e51a)
+        * Added translation using Weblate (Sami (Northern)) (126b150c)
+        * Added translation using Weblate (Greenlandic) (3070885b)
+        * Added translation using Weblate (Assamese) (ce40808e)
+        * Added translation using Weblate (Haitian) (42d16052)
+        * Added translation using Weblate (Cornish) (13077118)
+        * Added translation using Weblate (Frisian) (4549f77d)
+        * Added translation using Weblate (Kashubian) (27a5ba1e)
+        * Added translation using Weblate (Aragonese) (f714e3b2)
+        * Added translation using Weblate (Tibetan) (8a25a092)
+        * Added translation using Weblate (Filipino) (427beeaa)
+        * Added translation using Weblate (Tigrinya) (01a41309)
+        * Added translation using Weblate (Tatar) (ae4ba5f2)
+
+2023-12-26 Weblate
+
+        * Added translation using Weblate (Italian (it_CARES)) (89bc5c22)
+
+2023-11-29 bittin1ddc447d824349b2
+
+        * Translated using Weblate (Swedish) (6141ae98)
+
+2023-12-04 Reza Almanda
+
+        * Translated using Weblate (Indonesian) (b6fdd719)
+
+2023-11-14 NPL
+
+        * Translated using Weblate (Japanese) (306b497e)
+
+2023-10-21 Hosted Weblate
+
+        * Update translation files (52821f48)
+
+2023-10-17 Weblate
+
+        * Added translation using Weblate (Xhosa) (b80d0903)
+        * Added translation using Weblate (Manx) (db4fd4e1)
+        * Added translation using Weblate (Corsican) (edffa50c)
+        * Added translation using Weblate (Chechen) (c00f4b97)
+        * Added translation using Weblate (Wolof) (a8af3d1e)
+        * Added translation using Weblate (Kyrgyz) (ef17f7e9)
+        * Added translation using Weblate (Kurdish) (2e3a703c)
+        * Added translation using Weblate (Sotho (Southern)) (59cde57f)
+        * Added translation using Weblate (Kazakh) (43fd9c74)
+        * Added translation using Weblate (Faroese) (758f925d)
+        * Added translation using Weblate (Nepali) (ce193079)
+        * Added translation using Weblate (Norwegian Nynorsk) (e4cf0eaf)
+        * Added translation using Weblate (Interlingua) (46a85697)
+        * Added translation using Weblate (Swahili) (2c602854)
+        * Added translation using Weblate (Afrikaans) (0621bc46)
+        * Added translation using Weblate (Marathi) (97baafbc)
+        * Added translation using Weblate (Vietnamese) (40c2e8b5)
+        * Added translation using Weblate (Odia) (80713f9c)
+        * Added translation using Weblate (Occitan) (01d735ff)
+        * Added translation using Weblate (Bengali) (762ca623)
+        * Added translation using Weblate (Estonian) (53e2f572)
+        * Added translation using Weblate (Irish) (46913c1f)
+
+2023-10-11 Serhii Horichenko
+
+        * Translated using Weblate (Russian) (848321f3)
+
 2023-10-15 Mike Gabriel
 
-        * Release 1.0.3 (HEAD -> main, tag: v1.0.3)
+        * Release 1.0.3 (770de5d2) (tag: v1.0.3)
 
 2023-08-21 NPL
 

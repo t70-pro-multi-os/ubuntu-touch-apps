@@ -1,3 +1,10 @@
+lomiri-filemanager-app (1.0.4) unstable; urgency=medium
+
+  * Upstream-provided Debian package for lomiri-filemanager-app. See
+    upstream ChangeLog for recent changes.
+
+ -- UBports developers <developers@ubports.com>  Thu, 25 Jan 2024 16:00:36 +0100
+
 lomiri-filemanager-app (1.0.3) unstable; urgency=medium
 
   * Upstream-provided Debian package for lomiri-filemanager-app. See
