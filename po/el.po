@@ -8,21 +8,21 @@ msgstr ""
 "Project-Id-Version: ubuntu-filemanager-app\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2022-10-07 09:00+0000\n"
-"PO-Revision-Date: 2020-10-29 01:02+0000\n"
-"Last-Translator: George Kitsopoulos <gkitsopoulos@tutanota.com>\n"
-"Language-Team: Greek <https://translate.ubports.com/projects/ubports/"
-"filemanager-app/el/>\n"
+"PO-Revision-Date: 2024-03-11 08:26+0000\n"
+"Last-Translator: Giannis Vassilopoulos <jv23040320@gmail.com>\n"
+"Language-Team: Greek <https://hosted.weblate.org/projects/lomiri/"
+"lomiri-filemanager-app/el/>\n"
 "Language: el\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 3.11.3\n"
+"X-Generator: Weblate 5.5-dev\n"
 "X-Launchpad-Export-Date: 2017-04-08 06:04+0000\n"
 
 #: lomiri-filemanager-app.desktop.in:7
 msgid "/usr/share/lomiri-filemanager-app/filemanager.svg"
-msgstr ""
+msgstr "/usr/share/lomiri-filemanager-app/filemanager.svg"
 
 #: lomiri-filemanager-app.desktop.in:8
 msgid "File Manager"
@@ -103,10 +103,8 @@ msgid "New Item"
 msgstr "Νέο Αντικείμενο"
 
 #: src/app/qml/actions/OpenAdvanced.qml:6
-#, fuzzy
-#| msgid "Open with"
 msgid "Open with..."
-msgstr "Άνοιγμα με"
+msgstr "Άνοιγμα με..."
 
 #: src/app/qml/actions/PlacesBookmarks.qml:6 src/app/qml/ui/PlacesPage.qml:16
 msgid "Places"
@@ -124,7 +122,7 @@ msgstr "Μετονομασία"
 
 #: src/app/qml/actions/Search.qml:6
 msgid "Search"
-msgstr ""
+msgstr "Εύρεση"
 
 #: src/app/qml/actions/Select.qml:6
 msgid "Select"
@@ -152,7 +150,7 @@ msgstr "Άνοιγμα σε νέα καρτέλα"
 
 #: src/app/qml/actions/Terminal.qml:5
 msgid "Open Terminal Here"
-msgstr ""
+msgstr "Άνοιγμα Τερματικού εδώ"
 
 #: src/app/qml/actions/UnlockFullAccess.qml:6
 msgid "Unlock"
@@ -216,12 +214,11 @@ msgstr "Πιστοποίηση"
 
 #: src/app/qml/backend/FolderListModel.qml:122 src/app/qml/filemanager.qml:185
 #: src/app/qml/filemanager.qml:188
-#, fuzzy, qt-format
-#| msgid "%1 file"
+#, qt-format
 msgid "%1 file"
 msgid_plural "%1 files"
 msgstr[0] "%1 αρχείο"
-msgstr[1] "%1 αρχείο"
+msgstr[1] "%1 αρχεία"
 
 #: src/app/qml/backend/FolderListModel.qml:133
 msgid "Folder"
@@ -282,20 +279,18 @@ msgid "Create file"
 msgstr "Δημιουργία αρχείου"
 
 #: src/app/qml/dialogs/CreateItemDialog.qml:34
-#, fuzzy, qt-format
-#| msgid "Create file"
+#, qt-format
 msgid "Created file '%1'"
-msgstr "Δημιουργία αρχείου"
+msgstr "Δημιουργημένο αρχείο \"%1\""
 
 #: src/app/qml/dialogs/CreateItemDialog.qml:46
 msgid "Create Folder"
 msgstr "Δημιουργία φακέλου"
 
 #: src/app/qml/dialogs/CreateItemDialog.qml:53
-#, fuzzy, qt-format
-#| msgid "Create Folder"
+#, qt-format
 msgid "Created folder '%1'"
-msgstr "Δημιουργία φακέλου"
+msgstr "Δημιουργημένος φάκελος \"%1\""
 
 #: src/app/qml/dialogs/ExtractingDialog.qml:23
 #, qt-format
@@ -382,27 +377,28 @@ msgstr "Προεπισκόπηση"
 
 #: src/app/qml/filemanager.qml:185
 msgid "successfully saved: "
-msgstr ""
+msgstr "αποθηκεύτηκε επιτυχώς: "
 
 #: src/app/qml/filemanager.qml:188
 msgid "failed to save: "
-msgstr ""
+msgstr "αποτυχία αποθήκευσης: "
 
 #: src/app/qml/filemanager.qml:190
-#, fuzzy, qt-format
-#| msgid "Saved to: %1"
+#, qt-format
 msgid "into: %1"
-msgstr "Αποθήκευση σε: %1"
+msgstr "στο: %1"
 
 #: src/app/qml/filemanager.qml:194
 msgid ""
 "Warning: Content-Hub does not overwrite existing files. The following were "
 "detected:"
 msgstr ""
+"Προειδοποίηση: Το Content-Hub δεν επισκιάζει τα υπάρχοντα αρχεία. Τα "
+"ακόλουθα εντοπίστηκαν:"
 
 #: src/app/qml/filemanager.qml:205
 msgid "Import Results"
-msgstr ""
+msgstr "Εισαγωγή αποτελεσμάτων"
 
 #: src/app/qml/ui/FileDetailsPopover.qml:34
 msgid "Readable"
@@ -438,7 +434,7 @@ msgstr "Δικαιώματα:"
 
 #: src/app/qml/ui/FileDetailsPopover.qml:184
 msgid "Close"
-msgstr ""
+msgstr "Κλείσιμο"
 
 #: src/app/qml/ui/FolderListPage.qml:249 src/app/qml/ui/FolderListPage.qml:304
 msgid "Restricted access"
@@ -477,52 +473,46 @@ msgstr[1] "%1 αντικείμενα"
 #: src/app/qml/ui/FolderListPageDefaultHeader.qml:41
 #: src/app/qml/ui/FolderListPagePickModeHeader.qml:46
 msgid "Search Results"
-msgstr ""
+msgstr "Αποτελέσματα Αναζήτησης"
 
 #: src/app/qml/ui/FolderListPageDefaultHeader.qml:68
 #: src/app/qml/ui/FolderListPagePickModeHeader.qml:73
 msgid "Search..."
-msgstr ""
+msgstr "Αναζήτηση..."
 
 #: src/app/qml/ui/FolderListPageDefaultHeader.qml:118
 #: src/app/qml/ui/FolderListPagePickModeHeader.qml:125
-#, fuzzy
-#| msgid "Contents:"
 msgid "File Contents"
-msgstr "Περιεχόμενα:"
+msgstr "Περιεχόμενο αρχείων"
 
 #: src/app/qml/ui/FolderListPageDefaultHeader.qml:134
 #: src/app/qml/ui/FolderListPagePickModeHeader.qml:141
 msgid "Recursive"
-msgstr ""
+msgstr "Αναδρομικό"
 
 #: src/app/qml/ui/FolderListPageDefaultHeader.qml:135
 #: src/app/qml/ui/FolderListPagePickModeHeader.qml:142
 msgid "Note: Slow in large directories"
-msgstr ""
+msgstr "Σημείωση: Αργά σε μεγάλους καταλόγους"
 
 #: src/app/qml/ui/FolderListPageDefaultHeader.qml:208
-#, fuzzy
-#| msgid "Clear clipboard"
 msgid "Cleared clipboard"
-msgstr "Καθαρισμός προχείρου"
+msgstr "Τα περιεχόμενα του προχείρου διαγράφτηκαν"
 
 #: src/app/qml/ui/FolderListPageDefaultHeader.qml:217
 msgid "Paste files"
 msgstr "Επικόλληση αρχείων"
 
 #: src/app/qml/ui/FolderListPageDefaultHeader.qml:219
-#, fuzzy
-#| msgid "Paste files"
 msgid "Pasted item"
 msgid_plural "Pasted items"
-msgstr[0] "Επικόλληση αρχείων"
+msgstr[0] "Επικόλληση αρχείου"
 msgstr[1] "Επικόλληση αρχείων"
 
 #: src/app/qml/ui/FolderListPageDefaultHeader.qml:230
 #, qt-format
 msgid "Added '%1' to Places"
-msgstr ""
+msgstr "Προστέθηκε το '%1' στο Places"
 
 #: src/app/qml/ui/FolderListPagePickModeHeader.qml:33
 msgid "Save here"
@@ -531,7 +521,7 @@ msgstr "Αποθήκευση εδώ"
 #: src/app/qml/ui/FolderListPagePickModeHeader.qml:35
 #, qt-format
 msgid "Select files (%1 selected)"
-msgstr ""
+msgstr "Επιλογή αρχείων (%1 επιλεγμένο/-α)"
 
 #: src/app/qml/ui/FolderListPageSelectionHeader.qml:36
 #, qt-format
@@ -559,10 +549,8 @@ msgid "Show Hidden Files"
 msgstr "Προβολή κρυφών αρχείων"
 
 #: src/app/qml/ui/ViewPopover.qml:42
-#, fuzzy
-#| msgid "File operation"
 msgid "Default open action"
-msgstr "Λειτουργία αρχείου"
+msgstr "Προεπιλεγμένη εφαρμογή για το άνοιγμα του αρχείου"
 
 #: src/app/qml/ui/ViewPopover.qml:55
 msgid "View As"
@@ -626,7 +614,7 @@ msgstr "Θέμα"
 
 #: src/app/qml/ui/ViewPopover.qml:94
 msgid "System"
-msgstr ""
+msgstr "Σύστημα"
 
 #: src/app/qml/ui/ViewPopover.qml:94
 msgid "Light"
