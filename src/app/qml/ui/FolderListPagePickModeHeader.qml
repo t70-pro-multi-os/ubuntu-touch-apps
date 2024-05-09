@@ -187,6 +187,7 @@ PageHeader {
                 onTriggered: {
                     console.log("FileSelector cancelled")
                     cancelFileSelector()
+                    selectionManager.clear()
                 }
             },
 
