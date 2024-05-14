@@ -105,6 +105,7 @@ MainView {
 
     function exitFileSelectorMode() {
         isContentHub = false
+        importMode = true
         pageStack.pop()
     }
 
