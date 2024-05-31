@@ -223,6 +223,7 @@ MainView {
 
     Component.onCompleted:  {
         i18n.domain = "lomiri-filemanager-app";
+        i18n.bindtextdomain("lomiri-filemanager-app", i18nDirectory)
         pageStack.push(Qt.resolvedUrl("ui/FolderListPage.qml"))
     }
 }
