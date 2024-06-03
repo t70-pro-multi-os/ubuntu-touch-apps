@@ -222,7 +222,7 @@ MainView {
     }
 
     Component.onCompleted:  {
-        i18n.domain = "lomiri-calculator-app";
+        i18n.domain = "lomiri-filemanager-app";
         pageStack.push(Qt.resolvedUrl("ui/FolderListPage.qml"))
     }
 }
