@@ -2,7 +2,8 @@ cmake_minimum_required(VERSION 3.5)
 project(lomiri-filemanager-app VERSION 1.0.4 LANGUAGES CXX)
 
 set(CMAKE_AUTOMOC ON)
-set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -std=c++11 -fno-permissive -pedantic -Wall -Wextra -fPIC")
+set(CMAKE_CXX_STANDARD 11)
+add_compile_options(-fno-permissive -pedantic -Wall -Wextra -fPIC)
 
 find_package(Gettext REQUIRED)
 
