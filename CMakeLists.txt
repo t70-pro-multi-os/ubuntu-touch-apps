@@ -15,6 +15,26 @@ find_package(Qt5Qml REQUIRED)
 find_package(Qt5Quick REQUIRED)
 find_package(Qt5Widgets REQUIRED)
 
+find_package(PkgConfig)
+if(${PkgConfig_FOUND})
+    pkg_check_modules(SAMBA smbclient)
+endif(${PkgConfig_FOUND})
+if(NOT "${SAMBA_FOUND}")
+    find_path(SAMBA_INCLUDE_DIRS
+              NAMES libsmbclient.h
+              HINTS /usr/include/smbclient /usr/include/samba /usr/include/samba-3.0 /usr/include/samba-4.0
+              )
+    find_library(SAMBA_LIBRARIES NAMES smbclient)
+    message(STATUS "samba include=${SAMBA_INCLUDE_DIRS}")
+    message(STATUS "samba lib=${SAMBA_LIBRARIES}")
+
+    if(SAMBA_INCLUDE_DIRS AND SAMBA_LIBRARIES)
+       message(STATUS "Found samba: include=${SAMBA_INCLUDE_DIRS}  library=${SAMBA_LIBRARIES}")
+    else(SAMBA_INCLUDE_DIRS AND SAMBA_LIBRARIES)
+       message(FATAL_ERROR "Could not find Samba libsmbclient")
+    endif(SAMBA_INCLUDE_DIRS AND SAMBA_LIBRARIES)
+endif()
+
 # Standard install paths
 include(GNUInstallDirs)
 
