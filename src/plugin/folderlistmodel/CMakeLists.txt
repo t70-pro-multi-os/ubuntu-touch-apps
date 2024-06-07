@@ -103,7 +103,7 @@ add_library(folderlistmodel MODULE
     ${folderlistmodel_SRCS}
 )
 
-qt5_use_modules(folderlistmodel Gui Qml Quick Widgets)
+target_link_libraries(folderlistmodel Qt5::Gui Qt5::Qml Qt5::Quick Qt5::Widgets)
 
 ## samba requires libsmbclient
 find_path(SAMBA_INCLUDE_DIR 
