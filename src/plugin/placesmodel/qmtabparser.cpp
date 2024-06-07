@@ -24,6 +24,8 @@
 #include <QFileInfo>
 #include <QStringList>
 
+#include <paths.h>
+
 class MtabFileGuard
 {
     FILE *mtabFile;
