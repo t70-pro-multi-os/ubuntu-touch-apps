@@ -9,7 +9,11 @@ set(filemanager_SRCS
     ${QML_SRCS}
 )
 
+configure_file(config.h.in ${CMAKE_CURRENT_BINARY_DIR}/config.h @ONLY)
+
 add_executable(lomiri-filemanager-app ${filemanager_SRCS})
+
+target_include_directories(lomiri-filemanager-app PRIVATE ${CMAKE_CURRENT_BINARY_DIR})
 
 qt5_use_modules(lomiri-filemanager-app Gui Qml Quick)
 target_link_libraries(lomiri-filemanager-app stdc++)

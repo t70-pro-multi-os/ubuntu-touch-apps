@@ -33,6 +33,7 @@
 #include "patharrowbackground.h"
 
 // Utils
+#include "config.h"
 #include "fmutils.h"
 
 int main(int argc, char *argv[])
@@ -127,6 +128,8 @@ int main(int argc, char *argv[])
         // Default to tablet size on X11
         view.engine()->rootContext()->setContextProperty("tablet", QVariant(true));
     }
+
+    view.engine()->rootContext()->setContextProperty("i18nDirectory", I18nDirectory());
 
     view.engine()->setImportPathList(importPathList);
 
