@@ -99,8 +99,9 @@ MainView {
             importFiles(fileSelector.activeTransfer, fileUrls[0])
         } else {
             exportFiles(fileSelector.activeTransfer, fileUrls)
-            exitFileSelectorMode()
         }
+
+        exitFileSelectorMode()
     }
 
     function exitFileSelectorMode() {
