@@ -79,25 +79,16 @@ MainView {
 
     function openFileSelector(selectFolderMode) {
 
-        var currentItem = pageStack.currentPage
-        if (currentItem && currentItem.objectName === "folderListPage") {
-
-            currentItem.fileSelectorMode = !selectFolderMode
-            currentItem.folderSelectorMode = selectFolderMode
-
-            fileSelector.fileSelectorComponent = currentItem
-        } else {
-            var props = {
-                fileSelectorMode: !selectFolderMode,
-                folderSelectorMode: selectFolderMode
-            }
-            fileSelector.fileSelectorComponent = pageStack.push(Qt.resolvedUrl("./ui/FolderListPage.qml"), props)
+        var props = {
+            fileSelectorMode: !selectFolderMode,
+            folderSelectorMode: selectFolderMode
         }
+        fileSelector.fileSelectorComponent = pageStack.push(Qt.resolvedUrl("./ui/FolderListPage.qml"), props)
     }
 
     function cancelFileSelector() {
         console.log("Cancel file selector")
-        pageStack.pop()
+        exitFileSelectorMode()
         fileSelector.fileSelectorComponent = null
         fileSelector.activeTransfer.state = ContentTransfer.Aborted
     }
@@ -109,6 +100,14 @@ MainView {
         } else {
             exportFiles(fileSelector.activeTransfer, fileUrls)
         }
+
+        exitFileSelectorMode()
+    }
+
+    function exitFileSelectorMode() {
+        isContentHub = false
+        importMode = true
+        pageStack.pop()
     }
 
     function openLocalFile(filePath, share) {
