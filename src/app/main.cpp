@@ -67,7 +67,7 @@ int main(int argc, char *argv[])
     // Desktop doesn't have yet Unity8 and so no unity greeter either. Consequently it doesn't
     // also have any "PIN code" or "Password" extra authentication. Don't require any extra
     // authentication there by default
-    if (qgetenv("QT_QPA_PLATFORM") != "ubuntumirclient") {
+    if (!qgetenv("QT_QPA_PLATFORM").contains(QByteArrayLiteral("ubuntumirclient"))) {
         qDebug() << Q_FUNC_INFO << "Running on non-MIR desktop, not requiring authentication by default";
         view.engine()->rootContext()->setContextProperty("noAuthentication", QVariant(true));
     } else {
