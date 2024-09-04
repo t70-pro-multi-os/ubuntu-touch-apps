@@ -220,9 +220,47 @@ MainView {
         })
     }
 
+    function getUrl(args) {
+        for (var i = 0; i < args.length; i++) {
+            var url = args[i]
+            if (url.startsWith("file://")) {
+                // any fileName specified ?
+                const file = url.replace(/^.*[\\\/]/, '');
+                if (file.indexOf('.') > 0) {
+                    return url.substring(0, url.lastIndexOf("/"));
+                } else {
+                    return url
+                }
+            }
+        }
+
+        return undefined
+    }
+
+    Connections {
+        target: UriHandler
+        onOpened: {
+            console.log('Open from UriHandler')
+            const url = getUrl(uris)
+            if (url) {
+                console.log("forwarding URL: " + url);
+                pageStack.currentPage.folderModel.goTo(url)
+            }
+        }
+    }
+
     Component.onCompleted:  {
         i18n.domain = "lomiri-filemanager-app";
         i18n.bindtextdomain("lomiri-filemanager-app", i18nDirectory)
-        pageStack.push(Qt.resolvedUrl("ui/FolderListPage.qml"))
+
+        let path = ""
+        if (Qt.application.arguments.length > 0) {
+            const url = getUrl(Qt.application.arguments)
+            if (url) {
+                path = url
+            }
+        }
+
+        pageStack.push(Qt.resolvedUrl("ui/FolderListPage.qml"), { location: path })
     }
 }

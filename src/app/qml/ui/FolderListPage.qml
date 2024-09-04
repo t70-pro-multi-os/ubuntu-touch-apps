@@ -35,6 +35,7 @@ SidebarPageLayout {
     objectName: "folderListPage"
 
     property alias folderModel: pageModel
+    property string location: ""
     property bool fileSelectorMode: false
     property bool folderSelectorMode: false
     property string tooltipMsg: ""
@@ -42,7 +43,7 @@ SidebarPageLayout {
     Backend.FolderListModel {
         id: pageModel
         primSelItem: ""
-        path: places.locationHome
+        path: location.length > 0 ? location : places.locationHome
 
         model.onlyAllowedPaths: !mainView.fullAccessGranted
         model.onNeedsAuthentication: {
