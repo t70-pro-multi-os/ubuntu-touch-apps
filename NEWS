@@ -1,3 +1,7 @@
+Overview of changes in lomiri-filemanager-app 1.1.1
+
+  - .gitlab-ci.yml: Use UBports GitLab runner.
+
 Overview of changes in lomiri-filemanager-app 1.1.0
 
   - Snap support: Change QT_QPA_PLATFORM environment variable check to

@@ -1,6 +1,8 @@
 2024-09-11 Mike Gabriel
 
-        * Release 1.1.0 (HEAD -> main, tag: v1.1.0)
+        * Release 1.1.1 (HEAD -> main, tag: v1.1.1)
+        * .gitlab-ci.yml: Use UBports GitLab runner. (7e812dfe)
+        * Release 1.1.0 (e427881f) (tag: v1.1.0)
 
 2024-09-04 Mike Gabriel
 
