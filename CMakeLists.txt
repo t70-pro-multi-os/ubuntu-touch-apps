@@ -126,6 +126,8 @@ else(CLICK_MODE)
     set(DESKTOP_DIR ${CMAKE_INSTALL_DATADIR}/applications)
 
     install(PROGRAMS lomiri-filemanager-app-migrate.py DESTINATION "${CMAKE_INSTALL_PREFIX}/${DATA_DIR}")
+    install(FILES ${CONTENT_HUB_JSON} DESTINATION "${CMAKE_INSTALL_DATADIR}/lomiri-content-hub/peers" RENAME lomiri-filemanager-app)
+    install(FILES ${URL_DISPATCHER} DESTINATION "${CMAKE_INSTALL_DATADIR}/lomiri-url-dispatcher/urls" RENAME lomiri-filemanager-app.url-dispatcher)
 endif(CLICK_MODE)
 
 file(GLOB SRC_FILES
