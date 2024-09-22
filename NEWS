@@ -1,3 +1,11 @@
+Overview of changes in lomiri-filemanager-app 1.1.2
+
+  - CMakeLists.txt: Let desktop icon be found via lookup in non-click
+    mode.
+  - CMakeLists.txt: Also install content-hub & url-dispatcher files in
+    non-click mode.
+  - .gitlab-ci.yml: use shared runner if run outside our namespace.
+
 Overview of changes in lomiri-filemanager-app 1.1.1
 
   - .gitlab-ci.yml: Use UBports GitLab runner.

@@ -1,6 +1,23 @@
+2024-09-22 Mike Gabriel
+
+        * Release 1.1.2 (HEAD -> main, tag: v1.1.2)
+        * Merge branch 'fix/nonclickInstalls' into 'main' (984a513f)
+
+2024-09-12 OPNA2608
+
+        * CMakeLists.txt: Let desktop icon be found via lookup in non-click
+          mode (942ff7b5)
+        * CMakeLists.txt: Also install content-hub & url-dispatcher files in
+          non-click mode (c6ac5fa4)
+
+2024-09-21 Mike Gabriel
+
+        * .gitlab-ci.yml: use shared runner if run outside our namespace.
+          (50e2dffb)
+
 2024-09-11 Mike Gabriel
 
-        * Release 1.1.1 (HEAD -> main, tag: v1.1.1)
+        * Release 1.1.1 (978838ba) (tag: v1.1.1)
         * .gitlab-ci.yml: Use UBports GitLab runner. (7e812dfe)
         * Release 1.1.0 (e427881f) (tag: v1.1.0)
 
