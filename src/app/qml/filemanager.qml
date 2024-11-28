@@ -162,9 +162,15 @@ MainView {
 
     Connections {
         target: ContentHub
-        onExportRequested: startTransfer(transfer, false)
-        onImportRequested: startTransfer(transfer, true)
-        onShareRequested: startTransfer(transfer, true)
+        function onExportRequested(transfer) {
+            startTransfer(transfer, false)
+        }
+        function onImportRequested(transfer) {
+            startTransfer(transfer, true)
+        }
+        function onShareRequested(transfer) {
+            startTransfer(transfer, true)
+        }
     }
 
     PageStack {
@@ -239,7 +245,7 @@ MainView {
 
     Connections {
         target: UriHandler
-        onOpened: {
+        function onOpened(uris) {
             console.log('Open from UriHandler')
             const url = getUrl(uris)
             if (url) {
