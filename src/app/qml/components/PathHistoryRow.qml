@@ -165,7 +165,9 @@ ListView {
     Component.onCompleted: internal.updateModel()
     Connections {
         target: folderModel
-        onPathChanged: internal.updateModel()
+        function onPathChanged(newPath) {
+            internal.updateModel()
+        }
     }
 
     /*

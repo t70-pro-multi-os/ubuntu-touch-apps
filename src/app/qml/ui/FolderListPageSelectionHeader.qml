@@ -22,10 +22,10 @@ PageHeader {
     property var openDefault
 
     property var __delegateActions: Views.FolderDelegateActions {
-        folderListPage: folderModel
-        folderModel: folderPage.folderModel
-        fileOperationDialog: fileOperationDialog
-        openDefault: openDefault
+        folderListPage: rootItem.folderModel
+        folderModel: rootItem.folderPage.folderModel
+        fileOperationDialog: rootItem.fileOperationDialog
+        openDefault: rootItem.openDefault
     }
 
     title: FmUtils.basename(folderModel.path)

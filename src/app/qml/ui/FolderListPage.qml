@@ -318,7 +318,7 @@ SidebarPageLayout {
         // Errors from model
         Connections {
             target: pageModel.model
-            onError: {
+            function onError(errorTitle, errorMessage) {
                 console.log("FolderListModel Error Title/Description", errorTitle, errorMessage)
                 error(i18n.tr("File operation error"), errorTitle + ": " + errorMessage)
             }

@@ -163,6 +163,7 @@ DirModel::DirModel(QObject *parent)
     // Connect signals for 'count' property
     connect(this, &DirModel::awaitingResultsChanged, this, &DirModel::countChanged);
     connect(this, &DirModel::rowsRemoved, this, &DirModel::countChanged);
+    connect(this, &DirModel::rowsInserted, this, &DirModel::countChanged);
 
     setCompareAndReorder();
 
