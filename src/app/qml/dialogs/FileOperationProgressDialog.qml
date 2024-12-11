@@ -51,7 +51,7 @@ Dialog {
 
     Connections {
         target: model
-        function onProgress(curItem, totalItems, percent) {
+        onProgress: {
             // curItem == 0 && percent == 0 means the Action has just been created, check getProgressCounter() before
             if (curItem == 0 && percent == 0) {
                 console.log("Creating dialog:", model.getProgressCounter())
@@ -79,7 +79,7 @@ Dialog {
     // Errors from model
     Connections {
         target: model
-        function onError(errorTitle, errorMessage) {
+        onError: {
             PopupUtils.close(root)
         }
     }
