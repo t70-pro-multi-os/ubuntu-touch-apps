@@ -133,7 +133,7 @@ protected:
     QSharedDataPointer<DirItemInfoPrivate> d_ptr;
 };
 
-typedef QVector<DirItemInfo> DirItemInfoList;
+using DirItemInfoList = QVector<DirItemInfo>;
 
 Q_DECLARE_SHARED(DirItemInfo)
 Q_DECLARE_METATYPE(DirItemInfo)
@@ -262,6 +262,6 @@ private:
 
 Q_DECLARE_METATYPE(ActionPaths)
 
-typedef QList<ActionPaths>       ActionPathList;
+using ActionPathList = QList<ActionPaths>;
 
 #endif // DIRITEMINFO_H
