@@ -75,8 +75,8 @@ void DiskLocation::startExternalFsWatcher()
         m_extWatcher = new ExternalFSWatcher(this);
         m_extWatcher->setIntervalToNotifyChanges(EX_FS_WATCHER_TIMER_INTERVAL);
 
-        connect(m_extWatcher, SIGNAL(pathModified(QString)),
-                this,         SIGNAL(extWatcherPathChanged(QString)));
+        connect(m_extWatcher, &ExternalFSWatcher::pathModified,
+                this,         &Location::extWatcherPathChanged);
     }
 
     if (m_extWatcher && m_info) {
@@ -120,17 +120,17 @@ void DiskLocation::fetchExternalChanges(const QString &path, const DirItemInfoLi
 
 void DiskLocation::addExternalFsWorkerRequest(ExternalFileSystemChangesWorker *extFsWorker)
 {
-    connect(extFsWorker,    SIGNAL(added(DirItemInfo)),
-            this,           SIGNAL(extWatcherItemAdded(DirItemInfo)));
+    connect(extFsWorker,    &ExternalFileSystemChangesWorker::added,
+            this,           &Location::extWatcherItemAdded);
 
-    connect(extFsWorker,    SIGNAL(removed(DirItemInfo)),
-            this,           SIGNAL(extWatcherItemRemoved(DirItemInfo)));
+    connect(extFsWorker,    &ExternalFileSystemChangesWorker::removed,
+            this,           &Location::extWatcherItemRemoved);
 
-    connect(extFsWorker,    SIGNAL(changed(DirItemInfo)),
-            this,           SIGNAL(extWatcherItemChanged(DirItemInfo)));
+    connect(extFsWorker,    &ExternalFileSystemChangesWorker::changed,
+            this,           &Location::extWatcherItemChanged);
 
-    connect(extFsWorker,    SIGNAL(finished(int)),
-            this,           SIGNAL(extWatcherChangesFetched(int)));
+    connect(extFsWorker,    &ExternalFileSystemChangesWorker::finished,
+            this,           &Location::extWatcherChangesFetched);
 
     workerThread()->addRequest(extFsWorker);
 }
