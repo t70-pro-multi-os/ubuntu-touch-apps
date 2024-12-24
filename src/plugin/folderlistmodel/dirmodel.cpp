@@ -1649,6 +1649,7 @@ bool DirModel::getEnabledExternalFSWatcher() const
  */
 void DirModel::setEnabledExternalFSWatcher(bool enable)
 {
+    mExtFSWatcher = enable;
     emit enabledExternalFSWatcherChanged(enable);
 }
 
