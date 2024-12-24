@@ -44,12 +44,12 @@ class DiskLocation : public Location
 {
     Q_OBJECT
 public:
-    explicit DiskLocation(int type, QObject *parent = 0);
+    explicit DiskLocation(int type, QObject *parent = nullptr);
     virtual ~DiskLocation();
 
     ExternalFSWatcher *getExternalFSWatcher() const;
 
-    virtual void fetchExternalChanges(const QString &urlPath, const DirItemInfoList &list, QDir::Filters dirFilter) ;
+    virtual void fetchExternalChanges(const QString &urlPath, const DirItemInfoList &list, QDir::Filters dirFilter);
 
     virtual void startExternalFsWatcher();
     virtual void stopExternalFsWatcher();
@@ -80,7 +80,7 @@ protected slots:
     void onItemsFetched();
 
 protected:
-    ExternalFSWatcher *m_extWatcher ;
+    ExternalFSWatcher *m_extWatcher;
 
 };
 

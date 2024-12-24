@@ -44,7 +44,7 @@
 
 DiskLocation::DiskLocation(int type, QObject *parent)
     : Location(type, parent)
-    , m_extWatcher(0)
+    , m_extWatcher(nullptr)
 {
 }
 
@@ -61,7 +61,7 @@ void DiskLocation::stopExternalFsWatcher()
     if (m_extWatcher) {
         DEBUG_WATCHER();
         delete m_extWatcher;
-        m_extWatcher = 0;
+        m_extWatcher = nullptr;
     }
 }
 
@@ -70,7 +70,7 @@ void DiskLocation::stopExternalFsWatcher()
  */
 void DiskLocation::startExternalFsWatcher()
 {
-    if (m_extWatcher == 0) {
+    if (m_extWatcher == nullptr) {
         DEBUG_WATCHER();
         m_extWatcher = new ExternalFSWatcher(this);
         m_extWatcher->setIntervalToNotifyChanges(EX_FS_WATCHER_TIMER_INTERVAL);
