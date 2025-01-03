@@ -32,18 +32,18 @@
 class SmbPlacesThread : public QThread
 {
 public:
-  SmbPlacesThread(QObject *parent = 0): QThread(parent)
-  {}
-  inline QStringList getShareList() { return shares; }
+    SmbPlacesThread(QObject *parent = 0): QThread(parent)
+    {}
+    inline QStringList getShareList() { return shares; }
 protected:
-   virtual void run()
-   {
-      SmbUtil  smb;
-      shares  = smb.lisShares();
-   }
+    virtual void run()
+    {
+        SmbUtil  smb;
+        shares  = smb.lisShares();
+    }
 
 private:
-   QStringList shares;
+    QStringList shares;
 };
 
 
@@ -55,7 +55,7 @@ private:
  */
 SmbPlaces::SmbPlaces(QObject *parent) :
     QObject(parent)
-   ,m_thread(0)
+    ,m_thread(0)
 {
 
 }
@@ -97,13 +97,13 @@ void SmbPlaces::listPlacesAsync()
 {
     if (m_thread == 0)
     {
-       m_thread = new SmbPlacesThread(this);
-       connect(m_thread, &SmbPlacesThread::finished,
-               this, &SmbPlaces::onSmbPlacesThreadFinished);
+        m_thread = new SmbPlacesThread(this);
+        connect(m_thread, &SmbPlacesThread::finished,
+                this, &SmbPlaces::onSmbPlacesThreadFinished);
     }
     if (!m_thread->isRunning())
     {
-      m_thread->start();
+        m_thread->start();
     }
 }
 
@@ -127,8 +127,8 @@ QStringList SmbPlaces::gePlaces() const
  */
 void SmbPlaces::onSmbPlacesThreadFinished()
 {
-   m_sharesList = m_thread->getShareList();
-   m_thread->deleteLater();
-   m_thread = 0;
-   emit sharesList(m_sharesList);
+    m_sharesList = m_thread->getShareList();
+    m_thread->deleteLater();
+    m_thread = 0;
+    emit sharesList(m_sharesList);
 }
