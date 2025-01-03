@@ -720,7 +720,7 @@ void DirModel::onItemsAdded(const DirItemInfoList &newFiles)
         addItem(fi);
     }
 
-    Q_EMIT countChanged();
+    emit countChanged();
 }
 
 void DirModel::rm(const QStringList &paths)
