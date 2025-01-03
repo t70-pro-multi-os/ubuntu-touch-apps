@@ -12,7 +12,7 @@ class PathArrowBackground : public QQuickPaintedItem
 public:
     PathArrowBackground(QQuickItem *parent = 0);
 
-Q_SIGNALS:
+signals:
     void colorChanged();
     void arrowWidthChanged();
 

@@ -378,13 +378,13 @@ QStringList DirModelMimeData::makeFullPath(const QStringList &files, const QStri
 
 Clipboard::Clipboard(QObject *parent):
     QObject(parent)
-    , m_mimeData ( new DirModelMimeData() )
+    , m_mimeData (new DirModelMimeData())
     , m_clipboardModifiedByOther(false)
 {
     QClipboard *clipboard = QApplication::clipboard();
 
-    connect(clipboard, SIGNAL(dataChanged()), this,    SIGNAL(clipboardChanged()));
-    connect(clipboard, SIGNAL(dataChanged()), this,    SLOT(onClipboardChanged()));
+    connect(clipboard, &QClipboard::dataChanged, this, &Clipboard::clipboardChanged);
+    connect(clipboard, &QClipboard::dataChanged, this, &Clipboard::onClipboardChanged);
 }
 
 

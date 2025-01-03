@@ -98,8 +98,8 @@ void SmbPlaces::listPlacesAsync()
     if (m_thread == 0)
     {
        m_thread = new SmbPlacesThread(this);
-       connect(m_thread, SIGNAL(finished()),
-               this,     SLOT(onSmbPlacesThreadFinished()));
+       connect(m_thread, &SmbPlacesThread::finished,
+               this, &SmbPlaces::onSmbPlacesThreadFinished);
     }
     if (!m_thread->isRunning())
     {

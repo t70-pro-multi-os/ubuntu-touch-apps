@@ -94,9 +94,9 @@ void PlacesModel::initNewUserMountsWatcher()
 {
     m_newUserMountsWatcher = new QFileSystemWatcher(this);
 
-    connect(m_newUserMountsWatcher, SIGNAL(fileChanged(QString)), this, SLOT(mtabChanged(QString)));
-    connect(m_newUserMountsWatcher, SIGNAL(directoryChanged(QString)), this,
-            SLOT(mtabChanged(QString)));
+    connect(m_newUserMountsWatcher, &QFileSystemWatcher::fileChanged, this, &PlacesModel::mtabChanged);
+    connect(m_newUserMountsWatcher, &QFileSystemWatcher::directoryChanged, this,
+            &PlacesModel::mtabChanged);
 
     m_newUserMountsWatcher->addPath(m_mtabParser.path());
 
@@ -117,7 +117,7 @@ void PlacesModel::mtabChanged(const QString &path)
     qDebug() << Q_FUNC_INFO << "file changed in " << path;
     if (!m_going_to_rescanMtab) {
         m_going_to_rescanMtab = true;
-        QTimer::singleShot(100, this, SLOT(rescanMtab()));
+        QTimer::singleShot(100, this, &PlacesModel::rescanMtab);
     }
     // Since old mtab file is replaced with new contents, must readd filesystem watcher
     m_newUserMountsWatcher->removePath(path);

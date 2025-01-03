@@ -45,8 +45,8 @@ ExternalFSWatcher::ExternalFSWatcher(QObject *parent) :
     , m_msWaitTime(DEFAULT_NOTICATION_PERIOD)
     , m_lastChangedIndex(-1)
 {
-    connect(this,   SIGNAL(directoryChanged(QString)),
-            this,   SLOT(slotDirChanged(QString)));
+    connect(this, &ExternalFSWatcher::directoryChanged,
+            this, &ExternalFSWatcher::slotDirChanged);
 }
 
 
@@ -106,7 +106,7 @@ void ExternalFSWatcher::slotDirChanged(const QString &dir)
         removePath(m_setPaths.at(m_lastChangedIndex));
         ++m_waitingEmitCounter;
         m_changedPath = dir;
-        QTimer::singleShot(m_msWaitTime, this, SLOT(slotFireChanges()));
+        QTimer::singleShot(m_msWaitTime, this, &ExternalFSWatcher::slotFireChanges);
     }
 }
 
