@@ -8,39 +8,39 @@ msgstr ""
 "Project-Id-Version: ubuntu-filemanager-app\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2022-10-07 09:00+0000\n"
-"PO-Revision-Date: 2021-01-17 06:07+0000\n"
-"Last-Translator: GK <miscgk@pm.me>\n"
-"Language-Team: Tamil <https://translate.ubports.com/projects/ubports/"
-"filemanager-app/ta/>\n"
+"PO-Revision-Date: 2025-01-13 20:00+0000\n"
+"Last-Translator: தமிழ்நேரம் <anishprabu.t@gmail.com>\n"
+"Language-Team: Tamil <https://hosted.weblate.org/projects/lomiri/"
+"lomiri-filemanager-app/ta/>\n"
 "Language: ta\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 3.11.3\n"
+"X-Generator: Weblate 5.10-dev\n"
 "X-Launchpad-Export-Date: 2017-04-08 06:04+0000\n"
 
 #: lomiri-filemanager-app.desktop.in:7
 msgid "/usr/share/lomiri-filemanager-app/filemanager.svg"
-msgstr ""
+msgstr "/usr/share/lomiri-filemanager-app/filemanager.svg"
 
 #: lomiri-filemanager-app.desktop.in:8
 msgid "File Manager"
-msgstr ""
+msgstr "கோப்பு மேலாளர்"
 
 #: lomiri-filemanager-app.desktop.in:9
 msgid "folder;manager;explore;disk;filesystem;"
-msgstr ""
+msgstr "கோப்புறை; மேலாளர்; ஆராயுங்கள்; வட்டு; கோப்பு முறைமை;"
 
 #: src/app/qml/actions/AddBookmark.qml:6
 msgid "Add bookmark"
-msgstr ""
+msgstr "புக்மார்க்கைச் சேர்க்கவும்"
 
 #: src/app/qml/actions/ArchiveExtract.qml:6
 #: src/app/qml/dialogs/OpenArchiveDialog.qml:18
 #: src/app/qml/dialogs/OpenWithDialog.qml:33
 msgid "Extract archive"
-msgstr ""
+msgstr "காப்பகத்தை பிரித்தெடுக்கவும்"
 
 #: src/app/qml/actions/Cancel.qml:6
 #: src/app/qml/authentication/FingerprintDialog.qml:68
@@ -67,7 +67,7 @@ msgstr "நீக்குக"
 
 #: src/app/qml/actions/FileClearSelection.qml:8
 msgid "Clear clipboard"
-msgstr ""
+msgstr "கிளிப்போர்டை அழிக்கவும்"
 
 #: src/app/qml/actions/FileCopy.qml:5
 msgid "Copy"
@@ -81,46 +81,46 @@ msgstr "வெட்டுக"
 #, qt-format
 msgid "Paste %1 file"
 msgid_plural "Paste %1 files"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%1 கோப்பை ஒட்டவும்"
+msgstr[1] "%1 கோப்புகளை ஒட்டவும்"
 
 #: src/app/qml/actions/GoBack.qml:5
 msgid "Go back"
-msgstr ""
+msgstr "திரும்பிச் செல்லுங்கள்"
 
 #: src/app/qml/actions/GoNext.qml:5
 msgid "Go next"
-msgstr ""
+msgstr "அடுத்து செல்லுங்கள்"
 
 #: src/app/qml/actions/GoTo.qml:6
 msgid "Go To"
-msgstr ""
+msgstr "செல்"
 
 #: src/app/qml/actions/NewItem.qml:6
 msgid "New Item"
-msgstr ""
+msgstr "புதிய உருப்படி"
 
 #: src/app/qml/actions/OpenAdvanced.qml:6
 msgid "Open with..."
-msgstr ""
+msgstr "உடன் திறந்திருக்கும் ..."
 
 #: src/app/qml/actions/PlacesBookmarks.qml:6 src/app/qml/ui/PlacesPage.qml:16
 msgid "Places"
-msgstr ""
+msgstr "இடங்கள்"
 
 #: src/app/qml/actions/Properties.qml:6
 #: src/app/qml/dialogs/OpenWithDialog.qml:58
 msgid "Properties"
-msgstr ""
+msgstr "பண்புகள்"
 
 #: src/app/qml/actions/Rename.qml:5
 #: src/app/qml/dialogs/ConfirmRenameDialog.qml:20
 msgid "Rename"
-msgstr ""
+msgstr "மறுபெயரிடுங்கள்"
 
 #: src/app/qml/actions/Search.qml:6
 msgid "Search"
-msgstr ""
+msgstr "தேடல்"
 
 #: src/app/qml/actions/Select.qml:6
 msgid "Select"
@@ -136,19 +136,19 @@ msgstr "பகிர்க"
 
 #: src/app/qml/actions/TabsAdd.qml:5
 msgid "Add tab"
-msgstr ""
+msgstr "தாவலைச் சேர்க்கவும்"
 
 #: src/app/qml/actions/TabsCloseThis.qml:5
 msgid "Close this tab"
-msgstr ""
+msgstr "இந்த தாவலை மூடு"
 
 #: src/app/qml/actions/TabsOpenInNewTab.qml:5
 msgid "Open in a new tab"
-msgstr ""
+msgstr "புதிய தாவலில் திறக்கவும்"
 
 #: src/app/qml/actions/Terminal.qml:5
 msgid "Open Terminal Here"
-msgstr ""
+msgstr "இங்கே திறந்த முனையம்"
 
 #: src/app/qml/actions/UnlockFullAccess.qml:6
 msgid "Unlock"
@@ -162,24 +162,24 @@ msgstr "உறுதிப்பாடு தேவை"
 
 #: src/app/qml/authentication/FingerprintDialog.qml:27
 msgid "Use your fingerprint to access restricted content"
-msgstr ""
+msgstr "தடைசெய்யப்பட்ட உள்ளடக்கத்தை அணுக உங்கள் கைரேகையைப் பயன்படுத்தவும்"
 
 #. TRANSLATORS: "Touch" here is a verb
 #: src/app/qml/authentication/FingerprintDialog.qml:55
 msgid "Touch sensor"
-msgstr ""
+msgstr "டச் சென்சார்"
 
 #: src/app/qml/authentication/FingerprintDialog.qml:60
 msgid "Use password"
-msgstr ""
+msgstr "கடவுச்சொல்லைப் பயன்படுத்தவும்"
 
 #: src/app/qml/authentication/FingerprintDialog.qml:124
 msgid "Authentication failed!"
-msgstr ""
+msgstr "ஏற்பு தோல்வியடைந்தது!"
 
 #: src/app/qml/authentication/FingerprintDialog.qml:135
 msgid "Please retry"
-msgstr ""
+msgstr "மீண்டும் முயற்சிக்கவும்"
 
 #: src/app/qml/authentication/PasswordDialog.qml:35
 msgid "Authentication failed"
@@ -187,23 +187,23 @@ msgstr "உறுதிப்பாடு தோல்வியுற்ற�
 
 #: src/app/qml/authentication/PasswordDialog.qml:45
 msgid "Your passphrase is required to access restricted content"
-msgstr ""
+msgstr "தடைசெய்யப்பட்ட உள்ளடக்கத்தை அணுக உங்கள் கடவுச்சொல் தேவை"
 
 #: src/app/qml/authentication/PasswordDialog.qml:46
 msgid "Your passcode is required to access restricted content"
-msgstr ""
+msgstr "தடைசெய்யப்பட்ட உள்ளடக்கத்தை அணுக உங்கள் கடவுக்குறியீடு தேவை"
 
 #: src/app/qml/authentication/PasswordDialog.qml:57
 msgid "passphrase (default is 0000 if unset)"
-msgstr ""
+msgstr "கடவுச்சொல் (இயல்புநிலை 0000 அமைக்கப்படாவிட்டால்)"
 
 #: src/app/qml/authentication/PasswordDialog.qml:57
 msgid "passcode (default is 0000 if unset)"
-msgstr ""
+msgstr "கடவுக்குறியீடு (இயல்புநிலை 0000 அமைக்கப்படாவிட்டால்)"
 
 #: src/app/qml/authentication/PasswordDialog.qml:69
 msgid "Authentication failed. Please retry"
-msgstr ""
+msgstr "ஏற்பு தோல்வியடைந்தது. மீண்டும் முயற்சிக்கவும்"
 
 #: src/app/qml/authentication/PasswordDialog.qml:74
 msgid "Authenticate"
@@ -214,12 +214,12 @@ msgstr "உறுதிப்படுத்து"
 #, qt-format
 msgid "%1 file"
 msgid_plural "%1 files"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%1 கோப்பு"
+msgstr[1] "%1 கோப்புகள்"
 
 #: src/app/qml/backend/FolderListModel.qml:133
 msgid "Folder"
-msgstr ""
+msgstr "கோப்புறை"
 
 #: src/app/qml/components/TextualButtonStyle.qml:48
 #: src/app/qml/components/TextualButtonStyle.qml:56
@@ -229,70 +229,70 @@ msgstr "எடு"
 
 #: src/app/qml/content-hub/FileOpener.qml:27
 msgid "Open with"
-msgstr ""
+msgstr "உடன் திறந்திருக்கும்"
 
 #: src/app/qml/dialogs/ConfirmExtractDialog.qml:15
 msgid "Extract Archive"
-msgstr ""
+msgstr "காப்பகத்தை பிரித்தெடுக்கவும்"
 
 #: src/app/qml/dialogs/ConfirmExtractDialog.qml:16
 #, qt-format
 msgid "Are you sure you want to extract '%1' here?"
-msgstr ""
+msgstr "இங்கே '%1' ஐ இங்கே பிரித்தெடுக்க விரும்புகிறீர்களா?"
 
 #: src/app/qml/dialogs/ConfirmMultipleDeleteDialog.qml:17
 #: src/app/qml/dialogs/ConfirmSingleDeleteDialog.qml:18
 #, qt-format
 msgid "Are you sure you want to permanently delete '%1'?"
-msgstr ""
+msgstr "'%1' ஐ நிரந்தரமாக நீக்க விரும்புகிறீர்களா?"
 
 #: src/app/qml/dialogs/ConfirmMultipleDeleteDialog.qml:17
 msgid "these files"
-msgstr ""
+msgstr "இந்த கோப்புகள்"
 
 #: src/app/qml/dialogs/ConfirmMultipleDeleteDialog.qml:20
 #: src/app/qml/dialogs/ConfirmSingleDeleteDialog.qml:23
 msgid "Deleting files"
-msgstr ""
+msgstr "கோப்புகளை நீக்குதல்"
 
 #: src/app/qml/dialogs/ConfirmRenameDialog.qml:21
 msgid "Enter a new name"
-msgstr ""
+msgstr "புதிய பெயரை உள்ளிடவும்"
 
 #: src/app/qml/dialogs/CreateItemDialog.qml:14
 msgid "Create Item"
-msgstr ""
+msgstr "உருப்படியை உருவாக்கவும்"
 
 #: src/app/qml/dialogs/CreateItemDialog.qml:15
 msgid "Enter name for new item"
-msgstr ""
+msgstr "புதிய உருப்படிக்கு பெயரை உள்ளிடவும்"
 
 #: src/app/qml/dialogs/CreateItemDialog.qml:19
 msgid "Item name"
-msgstr ""
+msgstr "உருப்படி பெயர்"
 
 #: src/app/qml/dialogs/CreateItemDialog.qml:25
 msgid "Create file"
-msgstr ""
+msgstr "கோப்பை உருவாக்கவும்"
 
 #: src/app/qml/dialogs/CreateItemDialog.qml:34
 #, qt-format
 msgid "Created file '%1'"
-msgstr ""
+msgstr "'%1' கோப்பு உருவாக்கப்பட்டது"
 
 #: src/app/qml/dialogs/CreateItemDialog.qml:46
 msgid "Create Folder"
-msgstr ""
+msgstr "கோப்புறையை உருவாக்கவும்"
 
 #: src/app/qml/dialogs/CreateItemDialog.qml:53
 #, qt-format
 msgid "Created folder '%1'"
-msgstr ""
+msgstr "'%1' கோப்புறையை உருவாக்கியது"
 
 #: src/app/qml/dialogs/ExtractingDialog.qml:23
 #, qt-format
 msgid "Extracting archive '%1'"
-msgstr ""
+msgstr "காப்பகத்தை '%1' பிரித்தெடுக்கும்"
 
 #: src/app/qml/dialogs/ExtractingDialog.qml:35
 #: src/app/qml/dialogs/NotifyDialog.qml:30
@@ -303,37 +303,37 @@ msgstr "சரி"
 
 #: src/app/qml/dialogs/ExtractingDialog.qml:59
 msgid "Extracting failed"
-msgstr ""
+msgstr "பிரித்தெடுத்தல் தோல்வியுற்றது"
 
 #: src/app/qml/dialogs/ExtractingDialog.qml:60
 #, qt-format
 msgid "Extracting the archive '%1' failed."
-msgstr ""
+msgstr "காப்பகத்தை பிரித்தெடுப்பது '%1' தோல்வியுற்றது."
 
 #: src/app/qml/dialogs/FileActionDialog.qml:30
 msgid "Choose action"
-msgstr ""
+msgstr "செயலைத் தேர்வுசெய்க"
 
 #: src/app/qml/dialogs/FileActionDialog.qml:31
 #, qt-format
 msgid "For file: %1"
-msgstr ""
+msgstr "கோப்புக்கு: %1"
 
 #: src/app/qml/dialogs/FileActionDialog.qml:36
 msgid "Open"
-msgstr ""
+msgstr "திற"
 
 #: src/app/qml/dialogs/FileOperationProgressDialog.qml:27
 msgid "Operation in progress"
-msgstr ""
+msgstr "செயல்பாட்டில் செயல்பாட்டில்"
 
 #: src/app/qml/dialogs/FileOperationProgressDialog.qml:29
 msgid "File operation"
-msgstr ""
+msgstr "கோப்பு செயல்பாடு"
 
 #: src/app/qml/dialogs/NetAuthenticationDialog.qml:45
 msgid "User"
-msgstr ""
+msgstr "பயனர்"
 
 #: src/app/qml/dialogs/NetAuthenticationDialog.qml:58
 msgid "Password"
@@ -341,7 +341,7 @@ msgstr "கடவுச்சொல்"
 
 #: src/app/qml/dialogs/NetAuthenticationDialog.qml:72
 msgid "Save password"
-msgstr ""
+msgstr "கடவுச்சொல்லைச் சேமிக்கவும்"
 
 #: src/app/qml/dialogs/NetAuthenticationDialog.qml:108
 msgid "Ok"
@@ -349,24 +349,24 @@ msgstr "சரி"
 
 #: src/app/qml/dialogs/OpenArchiveDialog.qml:8
 msgid "Archive file"
-msgstr ""
+msgstr "காப்பக கோப்பு"
 
 #: src/app/qml/dialogs/OpenArchiveDialog.qml:9
 msgid "Do you want to extract the archive here?"
-msgstr ""
+msgstr "காப்பகத்தை இங்கே பிரித்தெடுக்க விரும்புகிறீர்களா?"
 
 #: src/app/qml/dialogs/OpenArchiveDialog.qml:28
 #: src/app/qml/dialogs/OpenWithDialog.qml:44
 msgid "Open with another app"
-msgstr ""
+msgstr "மற்றொரு பயன்பாட்டுடன் திறக்கவும்"
 
 #: src/app/qml/dialogs/OpenWithDialog.qml:8
 msgid "Open file"
-msgstr ""
+msgstr "கோப்பை திற"
 
 #: src/app/qml/dialogs/OpenWithDialog.qml:9
 msgid "What do you want to do with the clicked file?"
-msgstr ""
+msgstr "சொடுக்கு செய்யப்பட்ட கோப்பை நீங்கள் என்ன செய்ய விரும்புகிறீர்கள்?"
 
 #: src/app/qml/dialogs/OpenWithDialog.qml:22
 msgid "Preview"
@@ -374,160 +374,161 @@ msgstr "முன்பார்வை"
 
 #: src/app/qml/filemanager.qml:185
 msgid "successfully saved: "
-msgstr ""
+msgstr "வெற்றிகரமாக சேமிக்கப்பட்டது: "
 
 #: src/app/qml/filemanager.qml:188
 msgid "failed to save: "
-msgstr ""
+msgstr "சேமிக்கத் தவறிவிட்டது: "
 
 #: src/app/qml/filemanager.qml:190
 #, qt-format
 msgid "into: %1"
-msgstr ""
+msgstr "உள்ளே: %1"
 
 #: src/app/qml/filemanager.qml:194
 msgid ""
 "Warning: Content-Hub does not overwrite existing files. The following were "
 "detected:"
 msgstr ""
+"எச்சரிக்கை: உள்ளடக்க-அப் ஏற்கனவே உள்ள கோப்புகளை மேலெழுதாது. பின்வருபவை கண்டறியப்பட்டன:"
 
 #: src/app/qml/filemanager.qml:205
 msgid "Import Results"
-msgstr ""
+msgstr "முடிவுகளை இறக்குமதி செய்யுங்கள்"
 
 #: src/app/qml/ui/FileDetailsPopover.qml:34
 msgid "Readable"
-msgstr ""
+msgstr "படிக்கக்கூடியது"
 
 #: src/app/qml/ui/FileDetailsPopover.qml:37
 msgid "Writable"
-msgstr ""
+msgstr "எழுதக்கூடியது"
 
 #: src/app/qml/ui/FileDetailsPopover.qml:40
 msgid "Executable"
-msgstr ""
+msgstr "இயங்கக்கூடிய"
 
 #: src/app/qml/ui/FileDetailsPopover.qml:100
 msgid "Where:"
-msgstr ""
+msgstr "எங்கே:"
 
 #: src/app/qml/ui/FileDetailsPopover.qml:127
 msgid "Created:"
-msgstr ""
+msgstr "உருவாக்கப்பட்டது:"
 
 #: src/app/qml/ui/FileDetailsPopover.qml:141
 msgid "Modified:"
-msgstr ""
+msgstr "மாற்றியமைக்கப்பட்ட:"
 
 #: src/app/qml/ui/FileDetailsPopover.qml:155
 msgid "Accessed:"
-msgstr ""
+msgstr "அணுகப்பட்டது:"
 
 #: src/app/qml/ui/FileDetailsPopover.qml:176
 msgid "Permissions:"
-msgstr ""
+msgstr "அனுமதிகள்:"
 
 #: src/app/qml/ui/FileDetailsPopover.qml:184
 msgid "Close"
-msgstr ""
+msgstr "மூடு"
 
 #: src/app/qml/ui/FolderListPage.qml:249 src/app/qml/ui/FolderListPage.qml:304
 msgid "Restricted access"
-msgstr ""
+msgstr "தடைசெய்யப்பட்ட அணுகல்"
 
 #: src/app/qml/ui/FolderListPage.qml:253
 msgid ""
 "Authentication is required in order to see all the content of this folder."
-msgstr ""
+msgstr "இந்த கோப்புறையின் அனைத்து உள்ளடக்கங்களையும் காண ஏற்பு தேவை."
 
 #: src/app/qml/ui/FolderListPage.qml:290
 msgid "No files"
-msgstr ""
+msgstr "கோப்புகள் இல்லை"
 
 #: src/app/qml/ui/FolderListPage.qml:291
 msgid "This folder is empty."
-msgstr ""
+msgstr "இந்த கோப்புறை காலியாக உள்ளது."
 
 #: src/app/qml/ui/FolderListPage.qml:305
 msgid "Authentication is required in order to see the content of this folder."
-msgstr ""
+msgstr "இந்த கோப்புறையின் உள்ளடக்கத்தைக் காண ஏற்பு தேவை."
 
 #: src/app/qml/ui/FolderListPage.qml:320
 msgid "File operation error"
-msgstr ""
+msgstr "கோப்பு செயல்பாட்டு பிழை"
 
 #: src/app/qml/ui/FolderListPageDefaultHeader.qml:32
 #: src/app/qml/ui/FolderListPagePickModeHeader.qml:31
 #, qt-format
 msgid "%1 item"
 msgid_plural "%1 items"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%1 உருப்படி"
+msgstr[1] "%1 உருப்படிகள்"
 
 #: src/app/qml/ui/FolderListPageDefaultHeader.qml:41
 #: src/app/qml/ui/FolderListPagePickModeHeader.qml:46
 msgid "Search Results"
-msgstr ""
+msgstr "தேடல் முடிவுகள்"
 
 #: src/app/qml/ui/FolderListPageDefaultHeader.qml:68
 #: src/app/qml/ui/FolderListPagePickModeHeader.qml:73
 msgid "Search..."
-msgstr ""
+msgstr "தேடுங்கள் ..."
 
 #: src/app/qml/ui/FolderListPageDefaultHeader.qml:118
 #: src/app/qml/ui/FolderListPagePickModeHeader.qml:125
 msgid "File Contents"
-msgstr ""
+msgstr "கோப்பு உள்ளடக்கங்கள்"
 
 #: src/app/qml/ui/FolderListPageDefaultHeader.qml:134
 #: src/app/qml/ui/FolderListPagePickModeHeader.qml:141
 msgid "Recursive"
-msgstr ""
+msgstr "சுழல்நிலை"
 
 #: src/app/qml/ui/FolderListPageDefaultHeader.qml:135
 #: src/app/qml/ui/FolderListPagePickModeHeader.qml:142
 msgid "Note: Slow in large directories"
-msgstr ""
+msgstr "குறிப்பு: பெரிய கோப்பகங்களில் மெதுவாக"
 
 #: src/app/qml/ui/FolderListPageDefaultHeader.qml:208
 msgid "Cleared clipboard"
-msgstr ""
+msgstr "இடைநிலைப்பலகை அழிக்கப்பட்டது"
 
 #: src/app/qml/ui/FolderListPageDefaultHeader.qml:217
 msgid "Paste files"
-msgstr ""
+msgstr "கோப்புகளை ஒட்டவும்"
 
 #: src/app/qml/ui/FolderListPageDefaultHeader.qml:219
 msgid "Pasted item"
 msgid_plural "Pasted items"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "ஒட்டப்பட்ட உருப்படி"
+msgstr[1] "ஒட்டப்பட்ட உருப்படிகள்"
 
 #: src/app/qml/ui/FolderListPageDefaultHeader.qml:230
 #, qt-format
 msgid "Added '%1' to Places"
-msgstr ""
+msgstr "இடங்களுக்கு '%1' சேர்க்கப்பட்டது"
 
 #: src/app/qml/ui/FolderListPagePickModeHeader.qml:33
 msgid "Save here"
-msgstr ""
+msgstr "இங்கே சேமிக்கவும்"
 
 #: src/app/qml/ui/FolderListPagePickModeHeader.qml:35
 #, qt-format
 msgid "Select files (%1 selected)"
-msgstr ""
+msgstr "கோப்புகளைத் தேர்ந்தெடுக்கவும் (%1 தேர்ந்தெடுக்கப்பட்டது)"
 
 #: src/app/qml/ui/FolderListPageSelectionHeader.qml:36
 #, qt-format
 msgid "%1 item selected"
 msgid_plural "%1 items selected"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%1 உருப்படி தேர்ந்தெடுக்கப்பட்டது"
+msgstr[1] "%1 உருப்படிகள் தேர்ந்தெடுக்கப்பட்டன"
 
 #: src/app/qml/ui/FolderListPageSelectionHeader.qml:119
 #: src/app/qml/views/FolderDelegateActions.qml:183
 msgid "Could not rename"
-msgstr ""
+msgstr "மறுபெயரிட முடியவில்லை"
 
 #: src/app/qml/ui/FolderListPageSelectionHeader.qml:120
 #: src/app/qml/views/FolderDelegateActions.qml:184
@@ -535,18 +536,19 @@ msgid ""
 "Insufficient permissions, name contains special chars (e.g. '/'), or already "
 "exists"
 msgstr ""
+"போதிய அனுமதிகள், பெயரில் சிறப்பு எழுத்துக்கள் (எ.கா. '/') உள்ளன, அல்லது ஏற்கனவே உள்ளன"
 
 #: src/app/qml/ui/ViewPopover.qml:24
 msgid "Show Hidden Files"
-msgstr ""
+msgstr "மறைக்கப்பட்ட கோப்புகளைக் காட்டு"
 
 #: src/app/qml/ui/ViewPopover.qml:42
 msgid "Default open action"
-msgstr ""
+msgstr "இயல்புநிலை திறந்த செயல்"
 
 #: src/app/qml/ui/ViewPopover.qml:55
 msgid "View As"
-msgstr ""
+msgstr "காண்க"
 
 #: src/app/qml/ui/ViewPopover.qml:57
 msgid "List"
@@ -558,32 +560,31 @@ msgstr "சின்னங்கள்"
 
 #: src/app/qml/ui/ViewPopover.qml:62
 msgid "Grid size"
-msgstr ""
+msgstr "கட்டம் அளவு"
 
 #: src/app/qml/ui/ViewPopover.qml:65 src/app/qml/ui/ViewPopover.qml:73
 msgid "S"
-msgstr ""
+msgstr "கள்"
 
 #: src/app/qml/ui/ViewPopover.qml:65 src/app/qml/ui/ViewPopover.qml:73
 msgid "M"
-msgstr ""
+msgstr "மீ"
 
 #: src/app/qml/ui/ViewPopover.qml:65 src/app/qml/ui/ViewPopover.qml:73
 msgid "L"
-msgstr ""
+msgstr "எல்"
 
 #: src/app/qml/ui/ViewPopover.qml:65 src/app/qml/ui/ViewPopover.qml:73
 msgid "XL"
-msgstr ""
+msgstr "எக்ச்எல்"
 
 #: src/app/qml/ui/ViewPopover.qml:70
-#, fuzzy
 msgid "List size"
-msgstr "பட்டியல்"
+msgstr "பட்டியல் அளவு"
 
 #: src/app/qml/ui/ViewPopover.qml:78
 msgid "Sort By"
-msgstr ""
+msgstr "வரிசைப்படுத்தவும்"
 
 #: src/app/qml/ui/ViewPopover.qml:80
 msgid "Name"
@@ -595,11 +596,11 @@ msgstr "தேதி"
 
 #: src/app/qml/ui/ViewPopover.qml:80
 msgid "Size"
-msgstr ""
+msgstr "அளவு"
 
 #: src/app/qml/ui/ViewPopover.qml:85
 msgid "Sort Order"
-msgstr ""
+msgstr "வரிசைப்படுத்தும் முறை"
 
 #: src/app/qml/ui/ViewPopover.qml:92
 msgid "Theme"
@@ -607,33 +608,33 @@ msgstr "கருப்பொருள்"
 
 #: src/app/qml/ui/ViewPopover.qml:94
 msgid "System"
-msgstr ""
+msgstr "மண்டலம்"
 
 #: src/app/qml/ui/ViewPopover.qml:94
 msgid "Light"
-msgstr ""
+msgstr "ஒளி"
 
 #: src/app/qml/ui/ViewPopover.qml:94
 msgid "Dark"
-msgstr ""
+msgstr "இருண்ட"
 
 #: src/app/qml/views/FolderDelegateActions.qml:41
 msgid "Folder not accessible"
-msgstr ""
+msgstr "கோப்புறை அணுக முடியாது"
 
 #. TRANSLATORS: this refers to a folder name
 #: src/app/qml/views/FolderDelegateActions.qml:43
 #, qt-format
 msgid "Can not access %1"
-msgstr ""
+msgstr "%1 ஐ அணுக முடியாது"
 
 #: src/app/qml/views/FolderListView.qml:87
 msgid "Directories"
-msgstr ""
+msgstr "கோப்பகங்கள்"
 
 #: src/app/qml/views/FolderListView.qml:87
 msgid "Files"
-msgstr ""
+msgstr "கோப்புகள்"
 
 #: src/plugin/folderlistmodel/dirmodel.cpp:384
 msgid "Unknown"
@@ -641,133 +642,133 @@ msgstr "தெரியாதவை"
 
 #: src/plugin/folderlistmodel/dirmodel.cpp:511
 msgid "path or url may not exist or cannot be read"
-msgstr ""
+msgstr "பாதை அல்லது முகவரி இருக்கலாம் அல்லது படிக்க முடியாது"
 
 #: src/plugin/folderlistmodel/dirmodel.cpp:751
 msgid "Rename error"
-msgstr ""
+msgstr "பிழையை மறுபெயரிடுங்கள்"
 
 #: src/plugin/folderlistmodel/dirmodel.cpp:774
 msgid "Error creating new folder"
-msgstr ""
+msgstr "புதிய கோப்புறையை உருவாக்கும் பிழை"
 
 #: src/plugin/folderlistmodel/dirmodel.cpp:801
 msgid "Touch file error"
-msgstr ""
+msgstr "கோப்பு பிழையைத் தொடவும்"
 
 #: src/plugin/folderlistmodel/dirmodel.cpp:1414
 msgid "items"
-msgstr ""
+msgstr "உருப்படிகள்"
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:320
 msgid "File or Directory does not exist"
-msgstr ""
+msgstr "கோப்பு அல்லது அடைவு இல்லை"
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:321
 msgid " does not exist"
-msgstr ""
+msgstr " இல்லை"
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:326
 msgid "Cannot access File or Directory"
-msgstr ""
+msgstr "கோப்பு அல்லது கோப்பகத்தை அணுக முடியாது"
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:327
 msgid " it needs Authentication"
-msgstr ""
+msgstr " இதற்கு ஏற்பு தேவை"
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:361
 msgid "Cannot copy/move items"
-msgstr ""
+msgstr "உருப்படிகளை நகலெடுக்க/நகர்த்த முடியாது"
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:362
 #: src/plugin/folderlistmodel/filesystemaction.cpp:1487
 msgid "no write permission on folder "
-msgstr ""
+msgstr "கோப்புறையில் எழுத இசைவு இல்லை "
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:642
 msgid "Could not remove the item "
-msgstr ""
+msgstr "உருப்படியை அகற்ற முடியவில்லை "
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:680
 msgid "Could not find a suitable name to backup"
-msgstr ""
+msgstr "காப்புப்பிரதிக்கு பொருத்தமான பெயரைக் கண்டுபிடிக்க முடியவில்லை"
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:733
 msgid "Could not create the directory"
-msgstr ""
+msgstr "கோப்பகத்தை உருவாக்க முடியவில்லை"
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:738
 msgid "Could not create link to"
-msgstr ""
+msgstr "இணைப்பை உருவாக்க முடியவில்லை"
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:746
 msgid "Could not set permissions to dir"
-msgstr ""
+msgstr "அடைவு க்கு இசைவு அமைக்க முடியவில்லை"
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:756
 msgid "Could not open file"
-msgstr ""
+msgstr "கோப்பைத் திறக்க முடியவில்லை"
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:772
 msgid "There is no space to copy"
-msgstr ""
+msgstr "நகலெடுக்க இடமில்லை"
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:780
 msgid "Could not create file"
-msgstr ""
+msgstr "கோப்பை உருவாக்க முடியவில்லை"
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:837
 msgid "Could not remove the directory/file "
-msgstr ""
+msgstr "அடைவு/கோப்பை அகற்ற முடியவில்லை "
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:850
 msgid "Could not move the directory/file "
-msgstr ""
+msgstr "அடைவு/கோப்பை நகர்த்த முடியவில்லை "
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:1089
 msgid "Write error in "
-msgstr ""
+msgstr "பிழையை எழுதுங்கள் "
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:1101
 msgid "Read error in "
-msgstr ""
+msgstr "பிழையைப் படியுங்கள் "
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:1318
 msgid " Copy"
-msgstr ""
+msgstr " நகலெடு"
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:1371
 msgid "Set permissions error in "
-msgstr ""
+msgstr "அனுமதிகள் பிழையை அமைக்கவும் "
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:1437
 msgid "Could not create trash info file"
-msgstr ""
+msgstr "குப்பை செய்தி கோப்பை உருவாக்க முடியவில்லை"
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:1449
 msgid "Could not remove the trash info file"
-msgstr ""
+msgstr "குப்பை செய்தி கோப்பை அகற்ற முடியவில்லை"
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:1479
 #: src/plugin/folderlistmodel/filesystemaction.cpp:1486
 msgid "Cannot move items"
-msgstr ""
+msgstr "உருப்படிகளை நகர்த்த முடியாது"
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:1481
 msgid "origin and destination folders are the same"
-msgstr ""
+msgstr "தோற்றம் மற்றும் இலக்கு கோப்புறைகள் ஒன்றே"
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:1524
 msgid "There is no space to download"
-msgstr ""
+msgstr "பதிவிறக்கம் செய்ய இடமில்லை"
 
 #: src/plugin/folderlistmodel/smb/qsambaclient/src/smbusershare.cpp:72
 msgid "net tool not found, check samba installation"
-msgstr ""
+msgstr "நிகர கருவி கிடைக்கவில்லை, சம்பா நிறுவலை சரிபார்க்கவும்"
 
 #: src/plugin/folderlistmodel/smb/qsambaclient/src/smbusershare.cpp:80
 msgid "cannot write in "
-msgstr ""
+msgstr "எழுத முடியாது "
 
 #~ msgid "Select None"
 #~ msgstr "எதையும் தேர்ந்தெடுக்காதே"
