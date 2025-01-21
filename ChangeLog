@@ -1,6 +1,36 @@
+2025-01-21 Mike Gabriel
+
+        * Release 1.1.3 (HEAD -> main, tag: v1.1.3)
+
+2025-01-12 தமிழ்நேரம்
+
+        * Translated using Weblate (Tamil) (51bcd955)
+
+2024-12-27 Hosted Weblate
+
+        * Update translation files (2b654462)
+
+2024-12-22 Marius Gripsgard
+
+        * Merge branch 'revert-fe9a791c' into 'main' (490cfe62)
+
+2024-12-11 Ratchanan Srirattanamet
+
+        * Revert "Fix connections syntax" (dc6a34aa)
+
+2024-12-02 Mike Gabriel
+
+        * Merge branch 'var_fixes' into 'main' (944f2af0)
+
+2024-11-28 Roker2
+
+        * Update files count on inserting files (bf42daa0)
+        * Fix connections syntax (fe9a791c)
+        * Fix binding loops in FolderListPageSelectionHeader (614cf09f)
+
 2024-09-22 Mike Gabriel
 
-        * Release 1.1.2 (HEAD -> main, tag: v1.1.2)
+        * Release 1.1.2 (d389d320) (tag: v1.1.2)
         * Merge branch 'fix/nonclickInstalls' into 'main' (984a513f)
 
 2024-09-12 OPNA2608
