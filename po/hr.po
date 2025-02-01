@@ -8,15 +8,17 @@ msgstr ""
 "Project-Id-Version: lomiri-filemanager-app\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2022-10-07 09:00+0000\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: Automatically generated\n"
-"Language-Team: none\n"
+"PO-Revision-Date: 2025-02-04 07:51+0000\n"
+"Last-Translator: Milo Ivir <mail@milotype.de>\n"
+"Language-Team: Croatian <https://hosted.weblate.org/projects/lomiri/"
+"lomiri-filemanager-app/hr/>\n"
 "Language: hr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
+"X-Generator: Weblate 5.10-dev\n"
 
 #: lomiri-filemanager-app.desktop.in:7
 msgid "/usr/share/lomiri-filemanager-app/filemanager.svg"
@@ -55,25 +57,25 @@ msgstr ""
 #: src/app/qml/ui/FolderListPagePickModeHeader.qml:185
 #: src/app/qml/ui/FolderListPageSelectionHeader.qml:44
 msgid "Cancel"
-msgstr ""
+msgstr "Odustani"
 
 #: src/app/qml/actions/Delete.qml:5
 #: src/app/qml/dialogs/ConfirmMultipleDeleteDialog.qml:16
 #: src/app/qml/dialogs/ConfirmSingleDeleteDialog.qml:17
 msgid "Delete"
-msgstr ""
+msgstr "Obriši"
 
 #: src/app/qml/actions/FileClearSelection.qml:8
 msgid "Clear clipboard"
-msgstr ""
+msgstr "Isprazni međuspremnik"
 
 #: src/app/qml/actions/FileCopy.qml:5
 msgid "Copy"
-msgstr ""
+msgstr "Kopiraj"
 
 #: src/app/qml/actions/FileCut.qml:5
 msgid "Cut"
-msgstr ""
+msgstr "Izreži"
 
 #: src/app/qml/actions/FilePaste.qml:30
 #, qt-format
@@ -122,11 +124,11 @@ msgstr ""
 
 #: src/app/qml/actions/Select.qml:6
 msgid "Select"
-msgstr ""
+msgstr "Odaberi"
 
 #: src/app/qml/actions/Settings.qml:6
 msgid "Settings"
-msgstr ""
+msgstr "Postavke"
 
 #: src/app/qml/actions/Share.qml:5
 msgid "Share"
@@ -150,13 +152,13 @@ msgstr ""
 
 #: src/app/qml/actions/UnlockFullAccess.qml:6
 msgid "Unlock"
-msgstr ""
+msgstr "Otključaj"
 
 #: src/app/qml/authentication/FingerprintDialog.qml:26
 #: src/app/qml/authentication/PasswordDialog.qml:43
 #: src/app/qml/dialogs/NetAuthenticationDialog.qml:28
 msgid "Authentication required"
-msgstr ""
+msgstr "Potrebna je autentifikacija"
 
 #: src/app/qml/authentication/FingerprintDialog.qml:27
 msgid "Use your fingerprint to access restricted content"
@@ -205,25 +207,26 @@ msgstr ""
 
 #: src/app/qml/authentication/PasswordDialog.qml:74
 msgid "Authenticate"
-msgstr ""
+msgstr "Autentificiraj"
 
 #: src/app/qml/backend/FolderListModel.qml:122 src/app/qml/filemanager.qml:185
 #: src/app/qml/filemanager.qml:188
 #, qt-format
 msgid "%1 file"
 msgid_plural "%1 files"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%1 datoteka"
+msgstr[1] "%1 datoteke"
+msgstr[2] "%1 datoteka"
 
 #: src/app/qml/backend/FolderListModel.qml:133
 msgid "Folder"
-msgstr ""
+msgstr "Mapa"
 
 #: src/app/qml/components/TextualButtonStyle.qml:48
 #: src/app/qml/components/TextualButtonStyle.qml:56
 #: src/app/qml/components/TextualButtonStyle.qml:63
 msgid "Pick"
-msgstr ""
+msgstr "Odaberi"
 
 #: src/app/qml/content-hub/FileOpener.qml:27
 msgid "Open with"
@@ -297,7 +300,7 @@ msgstr ""
 #: src/app/qml/dialogs/templates/ConfirmDialog.qml:33
 #: src/app/qml/dialogs/templates/ConfirmDialogWithInput.qml:49
 msgid "OK"
-msgstr ""
+msgstr "U redu"
 
 #: src/app/qml/dialogs/ExtractingDialog.qml:59
 msgid "Extracting failed"
@@ -310,20 +313,20 @@ msgstr ""
 
 #: src/app/qml/dialogs/FileActionDialog.qml:30
 msgid "Choose action"
-msgstr ""
+msgstr "Odaberi radnju"
 
 #: src/app/qml/dialogs/FileActionDialog.qml:31
 #, qt-format
 msgid "For file: %1"
-msgstr ""
+msgstr "Za datoteku: %1"
 
 #: src/app/qml/dialogs/FileActionDialog.qml:36
 msgid "Open"
-msgstr ""
+msgstr "Otvori"
 
 #: src/app/qml/dialogs/FileOperationProgressDialog.qml:27
 msgid "Operation in progress"
-msgstr ""
+msgstr "Operacija u tijeku"
 
 #: src/app/qml/dialogs/FileOperationProgressDialog.qml:29
 msgid "File operation"
@@ -331,19 +334,19 @@ msgstr ""
 
 #: src/app/qml/dialogs/NetAuthenticationDialog.qml:45
 msgid "User"
-msgstr ""
+msgstr "Korisnik"
 
 #: src/app/qml/dialogs/NetAuthenticationDialog.qml:58
 msgid "Password"
-msgstr ""
+msgstr "Lozinka"
 
 #: src/app/qml/dialogs/NetAuthenticationDialog.qml:72
 msgid "Save password"
-msgstr ""
+msgstr "Spremi lozinku"
 
 #: src/app/qml/dialogs/NetAuthenticationDialog.qml:108
 msgid "Ok"
-msgstr ""
+msgstr "U redu"
 
 #: src/app/qml/dialogs/OpenArchiveDialog.qml:8
 msgid "Archive file"
@@ -427,7 +430,7 @@ msgstr ""
 
 #: src/app/qml/ui/FileDetailsPopover.qml:184
 msgid "Close"
-msgstr ""
+msgstr "Zatvori"
 
 #: src/app/qml/ui/FolderListPage.qml:249 src/app/qml/ui/FolderListPage.qml:304
 msgid "Restricted access"
@@ -470,7 +473,7 @@ msgstr ""
 #: src/app/qml/ui/FolderListPageDefaultHeader.qml:68
 #: src/app/qml/ui/FolderListPagePickModeHeader.qml:73
 msgid "Search..."
-msgstr ""
+msgstr "Traži..."
 
 #: src/app/qml/ui/FolderListPageDefaultHeader.qml:118
 #: src/app/qml/ui/FolderListPagePickModeHeader.qml:125
@@ -536,7 +539,7 @@ msgstr ""
 
 #: src/app/qml/ui/ViewPopover.qml:24
 msgid "Show Hidden Files"
-msgstr ""
+msgstr "Prikaži skrivene datoteke"
 
 #: src/app/qml/ui/ViewPopover.qml:42
 msgid "Default open action"
@@ -544,75 +547,75 @@ msgstr ""
 
 #: src/app/qml/ui/ViewPopover.qml:55
 msgid "View As"
-msgstr ""
+msgstr "Prikaži kao"
 
 #: src/app/qml/ui/ViewPopover.qml:57
 msgid "List"
-msgstr ""
+msgstr "Popis"
 
 #: src/app/qml/ui/ViewPopover.qml:57
 msgid "Icons"
-msgstr ""
+msgstr "Ikone"
 
 #: src/app/qml/ui/ViewPopover.qml:62
 msgid "Grid size"
-msgstr ""
+msgstr "Veličina rešetke"
 
 #: src/app/qml/ui/ViewPopover.qml:65 src/app/qml/ui/ViewPopover.qml:73
 msgid "S"
-msgstr ""
+msgstr "S"
 
 #: src/app/qml/ui/ViewPopover.qml:65 src/app/qml/ui/ViewPopover.qml:73
 msgid "M"
-msgstr ""
+msgstr "M"
 
 #: src/app/qml/ui/ViewPopover.qml:65 src/app/qml/ui/ViewPopover.qml:73
 msgid "L"
-msgstr ""
+msgstr "L"
 
 #: src/app/qml/ui/ViewPopover.qml:65 src/app/qml/ui/ViewPopover.qml:73
 msgid "XL"
-msgstr ""
+msgstr "XL"
 
 #: src/app/qml/ui/ViewPopover.qml:70
 msgid "List size"
-msgstr ""
+msgstr "Veličina popisa"
 
 #: src/app/qml/ui/ViewPopover.qml:78
 msgid "Sort By"
-msgstr ""
+msgstr "Razvrstaj prema"
 
 #: src/app/qml/ui/ViewPopover.qml:80
 msgid "Name"
-msgstr ""
+msgstr "Ime"
 
 #: src/app/qml/ui/ViewPopover.qml:80
 msgid "Date"
-msgstr ""
+msgstr "Datum"
 
 #: src/app/qml/ui/ViewPopover.qml:80
 msgid "Size"
-msgstr ""
+msgstr "Veličina"
 
 #: src/app/qml/ui/ViewPopover.qml:85
 msgid "Sort Order"
-msgstr ""
+msgstr "Redoslijed razvrstavanja"
 
 #: src/app/qml/ui/ViewPopover.qml:92
 msgid "Theme"
-msgstr ""
+msgstr "Tema"
 
 #: src/app/qml/ui/ViewPopover.qml:94
 msgid "System"
-msgstr ""
+msgstr "Sustav"
 
 #: src/app/qml/ui/ViewPopover.qml:94
 msgid "Light"
-msgstr ""
+msgstr "Svijetla"
 
 #: src/app/qml/ui/ViewPopover.qml:94
 msgid "Dark"
-msgstr ""
+msgstr "Tamna"
 
 #: src/app/qml/views/FolderDelegateActions.qml:41
 msgid "Folder not accessible"
@@ -634,7 +637,7 @@ msgstr ""
 
 #: src/plugin/folderlistmodel/dirmodel.cpp:384
 msgid "Unknown"
-msgstr ""
+msgstr "Nepoznato"
 
 #: src/plugin/folderlistmodel/dirmodel.cpp:511
 msgid "path or url may not exist or cannot be read"
