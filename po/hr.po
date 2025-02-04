@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: lomiri-filemanager-app\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2022-10-07 09:00+0000\n"
-"PO-Revision-Date: 2025-02-04 07:51+0000\n"
+"PO-Revision-Date: 2025-02-04 19:29+0000\n"
 "Last-Translator: Milo Ivir <mail@milotype.de>\n"
 "Language-Team: Croatian <https://hosted.weblate.org/projects/lomiri/"
 "lomiri-filemanager-app/hr/>\n"
@@ -106,17 +106,17 @@ msgstr ""
 
 #: src/app/qml/actions/PlacesBookmarks.qml:6 src/app/qml/ui/PlacesPage.qml:16
 msgid "Places"
-msgstr ""
+msgstr "Mjesta"
 
 #: src/app/qml/actions/Properties.qml:6
 #: src/app/qml/dialogs/OpenWithDialog.qml:58
 msgid "Properties"
-msgstr ""
+msgstr "Svojstva"
 
 #: src/app/qml/actions/Rename.qml:5
 #: src/app/qml/dialogs/ConfirmRenameDialog.qml:20
 msgid "Rename"
-msgstr ""
+msgstr "Preimenuj"
 
 #: src/app/qml/actions/Search.qml:6
 msgid "Search"
@@ -132,23 +132,23 @@ msgstr "Postavke"
 
 #: src/app/qml/actions/Share.qml:5
 msgid "Share"
-msgstr ""
+msgstr "Podijeli"
 
 #: src/app/qml/actions/TabsAdd.qml:5
 msgid "Add tab"
-msgstr ""
+msgstr "Dodaj karticu"
 
 #: src/app/qml/actions/TabsCloseThis.qml:5
 msgid "Close this tab"
-msgstr ""
+msgstr "Zatvori ovu karticu"
 
 #: src/app/qml/actions/TabsOpenInNewTab.qml:5
 msgid "Open in a new tab"
-msgstr ""
+msgstr "Otvori u novoj kartici"
 
 #: src/app/qml/actions/Terminal.qml:5
 msgid "Open Terminal Here"
-msgstr ""
+msgstr "Otvori terminal ovdje"
 
 #: src/app/qml/actions/UnlockFullAccess.qml:6
 msgid "Unlock"
@@ -175,15 +175,15 @@ msgstr ""
 
 #: src/app/qml/authentication/FingerprintDialog.qml:124
 msgid "Authentication failed!"
-msgstr ""
+msgstr "Autentifikacija neuspjela!"
 
 #: src/app/qml/authentication/FingerprintDialog.qml:135
 msgid "Please retry"
-msgstr ""
+msgstr "Pokušajte ponovo"
 
 #: src/app/qml/authentication/PasswordDialog.qml:35
 msgid "Authentication failed"
-msgstr ""
+msgstr "Autentifikacija neuspjela"
 
 #: src/app/qml/authentication/PasswordDialog.qml:45
 msgid "Your passphrase is required to access restricted content"
