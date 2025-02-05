@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: lomiri-filemanager-app\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2022-10-07 09:00+0000\n"
-"PO-Revision-Date: 2025-02-04 19:29+0000\n"
+"PO-Revision-Date: 2025-02-06 10:51+0000\n"
 "Last-Translator: Milo Ivir <mail@milotype.de>\n"
 "Language-Team: Croatian <https://hosted.weblate.org/projects/lomiri/"
 "lomiri-filemanager-app/hr/>\n"
@@ -22,25 +22,25 @@ msgstr ""
 
 #: lomiri-filemanager-app.desktop.in:7
 msgid "/usr/share/lomiri-filemanager-app/filemanager.svg"
-msgstr ""
+msgstr "/usr/share/lomiri-filemanager-app/filemanager.svg"
 
 #: lomiri-filemanager-app.desktop.in:8
 msgid "File Manager"
-msgstr ""
+msgstr "Upravljač datoteka"
 
 #: lomiri-filemanager-app.desktop.in:9
 msgid "folder;manager;explore;disk;filesystem;"
-msgstr ""
+msgstr "mapa;upravljač;otkrij;disk;datotečni sustav;"
 
 #: src/app/qml/actions/AddBookmark.qml:6
 msgid "Add bookmark"
-msgstr ""
+msgstr "Dodaj zabilješku"
 
 #: src/app/qml/actions/ArchiveExtract.qml:6
 #: src/app/qml/dialogs/OpenArchiveDialog.qml:18
 #: src/app/qml/dialogs/OpenWithDialog.qml:33
 msgid "Extract archive"
-msgstr ""
+msgstr "Raspakiraj arhivu"
 
 #: src/app/qml/actions/Cancel.qml:6
 #: src/app/qml/authentication/FingerprintDialog.qml:68
@@ -81,20 +81,21 @@ msgstr "Izreži"
 #, qt-format
 msgid "Paste %1 file"
 msgid_plural "Paste %1 files"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Zalijepi %1 datoteku"
+msgstr[1] "Zalijepi %1 datoteke"
+msgstr[2] "Zalijepi %1 datoteka"
 
 #: src/app/qml/actions/GoBack.qml:5
 msgid "Go back"
-msgstr ""
+msgstr "Idi natrag"
 
 #: src/app/qml/actions/GoNext.qml:5
 msgid "Go next"
-msgstr ""
+msgstr "Idi naprijed"
 
 #: src/app/qml/actions/GoTo.qml:6
 msgid "Go To"
-msgstr ""
+msgstr "Idi na"
 
 #: src/app/qml/actions/NewItem.qml:6
 msgid "New Item"
@@ -102,7 +103,7 @@ msgstr ""
 
 #: src/app/qml/actions/OpenAdvanced.qml:6
 msgid "Open with..."
-msgstr ""
+msgstr "Otvori sa …"
 
 #: src/app/qml/actions/PlacesBookmarks.qml:6 src/app/qml/ui/PlacesPage.qml:16
 msgid "Places"
@@ -120,7 +121,7 @@ msgstr "Preimenuj"
 
 #: src/app/qml/actions/Search.qml:6
 msgid "Search"
-msgstr ""
+msgstr "Traži"
 
 #: src/app/qml/actions/Select.qml:6
 msgid "Select"
@@ -162,16 +163,16 @@ msgstr "Potrebna je autentifikacija"
 
 #: src/app/qml/authentication/FingerprintDialog.qml:27
 msgid "Use your fingerprint to access restricted content"
-msgstr ""
+msgstr "Koristi otisak prsta za pristup ograničenom sadržaju"
 
 #. TRANSLATORS: "Touch" here is a verb
 #: src/app/qml/authentication/FingerprintDialog.qml:55
 msgid "Touch sensor"
-msgstr ""
+msgstr "Dodirni senzor"
 
 #: src/app/qml/authentication/FingerprintDialog.qml:60
 msgid "Use password"
-msgstr ""
+msgstr "Koristi lozinku"
 
 #: src/app/qml/authentication/FingerprintDialog.qml:124
 msgid "Authentication failed!"
@@ -203,7 +204,7 @@ msgstr ""
 
 #: src/app/qml/authentication/PasswordDialog.qml:69
 msgid "Authentication failed. Please retry"
-msgstr ""
+msgstr "Autentifikacija neuspjela. Pokušajte ponovo"
 
 #: src/app/qml/authentication/PasswordDialog.qml:74
 msgid "Authenticate"
@@ -230,11 +231,11 @@ msgstr "Odaberi"
 
 #: src/app/qml/content-hub/FileOpener.qml:27
 msgid "Open with"
-msgstr ""
+msgstr "Otvori sa"
 
 #: src/app/qml/dialogs/ConfirmExtractDialog.qml:15
 msgid "Extract Archive"
-msgstr ""
+msgstr "Raspakiraj arhivu"
 
 #: src/app/qml/dialogs/ConfirmExtractDialog.qml:16
 #, qt-format
@@ -249,16 +250,16 @@ msgstr ""
 
 #: src/app/qml/dialogs/ConfirmMultipleDeleteDialog.qml:17
 msgid "these files"
-msgstr ""
+msgstr "ove datoteke"
 
 #: src/app/qml/dialogs/ConfirmMultipleDeleteDialog.qml:20
 #: src/app/qml/dialogs/ConfirmSingleDeleteDialog.qml:23
 msgid "Deleting files"
-msgstr ""
+msgstr "Brisanje datoteka"
 
 #: src/app/qml/dialogs/ConfirmRenameDialog.qml:21
 msgid "Enter a new name"
-msgstr ""
+msgstr "Upiši novo ime"
 
 #: src/app/qml/dialogs/CreateItemDialog.qml:14
 msgid "Create Item"
@@ -274,26 +275,26 @@ msgstr ""
 
 #: src/app/qml/dialogs/CreateItemDialog.qml:25
 msgid "Create file"
-msgstr ""
+msgstr "Stvori datoteku"
 
 #: src/app/qml/dialogs/CreateItemDialog.qml:34
 #, qt-format
 msgid "Created file '%1'"
-msgstr ""
+msgstr "Datoteka „%1” je stvorena"
 
 #: src/app/qml/dialogs/CreateItemDialog.qml:46
 msgid "Create Folder"
-msgstr ""
+msgstr "Stvori mapu"
 
 #: src/app/qml/dialogs/CreateItemDialog.qml:53
 #, qt-format
 msgid "Created folder '%1'"
-msgstr ""
+msgstr "Mapa „%1” je stvorena"
 
 #: src/app/qml/dialogs/ExtractingDialog.qml:23
 #, qt-format
 msgid "Extracting archive '%1'"
-msgstr ""
+msgstr "Raspakiranje arhive „%1”"
 
 #: src/app/qml/dialogs/ExtractingDialog.qml:35
 #: src/app/qml/dialogs/NotifyDialog.qml:30
@@ -304,12 +305,12 @@ msgstr "U redu"
 
 #: src/app/qml/dialogs/ExtractingDialog.qml:59
 msgid "Extracting failed"
-msgstr ""
+msgstr "Raspakiranje neuspjelo"
 
 #: src/app/qml/dialogs/ExtractingDialog.qml:60
 #, qt-format
 msgid "Extracting the archive '%1' failed."
-msgstr ""
+msgstr "Raspakiranje arhive „%1” neuspjelo."
 
 #: src/app/qml/dialogs/FileActionDialog.qml:30
 msgid "Choose action"
@@ -350,7 +351,7 @@ msgstr "U redu"
 
 #: src/app/qml/dialogs/OpenArchiveDialog.qml:8
 msgid "Archive file"
-msgstr ""
+msgstr "Datoteka arhive"
 
 #: src/app/qml/dialogs/OpenArchiveDialog.qml:9
 msgid "Do you want to extract the archive here?"
@@ -359,11 +360,11 @@ msgstr ""
 #: src/app/qml/dialogs/OpenArchiveDialog.qml:28
 #: src/app/qml/dialogs/OpenWithDialog.qml:44
 msgid "Open with another app"
-msgstr ""
+msgstr "Otvori s jednom drugom aplikacijom"
 
 #: src/app/qml/dialogs/OpenWithDialog.qml:8
 msgid "Open file"
-msgstr ""
+msgstr "Otvori datoteku"
 
 #: src/app/qml/dialogs/OpenWithDialog.qml:9
 msgid "What do you want to do with the clicked file?"
@@ -371,20 +372,20 @@ msgstr ""
 
 #: src/app/qml/dialogs/OpenWithDialog.qml:22
 msgid "Preview"
-msgstr ""
+msgstr "Pregled"
 
 #: src/app/qml/filemanager.qml:185
 msgid "successfully saved: "
-msgstr ""
+msgstr "uspješno spremljeno: "
 
 #: src/app/qml/filemanager.qml:188
 msgid "failed to save: "
-msgstr ""
+msgstr "neuspjelo spremanje: "
 
 #: src/app/qml/filemanager.qml:190
 #, qt-format
 msgid "into: %1"
-msgstr ""
+msgstr "u: %1"
 
 #: src/app/qml/filemanager.qml:194
 msgid ""
@@ -394,7 +395,7 @@ msgstr ""
 
 #: src/app/qml/filemanager.qml:205
 msgid "Import Results"
-msgstr ""
+msgstr "Rezultati uvoza"
 
 #: src/app/qml/ui/FileDetailsPopover.qml:34
 msgid "Readable"
@@ -410,23 +411,23 @@ msgstr ""
 
 #: src/app/qml/ui/FileDetailsPopover.qml:100
 msgid "Where:"
-msgstr ""
+msgstr "Gdje:"
 
 #: src/app/qml/ui/FileDetailsPopover.qml:127
 msgid "Created:"
-msgstr ""
+msgstr "Stvoreno:"
 
 #: src/app/qml/ui/FileDetailsPopover.qml:141
 msgid "Modified:"
-msgstr ""
+msgstr "Promijenjeno:"
 
 #: src/app/qml/ui/FileDetailsPopover.qml:155
 msgid "Accessed:"
-msgstr ""
+msgstr "Pristupljeno:"
 
 #: src/app/qml/ui/FileDetailsPopover.qml:176
 msgid "Permissions:"
-msgstr ""
+msgstr "Dozvole:"
 
 #: src/app/qml/ui/FileDetailsPopover.qml:184
 msgid "Close"
@@ -434,24 +435,24 @@ msgstr "Zatvori"
 
 #: src/app/qml/ui/FolderListPage.qml:249 src/app/qml/ui/FolderListPage.qml:304
 msgid "Restricted access"
-msgstr ""
+msgstr "Ograničen pristup"
 
 #: src/app/qml/ui/FolderListPage.qml:253
 msgid ""
 "Authentication is required in order to see all the content of this folder."
-msgstr ""
+msgstr "Za prikaz sadržaja ove mape potrebna je autentifikacija."
 
 #: src/app/qml/ui/FolderListPage.qml:290
 msgid "No files"
-msgstr ""
+msgstr "Nema datoteka"
 
 #: src/app/qml/ui/FolderListPage.qml:291
 msgid "This folder is empty."
-msgstr ""
+msgstr "Ova mapa je prazna."
 
 #: src/app/qml/ui/FolderListPage.qml:305
 msgid "Authentication is required in order to see the content of this folder."
-msgstr ""
+msgstr "Za prikaz sadržaja ove mape potrebna je autentifikacija."
 
 #: src/app/qml/ui/FolderListPage.qml:320
 msgid "File operation error"
