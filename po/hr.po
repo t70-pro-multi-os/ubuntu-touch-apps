@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: lomiri-filemanager-app\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2022-10-07 09:00+0000\n"
-"PO-Revision-Date: 2025-02-06 10:51+0000\n"
+"PO-Revision-Date: 2025-02-07 15:53+0000\n"
 "Last-Translator: Milo Ivir <mail@milotype.de>\n"
 "Language-Team: Croatian <https://hosted.weblate.org/projects/lomiri/"
 "lomiri-filemanager-app/hr/>\n"
@@ -399,15 +399,15 @@ msgstr "Rezultati uvoza"
 
 #: src/app/qml/ui/FileDetailsPopover.qml:34
 msgid "Readable"
-msgstr ""
+msgstr "Čitanje"
 
 #: src/app/qml/ui/FileDetailsPopover.qml:37
 msgid "Writable"
-msgstr ""
+msgstr "Pisanje"
 
 #: src/app/qml/ui/FileDetailsPopover.qml:40
 msgid "Executable"
-msgstr ""
+msgstr "Izvršna datoteka"
 
 #: src/app/qml/ui/FileDetailsPopover.qml:100
 msgid "Where:"
@@ -440,7 +440,7 @@ msgstr "Ograničen pristup"
 #: src/app/qml/ui/FolderListPage.qml:253
 msgid ""
 "Authentication is required in order to see all the content of this folder."
-msgstr "Za prikaz sadržaja ove mape potrebna je autentifikacija."
+msgstr "Za prikaz svog sadržaja ove mape potrebna je autentifikacija."
 
 #: src/app/qml/ui/FolderListPage.qml:290
 msgid "No files"
@@ -469,7 +469,7 @@ msgstr[1] ""
 #: src/app/qml/ui/FolderListPageDefaultHeader.qml:41
 #: src/app/qml/ui/FolderListPagePickModeHeader.qml:46
 msgid "Search Results"
-msgstr ""
+msgstr "Rezultati pretrage"
 
 #: src/app/qml/ui/FolderListPageDefaultHeader.qml:68
 #: src/app/qml/ui/FolderListPagePickModeHeader.qml:73
@@ -479,21 +479,21 @@ msgstr "Traži..."
 #: src/app/qml/ui/FolderListPageDefaultHeader.qml:118
 #: src/app/qml/ui/FolderListPagePickModeHeader.qml:125
 msgid "File Contents"
-msgstr ""
+msgstr "Sadržaj datoteka"
 
 #: src/app/qml/ui/FolderListPageDefaultHeader.qml:134
 #: src/app/qml/ui/FolderListPagePickModeHeader.qml:141
 msgid "Recursive"
-msgstr ""
+msgstr "Rekurzivno"
 
 #: src/app/qml/ui/FolderListPageDefaultHeader.qml:135
 #: src/app/qml/ui/FolderListPagePickModeHeader.qml:142
 msgid "Note: Slow in large directories"
-msgstr ""
+msgstr "Napomena: sporo u velikim direktorijima"
 
 #: src/app/qml/ui/FolderListPageDefaultHeader.qml:208
 msgid "Cleared clipboard"
-msgstr ""
+msgstr "Sadržaj međuspremnika izbrisan"
 
 #: src/app/qml/ui/FolderListPageDefaultHeader.qml:217
 msgid "Paste files"
@@ -508,16 +508,16 @@ msgstr[1] ""
 #: src/app/qml/ui/FolderListPageDefaultHeader.qml:230
 #, qt-format
 msgid "Added '%1' to Places"
-msgstr ""
+msgstr "Datoteka „%1” dodana u „Mjesta”"
 
 #: src/app/qml/ui/FolderListPagePickModeHeader.qml:33
 msgid "Save here"
-msgstr ""
+msgstr "Spremi ovdje"
 
 #: src/app/qml/ui/FolderListPagePickModeHeader.qml:35
 #, qt-format
 msgid "Select files (%1 selected)"
-msgstr ""
+msgstr "Odaberi datoteke (odabrano: %1)"
 
 #: src/app/qml/ui/FolderListPageSelectionHeader.qml:36
 #, qt-format
