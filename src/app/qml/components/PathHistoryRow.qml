@@ -259,7 +259,7 @@ ListView {
 
             Row {
                 id: delegateRow
-                anchors.verticalCenter: parent.verticalCenter
+                anchors.verticalCenter: parent ? parent.verticalCenter : undefined
                 //spacing: units.gu(0.5)
 
                 property bool isHomePath: styledItem.name == "~"
@@ -274,7 +274,7 @@ ListView {
                 }
 
                 Label {
-                    anchors.verticalCenter: parent.verticalCenter
+                    anchors.verticalCenter: parent ? parent.verticalCenter : undefined
                     width: Math.min(implicitWidth, labelMaximumWidth)
                     textSize: labelTextSize
                     elide: Text.ElideMiddle
@@ -285,7 +285,7 @@ ListView {
 
                 Icon {
                     id: delIcon
-                    anchors.verticalCenter: parent.verticalCenter
+                    anchors.verticalCenter: parent ? parent.verticalCenter : undefined
                     width: visible ? units.gu(2) : 0
                     height: width
                     name: delegateRow.isRootPath

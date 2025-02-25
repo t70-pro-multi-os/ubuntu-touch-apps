@@ -97,20 +97,12 @@ SidebarPageLayout {
     }
 
     sidebarWidth: globalSettings.sidebarWidth
-    onSidebarWidthChanged: {
-        if (sidebarWidth > sidebarMaximumWidth)
-            globalSettings.sidebarWidth = sidebarMaximumWidth
-        else if (sidebarWidth < sidebarMinimumWidth)
-            globalSettings.sidebarWidth = sidebarMinimumWidth
-        else
-            globalSettings.sidebarWidth = folderListPage.sidebarWidth
-    }
 
     Binding {
         when: !sidebarResizing
-        target: folderListPage
+        target: globalSettings
         property: "sidebarWidth"
-        value: globalSettings.sidebarWidth
+        value: folderListPage.sidebarWidth
     }
 
     sidebarActive: mainView.wideAspect
@@ -243,7 +235,7 @@ SidebarPageLayout {
         Component {
             id: authReqHeader
             ListItem {
-                anchors { left: parent.left; right: parent.right }
+                anchors { left: parent ? parent.left : undefined; right: parent ? parent.right : undefined }
                 divider.visible: false
                 height: layout.height
                 ListItemLayout {

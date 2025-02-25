@@ -149,7 +149,7 @@ QtObject {
         }
 
         FMActions.ArchiveExtract {
-            visible: folderModel.getArchiveType(model.fileName) !== "" && importMode
+            visible: typeof (model) !== "undefined" && folderModel.getArchiveType(model.fileName) !== "" && importMode
             onTriggered: folderListPage.openFile(model, true)
         }
 
@@ -207,12 +207,12 @@ QtObject {
         }
 
         FMActions.Terminal {
-            visible: model.isDir
+            visible: typeof (model) !== "undefined" && model.isDir
             onTriggered: Qt.openUrlExternally("terminal://?path=" + model.filePath)
         }
 
         FMActions.Share {
-            visible: !model.isDir && importMode
+            visible: typeof (model) !== "undefined" && !model.isDir && importMode
             onTriggered: folderListPage.openFile(model, true)
         }
     }
