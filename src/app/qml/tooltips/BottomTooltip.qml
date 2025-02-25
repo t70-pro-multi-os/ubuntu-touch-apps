@@ -9,7 +9,6 @@ Template.Tooltip {
 
     property var message
 
-    anchors.bottom: parent.bottom
     Rectangle {
         anchors.fill: parent
         color: theme.palette.normal.background
