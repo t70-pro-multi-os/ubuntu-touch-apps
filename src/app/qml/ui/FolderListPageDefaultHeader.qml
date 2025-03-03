@@ -9,10 +9,19 @@ import "../actions" as FMActions
 PageHeader {
     id: rootItem
 
+    property bool narrowAspect: false
+    property bool selectionMode: false
+    property bool contentHubMode: false
+    property bool importMode: false
+
+    readonly property bool selectionHeaderMode: selectionMode && !contentHubMode
+    readonly property bool pickHeaderMode: selectionMode && contentHubMode
+
     // temp
     property var fileOperationDialog
     property var folderPage
     property var folderModel
+    property var selectionManager: folderModel.model.selectionObject
     property var showPanelAction
     property var popover
     property bool showSearchBar: false
@@ -20,36 +29,78 @@ PageHeader {
     property bool searchFilesOptionChecked: false
     property int queryModeIndex: 0
 
+    property var leadingActions: []
+    property var trailingActions: []
+    property var secondaryTrailingActions: []
+    property var extensionLeadingActions: []
+    property var extensionTrailingActions: []
+
     title: FmUtils.basename(folderModel.path)
 
-    contents: Item {
+    function enterSearch() {
+        showSearchBar = !showSearchBar;
+        if (popover && !showSearchBar)
+            searchField.__closePopover()
+    }
+
+    contents: RowLayout {
         anchors.fill: parent
 
-        ListItemLayout {
-            id: titleItem
-            anchors.verticalCenter: parent.verticalCenter
-            title.text: showSearchBar && searchField.text.trim().length ? t_metrics.text : rootItem.title
-            subtitle.text: i18n.tr("%1 item", "%1 items", folderModel.count).arg(folderModel.count)
-            title.elide: Text.ElideRight
-            title.wrapMode: Text.WrapAtWordBoundaryOrAnywhere
-            title.maximumLineCount: 3
-            width: showSearchBar ? Math.max(units.gu(15), t_metrics.width*0.75) : parent.width
+        ColumnLayout {
+            Layout.leftMargin: units.gu(1)
+            Layout.rightMargin: units.gu(1)
 
-            TextMetrics {
-                id: t_metrics
-                font: titleItem.title.font
-                text: i18n.tr("Search Results")
+            spacing: 0
+
+            Label {
+                id: titleItem
+
+                Layout.fillWidth: true
+
+                text: {
+                    if (rootItem.selectionHeaderMode) {
+                        return i18n.tr("%1 item selected", "%1 items selected", rootItem.selectionManager.counter).arg(rootItem.selectionManager.counter)
+                    }
+
+                    return showSearchBar && searchField.text.trim().length ? t_metrics.text : rootItem.title
+                }
+                elide: Text.ElideRight
+                wrapMode: Text.WrapAtWordBoundaryOrAnywhere
+                maximumLineCount: 2
+
+                TextMetrics {
+                    id: t_metrics
+                    font: titleItem.font
+                    text: i18n.tr("Search Results")
+                }
+            }
+
+            Label {
+                Layout.fillWidth: true
+
+                text: {
+                    if (rootItem.selectionHeaderMode) {
+                        return rootItem.title
+                    }
+
+                    if (rootItem.contentHubMode) {
+                        if (rootItem.importMode) {
+                            i18n.tr("Save here")
+                        } else {
+                            i18n.tr("Select files (%1 selected)", rootItem.selectionManager.counter).arg(rootItem.selectionManager.counter)
+                        }
+                    }
+                    return i18n.tr("%1 item", "%1 items", rootItem.folderModel.count).arg(rootItem.folderModel.count)
+                }
+                textSize: Label.Small
             }
         }
 
         TextField {
             id: searchField
             visible: showSearchBar
-            anchors {
-                right: parent.right
-                left: titleItem.right
-                verticalCenter: parent.verticalCenter
-            }
+
+            Layout.alignment: Qt.AlignVCenter
 
             function __openPopover() {
                 if (!popover) {
@@ -73,11 +124,15 @@ PageHeader {
             // Force active focus when this becomes the current PageHead state and
             // show OSK if appropriate.
             onVisibleChanged: {
+                if (rootItem.contentHubMode) {
+                    folderModel.model.setImporting(rootItem.contentHubMode && rootItem.importMode);
+                }
                 if (visible)
                     forceActiveFocus()
                 else
                     folderModel.model.setSearchString("");
             }
+
             onActiveFocusChanged: {
                 if (!popover && activeFocus)
                     this.__openPopover()
@@ -93,6 +148,27 @@ PageHeader {
                 property: "searchString"
                 value: searchField.text
             }
+        }
+
+        // Spacer
+        Item {
+            Layout.fillWidth: true
+        }
+
+        ActionBar {
+            id: secondaryTrailingActionBar
+
+            Layout.fillHeight: true
+            Layout.alignment: Qt.AlignRight
+
+            actions: rootItem.secondaryTrailingActions
+        }
+
+        Components.VerticalDivider {
+            Layout.fillHeight: true
+            Layout.margins: units.gu(1)
+
+            visible: secondaryTrailingActionBar.width > 0
         }
 
         Component {
@@ -112,6 +188,7 @@ PageHeader {
                     }
 
                     ListItem {
+                        visible: !(rootItem.contentHubMode && rootItem.importMode)
                         height: filesOptionLayout.height + (divider.visible ? divider.height : 0)
                         ListItemLayout {
                             id: filesOptionLayout
@@ -149,96 +226,16 @@ PageHeader {
         }
     }
 
-    extension: Components.PathHistoryRow {
+    extension: PathHistoryToolbar {
         folderModel: rootItem.folderModel
+        leadingActionBar.actions: rootItem.extensionLeadingActions
+        trailingActionBar.actions: rootItem.extensionTrailingActions
     }
 
-    FMActions.GoBack {
-        id: goBackAction
-        onTriggered: folderModel.goBack()
-    }
+    leadingActionBar.actions: rootItem.leadingActions
 
-    FMActions.PlacesBookmarks {
-        id: placesBookmarkAction
-        onTriggered: {
-            var pp = pageStack.push(Qt.resolvedUrl("PlacesPage.qml"), { folderModel: rootItem.folderModel })
-            pp.pathClicked.connect(function() {
-                pp.pageStack.pop()
-            })
-        }
-    }
-
-    leadingActionBar.actions: showPanelAction.visible ? showPanelAction : placesBookmarkAction
-
-    trailingActionBar.numberOfSlots: 5
-    trailingActionBar.actions: [
-        FMActions.Settings {
-            onTriggered: PopupUtils.open(Qt.resolvedUrl("ViewPopover.qml"), mainView, { folderListModel: folderModel.model })
-        },
-        FMActions.Properties {
-            visible: !showSearchBar
-            onTriggered: {
-                print(text)
-                PopupUtils.open(Qt.resolvedUrl("../ui/FileDetailsPopover.qml"), mainView,{ "model": folderModel.model })
-            }
-        },
-        FMActions.Search {
-            id: searchButton
-            onTriggered: {
-                showSearchBar = !showSearchBar;
-                if (popover && !showSearchBar)
-                    searchField.__closePopover()
-            }
-        },
-        FMActions.NewItem {
-            visible: !showSearchBar
-            property bool smallText: true
-            enabled: folderModel.model.isWritable
-            onTriggered: {
-                print(text)
-                PopupUtils.open(Qt.resolvedUrl("../dialogs/CreateItemDialog.qml"), mainView, { folderPage: folderPage, folderModel: folderModel.model })
-            }
-        },
-        FMActions.FileClearSelection {
-            clipboardUrlsCounter: folderModel.model.clipboardUrlsCounter
-            visible: folderModel.model.clipboardUrlsCounter > 0 && !showSearchBar
-            onTriggered: {
-                console.log("Clearing clipboard")
-                folderModel.model.clearClipboard()
-                folderPage.tooltipMsg = i18n.tr("Cleared clipboard")
-            }
-        },
-        FMActions.FilePaste {
-            property bool smallText: true
-            clipboardUrlsCounter: folderModel.model.clipboardUrlsCounter
-            visible: folderModel.model.clipboardUrlsCounter > 0 && !showSearchBar
-            onTriggered: {
-                console.log("Pasting to current folder items of count " + folderModel.model.clipboardUrlsCounter)
-                fileOperationDialog.startOperation(i18n.tr("Paste files"))
-                folderModel.model.paste()
-                folderPage.tooltipMsg = i18n.tr("Pasted item", "Pasted items", folderModel.model.clipboardUrlsCounter)
-
-                // We want this in a mobile environment.
-                folderModel.model.clearClipboard()
-            }
-        },
-        FMActions.AddBookmark {
-            visible: !folderModel.model.clipboardUrlsCounter > 0 && !showSearchBar
-            onTriggered: {
-                print(text)
-                folderModel.places.addLocation(folderModel.model.path)
-                folderPage.tooltipMsg = i18n.tr("Added '%1' to Places").arg(folderModel.model.fileName)
-
-            }
-        },
-        FMActions.Terminal {
-            visible: !showSearchBar
-            onTriggered: {
-                print(text)
-                Qt.openUrlExternally("terminal://?path=" + folderModel.model.path)
-            }
-        }
-    ]
+    trailingActionBar.numberOfSlots: rootItem.narrowAspect ? 3 : 5
+    trailingActionBar.actions: rootItem.trailingActions
 
     // *** STYLE HINTS ***
 
