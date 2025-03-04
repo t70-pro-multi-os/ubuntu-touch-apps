@@ -22,6 +22,7 @@ import Lomiri.Components.Popups 1.3
 import Lomiri.Components.Extras.PamAuthentication 0.1
 import Qt.labs.settings 1.0
 import Lomiri.Content 1.3
+import QtQuick.Window 2.12
 
 // This makes the Lomiri Thumbnailer available in all the other QML documents.
 import Lomiri.Thumbnailer 0.1
@@ -49,7 +50,12 @@ MainView {
         }
     }
 
+    // screenPhysicalWidth & screenPhysicalHeight are from main.cpp and in millimeters
+    readonly property real screenDiagonal: Math.sqrt(Math.pow(screenPhysicalWidth, 2) + Math.pow(screenPhysicalHeight, 2)) / 25.4
+    readonly property bool isLargeDisplay: screenDiagonal >= 12 // >= 10 inches
+
     property bool wideAspect: width > units.gu(80)
+    property bool tallAspect: height > units.gu(60)
 
     property bool fullAccessGranted: noAuthentication || !authentication.requireAuthentication || !globalSettings.requireAuthenticationForFullAccess
     property bool isContentHub: false

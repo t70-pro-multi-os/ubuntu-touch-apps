@@ -1,5 +1,6 @@
 /*
  * Copyright (C) 2016, 2017 Stefano Verzegnassi
+ * Copyright (C) 2025 UBports Foundation
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License version 3 as
@@ -24,7 +25,7 @@ import "../backend"
 
 ListView {
     id: rootItem
-    anchors { left: parent.left; right: parent.right }
+
     implicitHeight: units.gu(4)
 
     rightMargin: rootItem.width * 0.382
@@ -186,7 +187,7 @@ ListView {
         }
 
         // TODO: Uncomment when UITK will support this property
-        enabled: rootItem.contentX != 0 && (rootItem.contentWidth > rootItem.width)  // && QuickUtils.mouseAttached
+        enabled: rootItem.contentX != 0 // && QuickUtils.mouseAttached
         visible: enabled  // Don't steal mouse event when not enabled
 
         hoverEnabled: true

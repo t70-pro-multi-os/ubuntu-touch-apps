@@ -36,6 +36,9 @@ QtObject {
 
     property alias busy: __model.awaitingResults
     property alias canGoBack: __model.canGoBack
+    property alias canGoForward: __model.canGoForward
+    property bool canGoHome: __model.canGoHome
+    property bool canGoUp: __model.canGoUp
 
     property bool showHiddenFiles: false
     property string sortingMethod: "Name" // or "Date"
@@ -53,9 +56,21 @@ QtObject {
         refresh()
     }
 
+    /* Go to the home directory */
+    function goHome() {
+        model.goHome()
+        path = model.path
+    }
+
     /* Go to last folder visited */
     function goBack() {
         model.goBack()
+        path = model.path
+    }
+
+    /* Go to next folder visited */
+    function goForward() {
+        model.goForward()
         path = model.path
     }
 
