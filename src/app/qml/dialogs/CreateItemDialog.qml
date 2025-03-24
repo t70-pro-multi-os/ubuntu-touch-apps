@@ -10,6 +10,7 @@ Dialog {
 
     property var folderPage
     property var folderModel
+    property bool folderOnly: false
 
     title: i18n.tr("Create Item")
     text: i18n.tr("Enter name for new item")
@@ -24,6 +25,7 @@ Dialog {
         id: createFile
         text: i18n.tr("Create file")
         color: theme.palette.normal.positive
+        visible: !dialog.folderOnly
         onClicked: {
             inputText.focus = false
             console.log("Create file accepted", inputText.text)
@@ -44,6 +46,7 @@ Dialog {
     Button {
         id: createFolder
         text: i18n.tr("Create Folder")
+        color: dialog.folderOnly ? theme.palette.normal.positive : theme.palette.normal.base
         onClicked: {
             inputText.focus = false
             console.log("Create folder accepted", inputText.text)

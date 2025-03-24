@@ -106,7 +106,7 @@ Item {
     }
 
     readonly property var pickerModeTrailingActions: [
-        cancelPickerModeAction, selectAction, searchAction
+        cancelPickerModeAction, selectAction, newAction, searchAction
     ]
 
     readonly property var bottomToolbarSecondaryTrailingActionBar: {
@@ -221,13 +221,15 @@ Item {
             },
             FMActions.NewItem {
                 id: newAction
-                visible: !rootItem.searchBarIsShown
+                // Hide when in export mode since we don't expect users to create new folders in this case
+                visible: !rootItem.searchBarIsShown && !(rootItem.contentHubMode && !rootItem.importMode)
                 property bool smallText: true
                 enabled: folderModel.model.isWritable
                 shortcut: "Ctrl+Shift+N"
                 onTriggered: {
                     print(text)
-                    PopupUtils.open(Qt.resolvedUrl("../dialogs/CreateItemDialog.qml"), mainView, { folderPage: folderListPage, folderModel: folderModel.model })
+                    let props = { folderPage: folderListPage, folderModel: folderModel.model, folderOnly: rootItem.contentHubMode && rootItem.importMode }
+                    PopupUtils.open(Qt.resolvedUrl("../dialogs/CreateItemDialog.qml"), mainView, props)
                 }
             },
             FMActions.FileClearSelection {
