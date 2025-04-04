@@ -51,7 +51,7 @@ MainView {
 
     property bool wideAspect: width > units.gu(80)
 
-    property bool fullAccessGranted: noAuthentication || !authentication.requireAuthentication
+    property bool fullAccessGranted: noAuthentication || !authentication.requireAuthentication || !globalSettings.requireAuthenticationForFullAccess
     property bool isContentHub: false
     property bool importMode: true
 

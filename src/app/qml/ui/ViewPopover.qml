@@ -94,4 +94,22 @@ Dialog {
         model: [ i18n.tr("System"), i18n.tr("Light"), i18n.tr("Dark") ]
         onSelectedIndexChanged: globalSettings.theme = selectedIndex
     }
+
+    ListItem {
+        ListItemLayout {
+            anchors { left: parent.left; right: parent.right }
+            anchors.leftMargin: units.gu(-2)
+            anchors.rightMargin: units.gu(-2)
+
+            subtitle.text: i18n.tr("Full access authentication")
+            subtitle.textSize: Label.Medium
+
+            Switch {
+                SlotsLayout.position: SlotsLayout.Last
+
+                checked: globalSettings.requireAuthenticationForFullAccess
+                onCheckedChanged: globalSettings.requireAuthenticationForFullAccess = checked
+            }
+        }
+    }
 }
