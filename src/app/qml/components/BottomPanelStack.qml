@@ -9,12 +9,6 @@ Rectangle {
     color: theme.palette.normal.background
     height: layout.height
 
-    anchors {
-        left: parent.left
-        right: parent.right
-        bottom: parent.bottom
-    }
-
     Column {
         id: layout
         anchors {

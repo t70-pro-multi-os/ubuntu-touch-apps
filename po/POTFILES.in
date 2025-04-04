@@ -66,8 +66,6 @@ src/app/qml/tooltips/template/Tooltip.qml
 src/app/qml/ui/FileDetailsPopover.qml
 src/app/qml/ui/FolderListPage.qml
 src/app/qml/ui/FolderListPageDefaultHeader.qml
-src/app/qml/ui/FolderListPagePickModeHeader.qml
-src/app/qml/ui/FolderListPageSelectionHeader.qml
 src/app/qml/ui/ImagePreview.qml
 src/app/qml/ui/PlacesPage.qml
 src/app/qml/ui/ViewPopover.qml

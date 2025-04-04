@@ -20,6 +20,7 @@ PageTreeNode {
     property Action showPanelAction: Actions.ShowPanel {
         checkable: true
         visible: enabled
+        shortcut: "Ctrl+Shift+O"
         enabled: rootItem.sidebarActive
     }
 

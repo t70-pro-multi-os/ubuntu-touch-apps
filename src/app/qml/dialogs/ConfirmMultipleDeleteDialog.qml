@@ -8,6 +8,7 @@ ConfirmDialog {
     id: rootItem
 
     property var folderModel
+    property var selectionManager
     property var fileOperationDialog
     property var paths
 

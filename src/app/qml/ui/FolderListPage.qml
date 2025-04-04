@@ -114,46 +114,70 @@ SidebarPageLayout {
     mainLoader.sourceComponent: Page {
         id: folderPage
 
-        // *** HEADERS ***
+        readonly property bool narrowAspect: width <= units.gu(50)
+        readonly property bool displayBottomToolbar: !mainView.isLargeDisplay && mainView.tallAspect
+        readonly property var selectionManager: pageModel.model.selectionObject
 
-        header: defaultHeader
-
-        FolderListPageDefaultHeader {
+        header: FolderListPageDefaultHeader {
             id: defaultHeader
             fileOperationDialog: fileOperationDialogObj
             folderPage: folderListPage
             folderModel: pageModel
-            showPanelAction: folderListPage.showPanelAction
-            visible: !selectionMode
-            enabled: visible
-        }
+            narrowAspect: folderPage.narrowAspect
+            selectionMode: folderPage.selectionMode
+            contentHubMode: mainView.isContentHub
+            importMode: mainView.importMode
 
-        FolderListPageSelectionHeader {
-            id: selectionHeader
-            fileOperationDialog: fileOperationDialogObj
-            folderPage: folderListPage
-            folderModel: pageModel
-            selectorMode: fileSelectorMode
-            openDefault: globalSettings.openDefault
-            visible: selectionMode && !isContentHub
-            enabled: visible
-        }
+            leadingActions: {
+                if (selectionMode && !isContentHub) {
+                    return actionsCollection.selectionLeadingActions
+                }
 
-        FolderListPagePickModeHeader {
-            id: pickModeHeader
-            folderModel: pageModel
-            visible: selectionMode && isContentHub
-            enabled: visible
+                return actionsCollection.defaultLeadingActions
+            }
+
+            trailingActions: {
+                if (selectionMode) {
+                    if (isContentHub) {
+                        return actionsCollection.pickerModeTrailingActions
+                    } else {
+                        return actionsCollection.selectionTrailingActions
+                    }
+                }
+
+                return actionsCollection.defaultTrailingActions
+            }
+
+            secondaryTrailingActions: actionsCollection.defaultHeaderSecondaryTrailingActions
+            extensionLeadingActions: actionsCollection.extensionLeadingActions
+            extensionTrailingActions: actionsCollection.extensionTrailingActions
         }
 
         // FIXME: Clearing selection (by cancel btn in the header, or changing the folder, should exit selection mode)
         readonly property bool selectionMode: fileSelectorMode || folderSelectorMode
 
+        ActionsCollection {
+            id: actionsCollection
+
+            fileOperationDialog: fileOperationDialogObj
+            folderPage: folderListPage
+            folderModel: pageModel
+            selectionMode: folderPage.selectionMode
+            contentHubMode: mainView.isContentHub
+            importMode: mainView.importMode
+            narrowAspect: folderPage.narrowAspect
+            displayBottomToolbar: folderPage.displayBottomToolbar
+            searchBarIsShown: defaultHeader.showSearchBar
+            openDefault: globalSettings.openDefault
+
+            onEnterSearch: defaultHeader.enterSearch()
+        }
+
         Loader {
             id: viewLoader
             anchors.fill: parent
             anchors.topMargin: folderPage.header.height
-            anchors.bottomMargin: bottomTooltip.height
+            anchors.bottomMargin: bottomPanelStack.height
 
 
             sourceComponent: {
@@ -168,7 +192,11 @@ SidebarPageLayout {
         BottomPanelStack {
             id: bottomPanelStack
 
-            onHeightChanged: console.log(height)
+            anchors {
+                left: parent.left
+                right: parent.right
+                bottom: parent.bottom
+            }
 
             Tooltips.BottomTooltip {
                 id: bottomTooltip
@@ -179,14 +207,44 @@ SidebarPageLayout {
                     tooltipTimer.restart()
                 }
             }
-        }
 
+            Loader {
+                id: bottomToolbar
+                active: folderPage.displayBottomToolbar
+                asynchronous: true
+                sourceComponent: bottomToolbarComponent
+                height: item ? units.gu(7) : 0
+                anchors {
+                    left: parent.left
+                    right: parent.right
+                }
+            }
+        }
 
         Rectangle {
             anchors { bottom: bottomPanelStack.top; left: parent.left; right: parent.right; }
             height: units.dp(1)
             color: theme.palette.normal.base
             visible: viewLoader.item.flickableItem.contentHeight > viewLoader.item.flickableItem.height
+        }
+
+        Component {
+            id: bottomToolbarComponent
+
+            BottomNavigationToolbar {
+                anchors {
+                    left: parent.left
+                    right: parent.right
+                    bottom: parent.bottom
+                }
+
+                secondaryTrailingActionBar.actions: actionsCollection.bottomToolbarSecondaryTrailingActionBar
+                trailingActionBar.actions: actionsCollection.bottomToolbarTrailingActionBar
+                leadingActionBar.actions: actionsCollection.bottomToolbarLeadingActionBar
+
+                swipeLeftAction: actionsCollection.goBackAction
+                swipeRightAction: actionsCollection.goForwardAction
+            }
         }
 
         // *** VIEW COMPONENTS ***
@@ -365,6 +423,19 @@ SidebarPageLayout {
             interval: 2000
             onTriggered: {
                 bottomTooltip.visible = false
+            }
+        }
+
+        MouseArea {
+            anchors.fill: parent
+            acceptedButtons: Qt.ForwardButton | Qt.BackButton
+
+            onClicked: {
+                if (mouse.button == Qt.BackButton) {
+                    actionsCollection.goBackAction.trigger()
+                } else if (mouse.button == Qt.ForwardButton) {
+                    actionsCollection.goForwardAction.trigger()
+                }
             }
         }
     }
