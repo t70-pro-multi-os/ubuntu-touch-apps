@@ -28,6 +28,8 @@ Item {
 
     readonly property bool resizing: resizerSensing.pressed
 
+    width: units.gu(20)
+
     Rectangle {
         id: verticalDivider
         anchors {

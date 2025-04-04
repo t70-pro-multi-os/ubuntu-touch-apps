@@ -42,7 +42,7 @@ PageHeader {
 
             TextMetrics {
                 id: t_metrics
-                font: parent.title.font
+                font: titleItem.title.font
                 text: i18n.tr("Search Results")
             }
         }
