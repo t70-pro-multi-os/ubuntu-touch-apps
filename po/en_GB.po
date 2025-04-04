@@ -56,13 +56,11 @@ msgstr "Extract archive"
 #: src/app/qml/dialogs/OpenWithDialog.qml:67
 #: src/app/qml/dialogs/templates/ConfirmDialog.qml:45
 #: src/app/qml/dialogs/templates/ConfirmDialogWithInput.qml:60
-#: src/app/qml/ui/FolderListPagePickModeHeader.qml:185
-#: src/app/qml/ui/FolderListPageSelectionHeader.qml:44
 msgid "Cancel"
 msgstr "Cancel"
 
 #: src/app/qml/actions/Delete.qml:5
-#: src/app/qml/dialogs/ConfirmMultipleDeleteDialog.qml:16
+#: src/app/qml/dialogs/ConfirmMultipleDeleteDialog.qml:17
 #: src/app/qml/dialogs/ConfirmSingleDeleteDialog.qml:17
 msgid "Delete"
 msgstr "Delete"
@@ -122,13 +120,25 @@ msgstr "Properties"
 msgid "Rename"
 msgstr "Rename"
 
-#: src/app/qml/actions/Search.qml:6
+#: src/app/qml/actions/Search.qml:7
 msgid "Search"
 msgstr ""
 
 #: src/app/qml/actions/Select.qml:6
 msgid "Select"
 msgstr "Select"
+
+#: src/app/qml/actions/SelectUnselectAll.qml:6
+#, fuzzy
+#| msgid "Select All"
+msgid "Deselect all"
+msgstr "Select All"
+
+#: src/app/qml/actions/SelectUnselectAll.qml:6
+#, fuzzy
+#| msgid "Select All"
+msgid "Select all"
+msgstr "Select All"
 
 #: src/app/qml/actions/Settings.qml:6
 msgid "Settings"
@@ -213,8 +223,8 @@ msgstr "Authentication failed. Please retry"
 msgid "Authenticate"
 msgstr "Authenticate"
 
-#: src/app/qml/backend/FolderListModel.qml:122 src/app/qml/filemanager.qml:196
-#: src/app/qml/filemanager.qml:199
+#: src/app/qml/backend/FolderListModel.qml:137 src/app/qml/filemanager.qml:200
+#: src/app/qml/filemanager.qml:203
 #, fuzzy, qt-format
 #| msgid "%1 file"
 msgid "%1 file"
@@ -222,7 +232,7 @@ msgid_plural "%1 files"
 msgstr[0] "%1 file"
 msgstr[1] "%1 file"
 
-#: src/app/qml/backend/FolderListModel.qml:133
+#: src/app/qml/backend/FolderListModel.qml:148
 msgid "Folder"
 msgstr "Folder"
 
@@ -245,17 +255,17 @@ msgstr "Extract Archive"
 msgid "Are you sure you want to extract '%1' here?"
 msgstr "Are you sure you want to extract '%1' here?"
 
-#: src/app/qml/dialogs/ConfirmMultipleDeleteDialog.qml:17
+#: src/app/qml/dialogs/ConfirmMultipleDeleteDialog.qml:18
 #: src/app/qml/dialogs/ConfirmSingleDeleteDialog.qml:18
 #, qt-format
 msgid "Are you sure you want to permanently delete '%1'?"
 msgstr "Are you sure you want to permanently delete '%1'?"
 
-#: src/app/qml/dialogs/ConfirmMultipleDeleteDialog.qml:17
+#: src/app/qml/dialogs/ConfirmMultipleDeleteDialog.qml:18
 msgid "these files"
 msgstr "these files"
 
-#: src/app/qml/dialogs/ConfirmMultipleDeleteDialog.qml:20
+#: src/app/qml/dialogs/ConfirmMultipleDeleteDialog.qml:21
 #: src/app/qml/dialogs/ConfirmSingleDeleteDialog.qml:23
 msgid "Deleting files"
 msgstr "Deleting files"
@@ -379,29 +389,29 @@ msgstr "What do you want to do with the clicked file?"
 msgid "Preview"
 msgstr "Preview"
 
-#: src/app/qml/filemanager.qml:196
+#: src/app/qml/filemanager.qml:200
 msgid "successfully saved: "
 msgstr ""
 
-#: src/app/qml/filemanager.qml:199
+#: src/app/qml/filemanager.qml:203
 #, fuzzy
 #| msgid "File saved"
 msgid "failed to save: "
 msgstr "File saved"
 
-#: src/app/qml/filemanager.qml:201
+#: src/app/qml/filemanager.qml:205
 #, fuzzy, qt-format
 #| msgid "Saved to: %1"
 msgid "into: %1"
 msgstr "Saved to: %1"
 
-#: src/app/qml/filemanager.qml:205
+#: src/app/qml/filemanager.qml:209
 msgid ""
 "Warning: Content-Hub does not overwrite existing files. The following were "
 "detected:"
 msgstr ""
 
-#: src/app/qml/filemanager.qml:215
+#: src/app/qml/filemanager.qml:219
 msgid "Import Results"
 msgstr ""
 
@@ -441,119 +451,76 @@ msgstr "Permissions:"
 msgid "Close"
 msgstr ""
 
-#: src/app/qml/ui/FolderListPage.qml:251 src/app/qml/ui/FolderListPage.qml:307
+#: src/app/qml/ui/FolderListPage.qml:301 src/app/qml/ui/FolderListPage.qml:357
 msgid "Restricted access"
 msgstr "Restricted access"
 
-#: src/app/qml/ui/FolderListPage.qml:255
+#: src/app/qml/ui/FolderListPage.qml:305
 msgid ""
 "Authentication is required in order to see all the content of this folder."
 msgstr ""
 "Authentication is required in order to see all the content of this folder."
 
-#: src/app/qml/ui/FolderListPage.qml:293
+#: src/app/qml/ui/FolderListPage.qml:343
 msgid "No files"
 msgstr "No files"
 
-#: src/app/qml/ui/FolderListPage.qml:294
+#: src/app/qml/ui/FolderListPage.qml:344
 msgid "This folder is empty."
 msgstr "This folder is empty."
 
-#: src/app/qml/ui/FolderListPage.qml:308
+#: src/app/qml/ui/FolderListPage.qml:358
 msgid "Authentication is required in order to see the content of this folder."
 msgstr "Authentication is required in order to see the content of this folder."
 
-#: src/app/qml/ui/FolderListPage.qml:323
+#: src/app/qml/ui/FolderListPage.qml:373
 msgid "File operation error"
 msgstr "File operation error"
 
-#: src/app/qml/ui/FolderListPageDefaultHeader.qml:32
-#: src/app/qml/ui/FolderListPagePickModeHeader.qml:31
-#, qt-format
-msgid "%1 item"
-msgid_plural "%1 items"
-msgstr[0] "%1 item"
-msgstr[1] "%1 items"
-
-#: src/app/qml/ui/FolderListPageDefaultHeader.qml:41
-#: src/app/qml/ui/FolderListPagePickModeHeader.qml:46
-msgid "Search Results"
-msgstr ""
-
-#: src/app/qml/ui/FolderListPageDefaultHeader.qml:68
-#: src/app/qml/ui/FolderListPagePickModeHeader.qml:73
-msgid "Search..."
-msgstr ""
-
-#: src/app/qml/ui/FolderListPageDefaultHeader.qml:118
-#: src/app/qml/ui/FolderListPagePickModeHeader.qml:125
-#, fuzzy
-#| msgid "Contents:"
-msgid "File Contents"
-msgstr "Contents:"
-
-#: src/app/qml/ui/FolderListPageDefaultHeader.qml:134
-#: src/app/qml/ui/FolderListPagePickModeHeader.qml:141
-msgid "Recursive"
-msgstr ""
-
-#: src/app/qml/ui/FolderListPageDefaultHeader.qml:135
-#: src/app/qml/ui/FolderListPagePickModeHeader.qml:142
-msgid "Note: Slow in large directories"
-msgstr ""
-
-#: src/app/qml/ui/FolderListPageDefaultHeader.qml:208
-#, fuzzy
-#| msgid "Clear clipboard"
-msgid "Cleared clipboard"
-msgstr "Clear clipboard"
-
-#: src/app/qml/ui/FolderListPageDefaultHeader.qml:217
-msgid "Paste files"
-msgstr "Paste files"
-
-#: src/app/qml/ui/FolderListPageDefaultHeader.qml:219
-#, fuzzy
-#| msgid "Paste files"
-msgid "Pasted item"
-msgid_plural "Pasted items"
-msgstr[0] "Paste files"
-msgstr[1] "Paste files"
-
-#: src/app/qml/ui/FolderListPageDefaultHeader.qml:230
-#, qt-format
-msgid "Added '%1' to Places"
-msgstr ""
-
-#: src/app/qml/ui/FolderListPagePickModeHeader.qml:33
-msgid "Save here"
-msgstr "Save here"
-
-#: src/app/qml/ui/FolderListPagePickModeHeader.qml:35
-#, qt-format
-msgid "Select files (%1 selected)"
-msgstr ""
-
-#: src/app/qml/ui/FolderListPageSelectionHeader.qml:36
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:62
 #, qt-format
 msgid "%1 item selected"
 msgid_plural "%1 items selected"
 msgstr[0] "%1 item selected"
 msgstr[1] "%1 items selected"
 
-#: src/app/qml/ui/FolderListPageSelectionHeader.qml:119
-#: src/app/qml/views/FolderDelegateActions.qml:183
-msgid "Could not rename"
-msgstr "Could not rename"
-
-#: src/app/qml/ui/FolderListPageSelectionHeader.qml:120
-#: src/app/qml/views/FolderDelegateActions.qml:184
-msgid ""
-"Insufficient permissions, name contains special chars (e.g. '/'), or already "
-"exists"
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:74
+msgid "Search Results"
 msgstr ""
-"Insufficient permissions, name contains special chars (e.g. '/'), or already "
-"exists"
+
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:88
+msgid "Save here"
+msgstr "Save here"
+
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:90
+#, qt-format
+msgid "Select files (%1 selected)"
+msgstr ""
+
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:93
+#, qt-format
+msgid "%1 item"
+msgid_plural "%1 items"
+msgstr[0] "%1 item"
+msgstr[1] "%1 items"
+
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:119
+msgid "Search..."
+msgstr ""
+
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:195
+#, fuzzy
+#| msgid "Contents:"
+msgid "File Contents"
+msgstr "Contents:"
+
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:211
+msgid "Recursive"
+msgstr ""
+
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:212
+msgid "Note: Slow in large directories"
+msgstr ""
 
 #: src/app/qml/ui/ViewPopover.qml:24
 msgid "Show Hidden Files"
@@ -653,6 +620,18 @@ msgstr "Folder not accessible"
 msgid "Can not access %1"
 msgstr "Can not access %1"
 
+#: src/app/qml/views/FolderDelegateActions.qml:183
+msgid "Could not rename"
+msgstr "Could not rename"
+
+#: src/app/qml/views/FolderDelegateActions.qml:184
+msgid ""
+"Insufficient permissions, name contains special chars (e.g. '/'), or already "
+"exists"
+msgstr ""
+"Insufficient permissions, name contains special chars (e.g. '/'), or already "
+"exists"
+
 #: src/app/qml/views/FolderListView.qml:87
 msgid "Directories"
 msgstr "Directories"
@@ -669,19 +648,19 @@ msgstr "Unknown"
 msgid "path or url may not exist or cannot be read"
 msgstr "path or URL may not exist or cannot be read"
 
-#: src/plugin/folderlistmodel/dirmodel.cpp:752
+#: src/plugin/folderlistmodel/dirmodel.cpp:778
 msgid "Rename error"
 msgstr "Rename error"
 
-#: src/plugin/folderlistmodel/dirmodel.cpp:775
+#: src/plugin/folderlistmodel/dirmodel.cpp:801
 msgid "Error creating new folder"
 msgstr "Error creating new folder"
 
-#: src/plugin/folderlistmodel/dirmodel.cpp:802
+#: src/plugin/folderlistmodel/dirmodel.cpp:828
 msgid "Touch file error"
 msgstr "Touch file error"
 
-#: src/plugin/folderlistmodel/dirmodel.cpp:1415
+#: src/plugin/folderlistmodel/dirmodel.cpp:1451
 msgid "items"
 msgstr "items"
 
@@ -795,11 +774,23 @@ msgstr "net tool not found, check samba installation"
 msgid "cannot write in "
 msgstr "cannot write in "
 
+#, fuzzy
+#~| msgid "Clear clipboard"
+#~ msgid "Cleared clipboard"
+#~ msgstr "Clear clipboard"
+
+#~ msgid "Paste files"
+#~ msgstr "Paste files"
+
+#, fuzzy
+#~| msgid "Paste files"
+#~ msgid "Pasted item"
+#~ msgid_plural "Pasted items"
+#~ msgstr[0] "Paste files"
+#~ msgstr[1] "Paste files"
+
 #~ msgid "Select None"
 #~ msgstr "Select None"
-
-#~ msgid "Select All"
-#~ msgstr "Select All"
 
 #, qt-format
 #~ msgid "%1 files"

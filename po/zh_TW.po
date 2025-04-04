@@ -56,13 +56,11 @@ msgstr "解開壓縮檔"
 #: src/app/qml/dialogs/OpenWithDialog.qml:67
 #: src/app/qml/dialogs/templates/ConfirmDialog.qml:45
 #: src/app/qml/dialogs/templates/ConfirmDialogWithInput.qml:60
-#: src/app/qml/ui/FolderListPagePickModeHeader.qml:185
-#: src/app/qml/ui/FolderListPageSelectionHeader.qml:44
 msgid "Cancel"
 msgstr "取消"
 
 #: src/app/qml/actions/Delete.qml:5
-#: src/app/qml/dialogs/ConfirmMultipleDeleteDialog.qml:16
+#: src/app/qml/dialogs/ConfirmMultipleDeleteDialog.qml:17
 #: src/app/qml/dialogs/ConfirmSingleDeleteDialog.qml:17
 msgid "Delete"
 msgstr "刪除"
@@ -121,13 +119,25 @@ msgstr "屬性"
 msgid "Rename"
 msgstr "重新命名"
 
-#: src/app/qml/actions/Search.qml:6
+#: src/app/qml/actions/Search.qml:7
 msgid "Search"
 msgstr ""
 
 #: src/app/qml/actions/Select.qml:6
 msgid "Select"
 msgstr "選擇"
+
+#: src/app/qml/actions/SelectUnselectAll.qml:6
+#, fuzzy
+#| msgid "Select All"
+msgid "Deselect all"
+msgstr "全部選取"
+
+#: src/app/qml/actions/SelectUnselectAll.qml:6
+#, fuzzy
+#| msgid "Select All"
+msgid "Select all"
+msgstr "全部選取"
 
 #: src/app/qml/actions/Settings.qml:6
 msgid "Settings"
@@ -212,15 +222,15 @@ msgstr "驗證失敗，請重試"
 msgid "Authenticate"
 msgstr "驗證"
 
-#: src/app/qml/backend/FolderListModel.qml:122 src/app/qml/filemanager.qml:196
-#: src/app/qml/filemanager.qml:199
+#: src/app/qml/backend/FolderListModel.qml:137 src/app/qml/filemanager.qml:200
+#: src/app/qml/filemanager.qml:203
 #, fuzzy, qt-format
 #| msgid "%1 file"
 msgid "%1 file"
 msgid_plural "%1 files"
 msgstr[0] "%1 個檔案"
 
-#: src/app/qml/backend/FolderListModel.qml:133
+#: src/app/qml/backend/FolderListModel.qml:148
 msgid "Folder"
 msgstr "資料夾"
 
@@ -243,17 +253,17 @@ msgstr "解開壓縮檔"
 msgid "Are you sure you want to extract '%1' here?"
 msgstr "您確定要解開「%1」並將檔案放到這裡？"
 
-#: src/app/qml/dialogs/ConfirmMultipleDeleteDialog.qml:17
+#: src/app/qml/dialogs/ConfirmMultipleDeleteDialog.qml:18
 #: src/app/qml/dialogs/ConfirmSingleDeleteDialog.qml:18
 #, qt-format
 msgid "Are you sure you want to permanently delete '%1'?"
 msgstr "是否確定永久刪除「%1」？"
 
-#: src/app/qml/dialogs/ConfirmMultipleDeleteDialog.qml:17
+#: src/app/qml/dialogs/ConfirmMultipleDeleteDialog.qml:18
 msgid "these files"
 msgstr "貼上檔案"
 
-#: src/app/qml/dialogs/ConfirmMultipleDeleteDialog.qml:20
+#: src/app/qml/dialogs/ConfirmMultipleDeleteDialog.qml:21
 #: src/app/qml/dialogs/ConfirmSingleDeleteDialog.qml:23
 msgid "Deleting files"
 msgstr "刪除檔案中"
@@ -377,29 +387,29 @@ msgstr "您想如何處理已點擊的檔案？"
 msgid "Preview"
 msgstr "預覽"
 
-#: src/app/qml/filemanager.qml:196
+#: src/app/qml/filemanager.qml:200
 msgid "successfully saved: "
 msgstr ""
 
-#: src/app/qml/filemanager.qml:199
+#: src/app/qml/filemanager.qml:203
 #, fuzzy
 #| msgid "File saved"
 msgid "failed to save: "
 msgstr "檔案已儲存"
 
-#: src/app/qml/filemanager.qml:201
+#: src/app/qml/filemanager.qml:205
 #, fuzzy, qt-format
 #| msgid "Saved to: %1"
 msgid "into: %1"
 msgstr "儲存至：%1"
 
-#: src/app/qml/filemanager.qml:205
+#: src/app/qml/filemanager.qml:209
 msgid ""
 "Warning: Content-Hub does not overwrite existing files. The following were "
 "detected:"
 msgstr ""
 
-#: src/app/qml/filemanager.qml:215
+#: src/app/qml/filemanager.qml:219
 msgid "Import Results"
 msgstr ""
 
@@ -439,113 +449,73 @@ msgstr "權限："
 msgid "Close"
 msgstr ""
 
-#: src/app/qml/ui/FolderListPage.qml:251 src/app/qml/ui/FolderListPage.qml:307
+#: src/app/qml/ui/FolderListPage.qml:301 src/app/qml/ui/FolderListPage.qml:357
 msgid "Restricted access"
 msgstr "存取受限"
 
-#: src/app/qml/ui/FolderListPage.qml:255
+#: src/app/qml/ui/FolderListPage.qml:305
 msgid ""
 "Authentication is required in order to see all the content of this folder."
 msgstr "您需要進行驗證，才可以查看此資料夾的所有內容。"
 
-#: src/app/qml/ui/FolderListPage.qml:293
+#: src/app/qml/ui/FolderListPage.qml:343
 msgid "No files"
 msgstr "沒有檔案"
 
-#: src/app/qml/ui/FolderListPage.qml:294
+#: src/app/qml/ui/FolderListPage.qml:344
 msgid "This folder is empty."
 msgstr "這個資料夾是空的。"
 
-#: src/app/qml/ui/FolderListPage.qml:308
+#: src/app/qml/ui/FolderListPage.qml:358
 msgid "Authentication is required in order to see the content of this folder."
 msgstr "您需要進行驗證，才可以查看此資料夾的內容。"
 
-#: src/app/qml/ui/FolderListPage.qml:323
+#: src/app/qml/ui/FolderListPage.qml:373
 msgid "File operation error"
 msgstr "檔案操作時出錯"
 
-#: src/app/qml/ui/FolderListPageDefaultHeader.qml:32
-#: src/app/qml/ui/FolderListPagePickModeHeader.qml:31
-#, qt-format
-msgid "%1 item"
-msgid_plural "%1 items"
-msgstr[0] "%1 項"
-
-#: src/app/qml/ui/FolderListPageDefaultHeader.qml:41
-#: src/app/qml/ui/FolderListPagePickModeHeader.qml:46
-msgid "Search Results"
-msgstr ""
-
-#: src/app/qml/ui/FolderListPageDefaultHeader.qml:68
-#: src/app/qml/ui/FolderListPagePickModeHeader.qml:73
-msgid "Search..."
-msgstr ""
-
-#: src/app/qml/ui/FolderListPageDefaultHeader.qml:118
-#: src/app/qml/ui/FolderListPagePickModeHeader.qml:125
-#, fuzzy
-#| msgid "Contents:"
-msgid "File Contents"
-msgstr "內容："
-
-#: src/app/qml/ui/FolderListPageDefaultHeader.qml:134
-#: src/app/qml/ui/FolderListPagePickModeHeader.qml:141
-msgid "Recursive"
-msgstr ""
-
-#: src/app/qml/ui/FolderListPageDefaultHeader.qml:135
-#: src/app/qml/ui/FolderListPagePickModeHeader.qml:142
-msgid "Note: Slow in large directories"
-msgstr ""
-
-#: src/app/qml/ui/FolderListPageDefaultHeader.qml:208
-#, fuzzy
-#| msgid "Clear clipboard"
-msgid "Cleared clipboard"
-msgstr "清理剪貼簿"
-
-#: src/app/qml/ui/FolderListPageDefaultHeader.qml:217
-msgid "Paste files"
-msgstr "貼上檔案"
-
-#: src/app/qml/ui/FolderListPageDefaultHeader.qml:219
-#, fuzzy
-#| msgid "Paste files"
-msgid "Pasted item"
-msgid_plural "Pasted items"
-msgstr[0] "貼上檔案"
-
-#: src/app/qml/ui/FolderListPageDefaultHeader.qml:230
-#, qt-format
-msgid "Added '%1' to Places"
-msgstr ""
-
-#: src/app/qml/ui/FolderListPagePickModeHeader.qml:33
-msgid "Save here"
-msgstr "儲存"
-
-#: src/app/qml/ui/FolderListPagePickModeHeader.qml:35
-#, qt-format
-msgid "Select files (%1 selected)"
-msgstr ""
-
-#: src/app/qml/ui/FolderListPageSelectionHeader.qml:36
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:62
 #, qt-format
 msgid "%1 item selected"
 msgid_plural "%1 items selected"
 msgstr[0] "%1 選擇的項目"
 
-#: src/app/qml/ui/FolderListPageSelectionHeader.qml:119
-#: src/app/qml/views/FolderDelegateActions.qml:183
-msgid "Could not rename"
-msgstr "無法重新命名"
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:74
+msgid "Search Results"
+msgstr ""
 
-#: src/app/qml/ui/FolderListPageSelectionHeader.qml:120
-#: src/app/qml/views/FolderDelegateActions.qml:184
-msgid ""
-"Insufficient permissions, name contains special chars (e.g. '/'), or already "
-"exists"
-msgstr "權限不足、名稱包含特殊字元 (例如 「/」)，或者已存在同樣的名稱"
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:88
+msgid "Save here"
+msgstr "儲存"
+
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:90
+#, qt-format
+msgid "Select files (%1 selected)"
+msgstr ""
+
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:93
+#, qt-format
+msgid "%1 item"
+msgid_plural "%1 items"
+msgstr[0] "%1 項"
+
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:119
+msgid "Search..."
+msgstr ""
+
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:195
+#, fuzzy
+#| msgid "Contents:"
+msgid "File Contents"
+msgstr "內容："
+
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:211
+msgid "Recursive"
+msgstr ""
+
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:212
+msgid "Note: Slow in large directories"
+msgstr ""
 
 #: src/app/qml/ui/ViewPopover.qml:24
 msgid "Show Hidden Files"
@@ -646,6 +616,16 @@ msgstr "資料夾無法存取"
 msgid "Can not access %1"
 msgstr "無法存取 %1"
 
+#: src/app/qml/views/FolderDelegateActions.qml:183
+msgid "Could not rename"
+msgstr "無法重新命名"
+
+#: src/app/qml/views/FolderDelegateActions.qml:184
+msgid ""
+"Insufficient permissions, name contains special chars (e.g. '/'), or already "
+"exists"
+msgstr "權限不足、名稱包含特殊字元 (例如 「/」)，或者已存在同樣的名稱"
+
 #: src/app/qml/views/FolderListView.qml:87
 msgid "Directories"
 msgstr "目錄"
@@ -662,19 +642,19 @@ msgstr "未知"
 msgid "path or url may not exist or cannot be read"
 msgstr "此路徑或網址可能無法讀取或者並不存在"
 
-#: src/plugin/folderlistmodel/dirmodel.cpp:752
+#: src/plugin/folderlistmodel/dirmodel.cpp:778
 msgid "Rename error"
 msgstr "重新命名時出錯"
 
-#: src/plugin/folderlistmodel/dirmodel.cpp:775
+#: src/plugin/folderlistmodel/dirmodel.cpp:801
 msgid "Error creating new folder"
 msgstr "建立新的資料夾時出錯"
 
-#: src/plugin/folderlistmodel/dirmodel.cpp:802
+#: src/plugin/folderlistmodel/dirmodel.cpp:828
 msgid "Touch file error"
 msgstr "觸控檔案時出錯"
 
-#: src/plugin/folderlistmodel/dirmodel.cpp:1415
+#: src/plugin/folderlistmodel/dirmodel.cpp:1451
 msgid "items"
 msgstr "項目"
 
@@ -788,11 +768,22 @@ msgstr "沒有找到網路工具，請檢查 samba 安裝狀態"
 msgid "cannot write in "
 msgstr "無法寫入 "
 
+#, fuzzy
+#~| msgid "Clear clipboard"
+#~ msgid "Cleared clipboard"
+#~ msgstr "清理剪貼簿"
+
+#~ msgid "Paste files"
+#~ msgstr "貼上檔案"
+
+#, fuzzy
+#~| msgid "Paste files"
+#~ msgid "Pasted item"
+#~ msgid_plural "Pasted items"
+#~ msgstr[0] "貼上檔案"
+
 #~ msgid "Select None"
 #~ msgstr "取消選取"
-
-#~ msgid "Select All"
-#~ msgstr "全部選取"
 
 #, qt-format
 #~ msgid "%1 files"

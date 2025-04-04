@@ -58,13 +58,11 @@ msgstr "Pura arkisto"
 #: src/app/qml/dialogs/OpenWithDialog.qml:67
 #: src/app/qml/dialogs/templates/ConfirmDialog.qml:45
 #: src/app/qml/dialogs/templates/ConfirmDialogWithInput.qml:60
-#: src/app/qml/ui/FolderListPagePickModeHeader.qml:185
-#: src/app/qml/ui/FolderListPageSelectionHeader.qml:44
 msgid "Cancel"
 msgstr "Peru"
 
 #: src/app/qml/actions/Delete.qml:5
-#: src/app/qml/dialogs/ConfirmMultipleDeleteDialog.qml:16
+#: src/app/qml/dialogs/ConfirmMultipleDeleteDialog.qml:17
 #: src/app/qml/dialogs/ConfirmSingleDeleteDialog.qml:17
 msgid "Delete"
 msgstr "Poista"
@@ -122,13 +120,25 @@ msgstr "Ominaisuudet"
 msgid "Rename"
 msgstr "Nimeä uudelleen"
 
-#: src/app/qml/actions/Search.qml:6
+#: src/app/qml/actions/Search.qml:7
 msgid "Search"
 msgstr "Etsi"
 
 #: src/app/qml/actions/Select.qml:6
 msgid "Select"
 msgstr "Valitse"
+
+#: src/app/qml/actions/SelectUnselectAll.qml:6
+#, fuzzy
+#| msgid "Select All"
+msgid "Deselect all"
+msgstr "Valitse kaikki"
+
+#: src/app/qml/actions/SelectUnselectAll.qml:6
+#, fuzzy
+#| msgid "Select All"
+msgid "Select all"
+msgstr "Valitse kaikki"
 
 #: src/app/qml/actions/Settings.qml:6
 msgid "Settings"
@@ -213,15 +223,15 @@ msgstr "Tunnistautuminen epäonnistui. Yritä uudelleen"
 msgid "Authenticate"
 msgstr "Tunnistaudu"
 
-#: src/app/qml/backend/FolderListModel.qml:122 src/app/qml/filemanager.qml:196
-#: src/app/qml/filemanager.qml:199
+#: src/app/qml/backend/FolderListModel.qml:137 src/app/qml/filemanager.qml:200
+#: src/app/qml/filemanager.qml:203
 #, qt-format
 msgid "%1 file"
 msgid_plural "%1 files"
 msgstr[0] "%1 tiedosto"
 msgstr[1] "%1 tiedostoa"
 
-#: src/app/qml/backend/FolderListModel.qml:133
+#: src/app/qml/backend/FolderListModel.qml:148
 msgid "Folder"
 msgstr "Kansio"
 
@@ -244,17 +254,17 @@ msgstr "Pura arkisto"
 msgid "Are you sure you want to extract '%1' here?"
 msgstr "Haluatko varmasti purkaa arkiston '%1' tähän?"
 
-#: src/app/qml/dialogs/ConfirmMultipleDeleteDialog.qml:17
+#: src/app/qml/dialogs/ConfirmMultipleDeleteDialog.qml:18
 #: src/app/qml/dialogs/ConfirmSingleDeleteDialog.qml:18
 #, qt-format
 msgid "Are you sure you want to permanently delete '%1'?"
 msgstr "Haluatko varmasti poistaa pysyvästi kohteen '%1'?"
 
-#: src/app/qml/dialogs/ConfirmMultipleDeleteDialog.qml:17
+#: src/app/qml/dialogs/ConfirmMultipleDeleteDialog.qml:18
 msgid "these files"
 msgstr "nämä tiedostot"
 
-#: src/app/qml/dialogs/ConfirmMultipleDeleteDialog.qml:20
+#: src/app/qml/dialogs/ConfirmMultipleDeleteDialog.qml:21
 #: src/app/qml/dialogs/ConfirmSingleDeleteDialog.qml:23
 msgid "Deleting files"
 msgstr "Poistetaan tiedostoja"
@@ -376,27 +386,27 @@ msgstr "Mitä haluat tehdä valitulla tiedostolla?"
 msgid "Preview"
 msgstr "Esikatsele"
 
-#: src/app/qml/filemanager.qml:196
+#: src/app/qml/filemanager.qml:200
 msgid "successfully saved: "
 msgstr "tallennettu onnistuneesti: "
 
-#: src/app/qml/filemanager.qml:199
+#: src/app/qml/filemanager.qml:203
 msgid "failed to save: "
 msgstr "tallennus epäonnistui: "
 
-#: src/app/qml/filemanager.qml:201
+#: src/app/qml/filemanager.qml:205
 #, fuzzy, qt-format
 #| msgid "Saved to: %1"
 msgid "into: %1"
 msgstr "Tallennettiin kohteeseen: %1"
 
-#: src/app/qml/filemanager.qml:205
+#: src/app/qml/filemanager.qml:209
 msgid ""
 "Warning: Content-Hub does not overwrite existing files. The following were "
 "detected:"
 msgstr ""
 
-#: src/app/qml/filemanager.qml:215
+#: src/app/qml/filemanager.qml:219
 msgid "Import Results"
 msgstr ""
 
@@ -436,112 +446,73 @@ msgstr "Oikeudet:"
 msgid "Close"
 msgstr "Sulje"
 
-#: src/app/qml/ui/FolderListPage.qml:251 src/app/qml/ui/FolderListPage.qml:307
+#: src/app/qml/ui/FolderListPage.qml:301 src/app/qml/ui/FolderListPage.qml:357
 msgid "Restricted access"
 msgstr "Rajoitettu käyttö"
 
-#: src/app/qml/ui/FolderListPage.qml:255
+#: src/app/qml/ui/FolderListPage.qml:305
 msgid ""
 "Authentication is required in order to see all the content of this folder."
 msgstr "Tunnistautuminen vaaditaan kansion kaiken sisällön näyttämiseksi."
 
-#: src/app/qml/ui/FolderListPage.qml:293
+#: src/app/qml/ui/FolderListPage.qml:343
 msgid "No files"
 msgstr "Ei tiedostoja"
 
-#: src/app/qml/ui/FolderListPage.qml:294
+#: src/app/qml/ui/FolderListPage.qml:344
 msgid "This folder is empty."
 msgstr "Tämä kansio on tyhjä."
 
-#: src/app/qml/ui/FolderListPage.qml:308
+#: src/app/qml/ui/FolderListPage.qml:358
 msgid "Authentication is required in order to see the content of this folder."
 msgstr "Tunnistautuminen vaaditaan tämän kansion sisällön näkemiseksi."
 
-#: src/app/qml/ui/FolderListPage.qml:323
+#: src/app/qml/ui/FolderListPage.qml:373
 msgid "File operation error"
 msgstr "Virhe tiedostotoiminnossa"
 
-#: src/app/qml/ui/FolderListPageDefaultHeader.qml:32
-#: src/app/qml/ui/FolderListPagePickModeHeader.qml:31
-#, qt-format
-msgid "%1 item"
-msgid_plural "%1 items"
-msgstr[0] "%1 kohde"
-msgstr[1] "%1 kohdetta"
-
-#: src/app/qml/ui/FolderListPageDefaultHeader.qml:41
-#: src/app/qml/ui/FolderListPagePickModeHeader.qml:46
-msgid "Search Results"
-msgstr "Hakutulokset"
-
-#: src/app/qml/ui/FolderListPageDefaultHeader.qml:68
-#: src/app/qml/ui/FolderListPagePickModeHeader.qml:73
-msgid "Search..."
-msgstr "Etsi..."
-
-#: src/app/qml/ui/FolderListPageDefaultHeader.qml:118
-#: src/app/qml/ui/FolderListPagePickModeHeader.qml:125
-msgid "File Contents"
-msgstr "Tiedoston sisällöt"
-
-#: src/app/qml/ui/FolderListPageDefaultHeader.qml:134
-#: src/app/qml/ui/FolderListPagePickModeHeader.qml:141
-msgid "Recursive"
-msgstr "Rekursiivinen"
-
-#: src/app/qml/ui/FolderListPageDefaultHeader.qml:135
-#: src/app/qml/ui/FolderListPagePickModeHeader.qml:142
-msgid "Note: Slow in large directories"
-msgstr "Huomio: hidas suurissa kansioissa"
-
-#: src/app/qml/ui/FolderListPageDefaultHeader.qml:208
-msgid "Cleared clipboard"
-msgstr "Leikepöytä tyhjennetty"
-
-#: src/app/qml/ui/FolderListPageDefaultHeader.qml:217
-msgid "Paste files"
-msgstr "Liitä tiedostot"
-
-#: src/app/qml/ui/FolderListPageDefaultHeader.qml:219
-msgid "Pasted item"
-msgid_plural "Pasted items"
-msgstr[0] "Liitetty tietue"
-msgstr[1] "Liitetty tietueet"
-
-#: src/app/qml/ui/FolderListPageDefaultHeader.qml:230
-#, qt-format
-msgid "Added '%1' to Places"
-msgstr "Lisätty '%1' sijainteihin"
-
-#: src/app/qml/ui/FolderListPagePickModeHeader.qml:33
-msgid "Save here"
-msgstr "Tallenna tänne"
-
-#: src/app/qml/ui/FolderListPagePickModeHeader.qml:35
-#, qt-format
-msgid "Select files (%1 selected)"
-msgstr "Valitse tiedostot (%1 valittu)"
-
-#: src/app/qml/ui/FolderListPageSelectionHeader.qml:36
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:62
 #, qt-format
 msgid "%1 item selected"
 msgid_plural "%1 items selected"
 msgstr[0] "%1 kohde valittu"
 msgstr[1] "%1 kohdetta valittu"
 
-#: src/app/qml/ui/FolderListPageSelectionHeader.qml:119
-#: src/app/qml/views/FolderDelegateActions.qml:183
-msgid "Could not rename"
-msgstr "Nimen muuttaminen epäonnistui"
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:74
+msgid "Search Results"
+msgstr "Hakutulokset"
 
-#: src/app/qml/ui/FolderListPageSelectionHeader.qml:120
-#: src/app/qml/views/FolderDelegateActions.qml:184
-msgid ""
-"Insufficient permissions, name contains special chars (e.g. '/'), or already "
-"exists"
-msgstr ""
-"Riittämättömät oikeudet, nimi sisältää erikoismerkkejä (kuten esim. '/'), "
-"tai se on jo olemassa"
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:88
+msgid "Save here"
+msgstr "Tallenna tänne"
+
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:90
+#, qt-format
+msgid "Select files (%1 selected)"
+msgstr "Valitse tiedostot (%1 valittu)"
+
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:93
+#, qt-format
+msgid "%1 item"
+msgid_plural "%1 items"
+msgstr[0] "%1 kohde"
+msgstr[1] "%1 kohdetta"
+
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:119
+msgid "Search..."
+msgstr "Etsi..."
+
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:195
+msgid "File Contents"
+msgstr "Tiedoston sisällöt"
+
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:211
+msgid "Recursive"
+msgstr "Rekursiivinen"
+
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:212
+msgid "Note: Slow in large directories"
+msgstr "Huomio: hidas suurissa kansioissa"
 
 #: src/app/qml/ui/ViewPopover.qml:24
 msgid "Show Hidden Files"
@@ -639,6 +610,18 @@ msgstr "Kansio ei ole käytettävissä"
 msgid "Can not access %1"
 msgstr "Kansion %1 käyttö ei onnistu"
 
+#: src/app/qml/views/FolderDelegateActions.qml:183
+msgid "Could not rename"
+msgstr "Nimen muuttaminen epäonnistui"
+
+#: src/app/qml/views/FolderDelegateActions.qml:184
+msgid ""
+"Insufficient permissions, name contains special chars (e.g. '/'), or already "
+"exists"
+msgstr ""
+"Riittämättömät oikeudet, nimi sisältää erikoismerkkejä (kuten esim. '/'), "
+"tai se on jo olemassa"
+
 #: src/app/qml/views/FolderListView.qml:87
 msgid "Directories"
 msgstr "Kansiot"
@@ -655,19 +638,19 @@ msgstr "Tuntematon"
 msgid "path or url may not exist or cannot be read"
 msgstr "polkua tai verkko-osoitetta ei ole olemassa tai sitä ei voida lukea"
 
-#: src/plugin/folderlistmodel/dirmodel.cpp:752
+#: src/plugin/folderlistmodel/dirmodel.cpp:778
 msgid "Rename error"
 msgstr "Virhe nimettäessä uudelleen"
 
-#: src/plugin/folderlistmodel/dirmodel.cpp:775
+#: src/plugin/folderlistmodel/dirmodel.cpp:801
 msgid "Error creating new folder"
 msgstr "Virhe uutta kansiota luotaessa"
 
-#: src/plugin/folderlistmodel/dirmodel.cpp:802
+#: src/plugin/folderlistmodel/dirmodel.cpp:828
 msgid "Touch file error"
 msgstr "Kosketuksen tiedostovirhe"
 
-#: src/plugin/folderlistmodel/dirmodel.cpp:1415
+#: src/plugin/folderlistmodel/dirmodel.cpp:1451
 msgid "items"
 msgstr "kohdetta"
 
@@ -781,14 +764,26 @@ msgstr "net-työkalua ei löytynyt, tarkista samba:n asennus"
 msgid "cannot write in "
 msgstr "ei voitu kirjoittaa "
 
+#~ msgid "Cleared clipboard"
+#~ msgstr "Leikepöytä tyhjennetty"
+
+#~ msgid "Paste files"
+#~ msgstr "Liitä tiedostot"
+
+#~ msgid "Pasted item"
+#~ msgid_plural "Pasted items"
+#~ msgstr[0] "Liitetty tietue"
+#~ msgstr[1] "Liitetty tietueet"
+
+#, qt-format
+#~ msgid "Added '%1' to Places"
+#~ msgstr "Lisätty '%1' sijainteihin"
+
 #~ msgid "/usr/share/lomiri-filemanager-app/filemanager.svg"
 #~ msgstr "/usr/share/lomiri-filemanager-app/filemanager.svg"
 
 #~ msgid "Select None"
 #~ msgstr "Ei valintaa"
-
-#~ msgid "Select All"
-#~ msgstr "Valitse kaikki"
 
 #, qt-format
 #~ msgid "%1 files"

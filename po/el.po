@@ -58,13 +58,11 @@ msgstr "Αποσυμπίεση αρχείου"
 #: src/app/qml/dialogs/OpenWithDialog.qml:67
 #: src/app/qml/dialogs/templates/ConfirmDialog.qml:45
 #: src/app/qml/dialogs/templates/ConfirmDialogWithInput.qml:60
-#: src/app/qml/ui/FolderListPagePickModeHeader.qml:185
-#: src/app/qml/ui/FolderListPageSelectionHeader.qml:44
 msgid "Cancel"
 msgstr "Ακύρωση"
 
 #: src/app/qml/actions/Delete.qml:5
-#: src/app/qml/dialogs/ConfirmMultipleDeleteDialog.qml:16
+#: src/app/qml/dialogs/ConfirmMultipleDeleteDialog.qml:17
 #: src/app/qml/dialogs/ConfirmSingleDeleteDialog.qml:17
 msgid "Delete"
 msgstr "Διαγραφή"
@@ -122,13 +120,25 @@ msgstr "Ιδιότητες"
 msgid "Rename"
 msgstr "Μετονομασία"
 
-#: src/app/qml/actions/Search.qml:6
+#: src/app/qml/actions/Search.qml:7
 msgid "Search"
 msgstr "Εύρεση"
 
 #: src/app/qml/actions/Select.qml:6
 msgid "Select"
 msgstr "Επιλογή"
+
+#: src/app/qml/actions/SelectUnselectAll.qml:6
+#, fuzzy
+#| msgid "Select All"
+msgid "Deselect all"
+msgstr "Επιλογή όλων"
+
+#: src/app/qml/actions/SelectUnselectAll.qml:6
+#, fuzzy
+#| msgid "Select All"
+msgid "Select all"
+msgstr "Επιλογή όλων"
 
 #: src/app/qml/actions/Settings.qml:6
 msgid "Settings"
@@ -214,15 +224,15 @@ msgstr "Αποτυχία πιστοποίησης. Παρακαλούμε προ
 msgid "Authenticate"
 msgstr "Πιστοποίηση"
 
-#: src/app/qml/backend/FolderListModel.qml:122 src/app/qml/filemanager.qml:196
-#: src/app/qml/filemanager.qml:199
+#: src/app/qml/backend/FolderListModel.qml:137 src/app/qml/filemanager.qml:200
+#: src/app/qml/filemanager.qml:203
 #, qt-format
 msgid "%1 file"
 msgid_plural "%1 files"
 msgstr[0] "%1 αρχείο"
 msgstr[1] "%1 αρχεία"
 
-#: src/app/qml/backend/FolderListModel.qml:133
+#: src/app/qml/backend/FolderListModel.qml:148
 msgid "Folder"
 msgstr "Φακελος"
 
@@ -245,17 +255,17 @@ msgstr "Αποσυμπίεση αρχείου"
 msgid "Are you sure you want to extract '%1' here?"
 msgstr "Είστε σίγουρος πως θέλετε να αποσυμπιέσετε το '%1' εδώ;"
 
-#: src/app/qml/dialogs/ConfirmMultipleDeleteDialog.qml:17
+#: src/app/qml/dialogs/ConfirmMultipleDeleteDialog.qml:18
 #: src/app/qml/dialogs/ConfirmSingleDeleteDialog.qml:18
 #, qt-format
 msgid "Are you sure you want to permanently delete '%1'?"
 msgstr "Είστε βέβαιοι ότι θέλετε να διαγράψετε μόνιμα '%1';"
 
-#: src/app/qml/dialogs/ConfirmMultipleDeleteDialog.qml:17
+#: src/app/qml/dialogs/ConfirmMultipleDeleteDialog.qml:18
 msgid "these files"
 msgstr "αυτά τα αρχεία"
 
-#: src/app/qml/dialogs/ConfirmMultipleDeleteDialog.qml:20
+#: src/app/qml/dialogs/ConfirmMultipleDeleteDialog.qml:21
 #: src/app/qml/dialogs/ConfirmSingleDeleteDialog.qml:23
 msgid "Deleting files"
 msgstr "Διαγραφή αρχείων"
@@ -377,20 +387,20 @@ msgstr "Τι θέλετε να κάνετε με το επιλεγμένο αρ�
 msgid "Preview"
 msgstr "Προεπισκόπηση"
 
-#: src/app/qml/filemanager.qml:196
+#: src/app/qml/filemanager.qml:200
 msgid "successfully saved: "
 msgstr "αποθηκεύτηκε επιτυχώς: "
 
-#: src/app/qml/filemanager.qml:199
+#: src/app/qml/filemanager.qml:203
 msgid "failed to save: "
 msgstr "αποτυχία αποθήκευσης: "
 
-#: src/app/qml/filemanager.qml:201
+#: src/app/qml/filemanager.qml:205
 #, qt-format
 msgid "into: %1"
 msgstr "στο: %1"
 
-#: src/app/qml/filemanager.qml:205
+#: src/app/qml/filemanager.qml:209
 msgid ""
 "Warning: Content-Hub does not overwrite existing files. The following were "
 "detected:"
@@ -398,7 +408,7 @@ msgstr ""
 "Προειδοποίηση: Το Content-Hub δεν επισκιάζει τα υπάρχοντα αρχεία. Τα "
 "ακόλουθα εντοπίστηκαν:"
 
-#: src/app/qml/filemanager.qml:215
+#: src/app/qml/filemanager.qml:219
 msgid "Import Results"
 msgstr "Εισαγωγή αποτελεσμάτων"
 
@@ -438,113 +448,74 @@ msgstr "Δικαιώματα:"
 msgid "Close"
 msgstr "Κλείσιμο"
 
-#: src/app/qml/ui/FolderListPage.qml:251 src/app/qml/ui/FolderListPage.qml:307
+#: src/app/qml/ui/FolderListPage.qml:301 src/app/qml/ui/FolderListPage.qml:357
 msgid "Restricted access"
 msgstr "Απαγορευμένη πρόσβαση"
 
-#: src/app/qml/ui/FolderListPage.qml:255
+#: src/app/qml/ui/FolderListPage.qml:305
 msgid ""
 "Authentication is required in order to see all the content of this folder."
 msgstr ""
 "Απαιτείται πιστοποίηση για να δείτε όλο το περιεχόμενο αυτού του φακέλου."
 
-#: src/app/qml/ui/FolderListPage.qml:293
+#: src/app/qml/ui/FolderListPage.qml:343
 msgid "No files"
 msgstr "Κανένα αρχείο"
 
-#: src/app/qml/ui/FolderListPage.qml:294
+#: src/app/qml/ui/FolderListPage.qml:344
 msgid "This folder is empty."
 msgstr "Ο φάκελος είναι άδειος."
 
-#: src/app/qml/ui/FolderListPage.qml:308
+#: src/app/qml/ui/FolderListPage.qml:358
 msgid "Authentication is required in order to see the content of this folder."
 msgstr "Απαιτείται πιστοποίηση για να δείτε το περιεχόμενο αυτού του φακέλου."
 
-#: src/app/qml/ui/FolderListPage.qml:323
+#: src/app/qml/ui/FolderListPage.qml:373
 msgid "File operation error"
 msgstr "Σφάλμα λειτουργίας αρχείου"
 
-#: src/app/qml/ui/FolderListPageDefaultHeader.qml:32
-#: src/app/qml/ui/FolderListPagePickModeHeader.qml:31
-#, qt-format
-msgid "%1 item"
-msgid_plural "%1 items"
-msgstr[0] "%1 αντικείμενο"
-msgstr[1] "%1 αντικείμενα"
-
-#: src/app/qml/ui/FolderListPageDefaultHeader.qml:41
-#: src/app/qml/ui/FolderListPagePickModeHeader.qml:46
-msgid "Search Results"
-msgstr "Αποτελέσματα Αναζήτησης"
-
-#: src/app/qml/ui/FolderListPageDefaultHeader.qml:68
-#: src/app/qml/ui/FolderListPagePickModeHeader.qml:73
-msgid "Search..."
-msgstr "Αναζήτηση..."
-
-#: src/app/qml/ui/FolderListPageDefaultHeader.qml:118
-#: src/app/qml/ui/FolderListPagePickModeHeader.qml:125
-msgid "File Contents"
-msgstr "Περιεχόμενο αρχείων"
-
-#: src/app/qml/ui/FolderListPageDefaultHeader.qml:134
-#: src/app/qml/ui/FolderListPagePickModeHeader.qml:141
-msgid "Recursive"
-msgstr "Αναδρομικό"
-
-#: src/app/qml/ui/FolderListPageDefaultHeader.qml:135
-#: src/app/qml/ui/FolderListPagePickModeHeader.qml:142
-msgid "Note: Slow in large directories"
-msgstr "Σημείωση: Αργά σε μεγάλους καταλόγους"
-
-#: src/app/qml/ui/FolderListPageDefaultHeader.qml:208
-msgid "Cleared clipboard"
-msgstr "Τα περιεχόμενα του προχείρου διαγράφτηκαν"
-
-#: src/app/qml/ui/FolderListPageDefaultHeader.qml:217
-msgid "Paste files"
-msgstr "Επικόλληση αρχείων"
-
-#: src/app/qml/ui/FolderListPageDefaultHeader.qml:219
-msgid "Pasted item"
-msgid_plural "Pasted items"
-msgstr[0] "Επικόλληση αρχείου"
-msgstr[1] "Επικόλληση αρχείων"
-
-#: src/app/qml/ui/FolderListPageDefaultHeader.qml:230
-#, qt-format
-msgid "Added '%1' to Places"
-msgstr "Προστέθηκε το '%1' στο Places"
-
-#: src/app/qml/ui/FolderListPagePickModeHeader.qml:33
-msgid "Save here"
-msgstr "Αποθήκευση εδώ"
-
-#: src/app/qml/ui/FolderListPagePickModeHeader.qml:35
-#, qt-format
-msgid "Select files (%1 selected)"
-msgstr "Επιλογή αρχείων (%1 επιλεγμένο/-α)"
-
-#: src/app/qml/ui/FolderListPageSelectionHeader.qml:36
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:62
 #, qt-format
 msgid "%1 item selected"
 msgid_plural "%1 items selected"
 msgstr[0] "Επιλέχθηκε %1 αντικείμενο"
 msgstr[1] "Επιλέχθηκαν %1 αντικείμενα"
 
-#: src/app/qml/ui/FolderListPageSelectionHeader.qml:119
-#: src/app/qml/views/FolderDelegateActions.qml:183
-msgid "Could not rename"
-msgstr "Αδυναμία μετονομασίας"
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:74
+msgid "Search Results"
+msgstr "Αποτελέσματα Αναζήτησης"
 
-#: src/app/qml/ui/FolderListPageSelectionHeader.qml:120
-#: src/app/qml/views/FolderDelegateActions.qml:184
-msgid ""
-"Insufficient permissions, name contains special chars (e.g. '/'), or already "
-"exists"
-msgstr ""
-"Ανεπαρκή δικαιώματα, το όνομα περιέχει ειδικούς χαρακτήρες (π.χ. «/») ή "
-"υπάρχει ήδη"
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:88
+msgid "Save here"
+msgstr "Αποθήκευση εδώ"
+
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:90
+#, qt-format
+msgid "Select files (%1 selected)"
+msgstr "Επιλογή αρχείων (%1 επιλεγμένο/-α)"
+
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:93
+#, qt-format
+msgid "%1 item"
+msgid_plural "%1 items"
+msgstr[0] "%1 αντικείμενο"
+msgstr[1] "%1 αντικείμενα"
+
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:119
+msgid "Search..."
+msgstr "Αναζήτηση..."
+
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:195
+msgid "File Contents"
+msgstr "Περιεχόμενο αρχείων"
+
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:211
+msgid "Recursive"
+msgstr "Αναδρομικό"
+
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:212
+msgid "Note: Slow in large directories"
+msgstr "Σημείωση: Αργά σε μεγάλους καταλόγους"
 
 #: src/app/qml/ui/ViewPopover.qml:24
 msgid "Show Hidden Files"
@@ -642,6 +613,18 @@ msgstr "Μη προσβάσιμος φάκελος"
 msgid "Can not access %1"
 msgstr "Αδυναμία πρόσβασης %1"
 
+#: src/app/qml/views/FolderDelegateActions.qml:183
+msgid "Could not rename"
+msgstr "Αδυναμία μετονομασίας"
+
+#: src/app/qml/views/FolderDelegateActions.qml:184
+msgid ""
+"Insufficient permissions, name contains special chars (e.g. '/'), or already "
+"exists"
+msgstr ""
+"Ανεπαρκή δικαιώματα, το όνομα περιέχει ειδικούς χαρακτήρες (π.χ. «/») ή "
+"υπάρχει ήδη"
+
 #: src/app/qml/views/FolderListView.qml:87
 msgid "Directories"
 msgstr "Κατάλογοι"
@@ -659,19 +642,19 @@ msgid "path or url may not exist or cannot be read"
 msgstr ""
 "η διαδρομή ή η διεύθυνση μπορεί να μην υπάρχει ή να μην μπορεί να διαβαστεί"
 
-#: src/plugin/folderlistmodel/dirmodel.cpp:752
+#: src/plugin/folderlistmodel/dirmodel.cpp:778
 msgid "Rename error"
 msgstr "Σφάλμα μετονομασίας"
 
-#: src/plugin/folderlistmodel/dirmodel.cpp:775
+#: src/plugin/folderlistmodel/dirmodel.cpp:801
 msgid "Error creating new folder"
 msgstr "Σφάλμα δημιουργίας νέου φακέλου"
 
-#: src/plugin/folderlistmodel/dirmodel.cpp:802
+#: src/plugin/folderlistmodel/dirmodel.cpp:828
 msgid "Touch file error"
 msgstr "Σφάλμα αρχείου επαφής"
 
-#: src/plugin/folderlistmodel/dirmodel.cpp:1415
+#: src/plugin/folderlistmodel/dirmodel.cpp:1451
 msgid "items"
 msgstr "αντικείμενα"
 
@@ -785,14 +768,26 @@ msgstr "το εργαλείο δικτύου δεν βρέθηκε, ελέγξτ
 msgid "cannot write in "
 msgstr "αδυναμία εγγραφής σε "
 
+#~ msgid "Cleared clipboard"
+#~ msgstr "Τα περιεχόμενα του προχείρου διαγράφτηκαν"
+
+#~ msgid "Paste files"
+#~ msgstr "Επικόλληση αρχείων"
+
+#~ msgid "Pasted item"
+#~ msgid_plural "Pasted items"
+#~ msgstr[0] "Επικόλληση αρχείου"
+#~ msgstr[1] "Επικόλληση αρχείων"
+
+#, qt-format
+#~ msgid "Added '%1' to Places"
+#~ msgstr "Προστέθηκε το '%1' στο Places"
+
 #~ msgid "/usr/share/lomiri-filemanager-app/filemanager.svg"
 #~ msgstr "/usr/share/lomiri-filemanager-app/filemanager.svg"
 
 #~ msgid "Select None"
 #~ msgstr "Καμία επιλογή"
-
-#~ msgid "Select All"
-#~ msgstr "Επιλογή όλων"
 
 #, qt-format
 #~ msgid "%1 files"

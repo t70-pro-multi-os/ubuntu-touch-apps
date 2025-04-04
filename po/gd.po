@@ -56,13 +56,11 @@ msgstr "Dì-dhùmhlaich an tasg-lann"
 #: src/app/qml/dialogs/OpenWithDialog.qml:67
 #: src/app/qml/dialogs/templates/ConfirmDialog.qml:45
 #: src/app/qml/dialogs/templates/ConfirmDialogWithInput.qml:60
-#: src/app/qml/ui/FolderListPagePickModeHeader.qml:185
-#: src/app/qml/ui/FolderListPageSelectionHeader.qml:44
 msgid "Cancel"
 msgstr "Sguir dheth"
 
 #: src/app/qml/actions/Delete.qml:5
-#: src/app/qml/dialogs/ConfirmMultipleDeleteDialog.qml:16
+#: src/app/qml/dialogs/ConfirmMultipleDeleteDialog.qml:17
 #: src/app/qml/dialogs/ConfirmSingleDeleteDialog.qml:17
 msgid "Delete"
 msgstr "Sguab às"
@@ -124,12 +122,22 @@ msgstr "Roghainnean"
 msgid "Rename"
 msgstr "Thoir ainm ùr air"
 
-#: src/app/qml/actions/Search.qml:6
+#: src/app/qml/actions/Search.qml:7
 msgid "Search"
 msgstr ""
 
 #: src/app/qml/actions/Select.qml:6
 msgid "Select"
+msgstr "Tagh"
+
+#: src/app/qml/actions/SelectUnselectAll.qml:6
+#, fuzzy
+msgid "Deselect all"
+msgstr "Tagh"
+
+#: src/app/qml/actions/SelectUnselectAll.qml:6
+#, fuzzy
+msgid "Select all"
 msgstr "Tagh"
 
 #: src/app/qml/actions/Settings.qml:6
@@ -223,8 +231,8 @@ msgstr "Dh’fhàillig an dearbhadh"
 msgid "Authenticate"
 msgstr "Dh’fhàillig an dearbhadh"
 
-#: src/app/qml/backend/FolderListModel.qml:122 src/app/qml/filemanager.qml:196
-#: src/app/qml/filemanager.qml:199
+#: src/app/qml/backend/FolderListModel.qml:137 src/app/qml/filemanager.qml:200
+#: src/app/qml/filemanager.qml:203
 #, fuzzy, qt-format
 msgid "%1 file"
 msgid_plural "%1 files"
@@ -233,7 +241,7 @@ msgstr[1] "%1 fhaidhle"
 msgstr[2] "%1 fhaidhle"
 msgstr[3] "%1 fhaidhle"
 
-#: src/app/qml/backend/FolderListModel.qml:133
+#: src/app/qml/backend/FolderListModel.qml:148
 #, fuzzy
 msgid "Folder"
 msgstr "Pasgan ùr"
@@ -258,19 +266,19 @@ msgid "Are you sure you want to extract '%1' here?"
 msgstr ""
 "A bheil thu cinnteach gu bheil thu airson “%1” a dhì-dhùmhlachadh an-seo?"
 
-#: src/app/qml/dialogs/ConfirmMultipleDeleteDialog.qml:17
+#: src/app/qml/dialogs/ConfirmMultipleDeleteDialog.qml:18
 #: src/app/qml/dialogs/ConfirmSingleDeleteDialog.qml:18
 #, qt-format
 msgid "Are you sure you want to permanently delete '%1'?"
 msgstr ""
 "A bheil thu cinnteach gu bheil thu airson \"%1\" a sguabadh às gu buan?"
 
-#: src/app/qml/dialogs/ConfirmMultipleDeleteDialog.qml:17
+#: src/app/qml/dialogs/ConfirmMultipleDeleteDialog.qml:18
 #, fuzzy
 msgid "these files"
 msgstr "Cuir ann faidhlichean"
 
-#: src/app/qml/dialogs/ConfirmMultipleDeleteDialog.qml:20
+#: src/app/qml/dialogs/ConfirmMultipleDeleteDialog.qml:21
 #: src/app/qml/dialogs/ConfirmSingleDeleteDialog.qml:23
 msgid "Deleting files"
 msgstr "A’ sguabadh às nam faidhlichean"
@@ -399,27 +407,27 @@ msgstr "A bheil thu airson an tasg-lann a dhì-dhùmhlachadh an-seo?"
 msgid "Preview"
 msgstr ""
 
-#: src/app/qml/filemanager.qml:196
+#: src/app/qml/filemanager.qml:200
 msgid "successfully saved: "
 msgstr ""
 
-#: src/app/qml/filemanager.qml:199
+#: src/app/qml/filemanager.qml:203
 msgid "failed to save: "
 msgstr ""
 
-#: src/app/qml/filemanager.qml:201
+#: src/app/qml/filemanager.qml:205
 #, fuzzy, qt-format
 #| msgid "Saved to: %1"
 msgid "into: %1"
 msgstr "Air a shàbhaladh gu: %1"
 
-#: src/app/qml/filemanager.qml:205
+#: src/app/qml/filemanager.qml:209
 msgid ""
 "Warning: Content-Hub does not overwrite existing files. The following were "
 "detected:"
 msgstr ""
 
-#: src/app/qml/filemanager.qml:215
+#: src/app/qml/filemanager.qml:219
 msgid "Import Results"
 msgstr ""
 
@@ -460,103 +468,32 @@ msgstr "Ceadan:"
 msgid "Close"
 msgstr ""
 
-#: src/app/qml/ui/FolderListPage.qml:251 src/app/qml/ui/FolderListPage.qml:307
+#: src/app/qml/ui/FolderListPage.qml:301 src/app/qml/ui/FolderListPage.qml:357
 msgid "Restricted access"
 msgstr ""
 
-#: src/app/qml/ui/FolderListPage.qml:255
+#: src/app/qml/ui/FolderListPage.qml:305
 msgid ""
 "Authentication is required in order to see all the content of this folder."
 msgstr ""
 
-#: src/app/qml/ui/FolderListPage.qml:293
+#: src/app/qml/ui/FolderListPage.qml:343
 msgid "No files"
 msgstr "Chan eil faidhle ann"
 
-#: src/app/qml/ui/FolderListPage.qml:294
+#: src/app/qml/ui/FolderListPage.qml:344
 msgid "This folder is empty."
 msgstr ""
 
-#: src/app/qml/ui/FolderListPage.qml:308
+#: src/app/qml/ui/FolderListPage.qml:358
 msgid "Authentication is required in order to see the content of this folder."
 msgstr ""
 
-#: src/app/qml/ui/FolderListPage.qml:323
+#: src/app/qml/ui/FolderListPage.qml:373
 msgid "File operation error"
 msgstr "Mearachd le obrachadh faidhle"
 
-#: src/app/qml/ui/FolderListPageDefaultHeader.qml:32
-#: src/app/qml/ui/FolderListPagePickModeHeader.qml:31
-#, fuzzy, qt-format
-msgid "%1 item"
-msgid_plural "%1 items"
-msgstr[0] "nithean"
-msgstr[1] "nithean"
-msgstr[2] "nithean"
-msgstr[3] "nithean"
-
-#: src/app/qml/ui/FolderListPageDefaultHeader.qml:41
-#: src/app/qml/ui/FolderListPagePickModeHeader.qml:46
-msgid "Search Results"
-msgstr ""
-
-#: src/app/qml/ui/FolderListPageDefaultHeader.qml:68
-#: src/app/qml/ui/FolderListPagePickModeHeader.qml:73
-msgid "Search..."
-msgstr ""
-
-#: src/app/qml/ui/FolderListPageDefaultHeader.qml:118
-#: src/app/qml/ui/FolderListPagePickModeHeader.qml:125
-#, fuzzy
-#| msgid "Contents:"
-msgid "File Contents"
-msgstr "Susbaint:"
-
-#: src/app/qml/ui/FolderListPageDefaultHeader.qml:134
-#: src/app/qml/ui/FolderListPagePickModeHeader.qml:141
-msgid "Recursive"
-msgstr ""
-
-#: src/app/qml/ui/FolderListPageDefaultHeader.qml:135
-#: src/app/qml/ui/FolderListPagePickModeHeader.qml:142
-msgid "Note: Slow in large directories"
-msgstr ""
-
-#: src/app/qml/ui/FolderListPageDefaultHeader.qml:208
-#, fuzzy
-#| msgid "Clear clipboard"
-msgid "Cleared clipboard"
-msgstr "Falamhaich an stòr-bhòrd"
-
-#: src/app/qml/ui/FolderListPageDefaultHeader.qml:217
-msgid "Paste files"
-msgstr "Cuir ann faidhlichean"
-
-#: src/app/qml/ui/FolderListPageDefaultHeader.qml:219
-#, fuzzy
-#| msgid "Paste files"
-msgid "Pasted item"
-msgid_plural "Pasted items"
-msgstr[0] "Cuir ann faidhlichean"
-msgstr[1] "Cuir ann faidhlichean"
-msgstr[2] "Cuir ann faidhlichean"
-msgstr[3] "Cuir ann faidhlichean"
-
-#: src/app/qml/ui/FolderListPageDefaultHeader.qml:230
-#, qt-format
-msgid "Added '%1' to Places"
-msgstr ""
-
-#: src/app/qml/ui/FolderListPagePickModeHeader.qml:33
-msgid "Save here"
-msgstr ""
-
-#: src/app/qml/ui/FolderListPagePickModeHeader.qml:35
-#, qt-format
-msgid "Select files (%1 selected)"
-msgstr ""
-
-#: src/app/qml/ui/FolderListPageSelectionHeader.qml:36
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:62
 #, qt-format
 msgid "%1 item selected"
 msgid_plural "%1 items selected"
@@ -565,18 +502,45 @@ msgstr[1] ""
 msgstr[2] ""
 msgstr[3] ""
 
-#: src/app/qml/ui/FolderListPageSelectionHeader.qml:119
-#: src/app/qml/views/FolderDelegateActions.qml:183
-msgid "Could not rename"
-msgstr "Cha b' urrainn dhut ainm ùr a thoirt air"
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:74
+msgid "Search Results"
+msgstr ""
 
-#: src/app/qml/ui/FolderListPageSelectionHeader.qml:120
-#: src/app/qml/views/FolderDelegateActions.qml:184
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:88
+msgid "Save here"
+msgstr ""
+
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:90
+#, qt-format
+msgid "Select files (%1 selected)"
+msgstr ""
+
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:93
+#, fuzzy, qt-format
+msgid "%1 item"
+msgid_plural "%1 items"
+msgstr[0] "nithean"
+msgstr[1] "nithean"
+msgstr[2] "nithean"
+msgstr[3] "nithean"
+
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:119
+msgid "Search..."
+msgstr ""
+
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:195
 #, fuzzy
-msgid ""
-"Insufficient permissions, name contains special chars (e.g. '/'), or already "
-"exists"
-msgstr "'S dòcha gu bheil cead a dhìth ort no gu bheil an t-ainm ann mar-thà."
+#| msgid "Contents:"
+msgid "File Contents"
+msgstr "Susbaint:"
+
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:211
+msgid "Recursive"
+msgstr ""
+
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:212
+msgid "Note: Slow in large directories"
+msgstr ""
 
 #: src/app/qml/ui/ViewPopover.qml:24
 msgid "Show Hidden Files"
@@ -678,6 +642,17 @@ msgstr "Cha ghabh am pasgan inntrigeadh"
 msgid "Can not access %1"
 msgstr "Cha ghabh %1 inntrigeadh"
 
+#: src/app/qml/views/FolderDelegateActions.qml:183
+msgid "Could not rename"
+msgstr "Cha b' urrainn dhut ainm ùr a thoirt air"
+
+#: src/app/qml/views/FolderDelegateActions.qml:184
+#, fuzzy
+msgid ""
+"Insufficient permissions, name contains special chars (e.g. '/'), or already "
+"exists"
+msgstr "'S dòcha gu bheil cead a dhìth ort no gu bheil an t-ainm ann mar-thà."
+
 #: src/app/qml/views/FolderListView.qml:87
 msgid "Directories"
 msgstr ""
@@ -695,19 +670,19 @@ msgstr "Chan eil fhios"
 msgid "path or url may not exist or cannot be read"
 msgstr "Dh’fhaoidte nach eil an t-slighe no URL ann no nach gabh a leughadh"
 
-#: src/plugin/folderlistmodel/dirmodel.cpp:752
+#: src/plugin/folderlistmodel/dirmodel.cpp:778
 msgid "Rename error"
 msgstr "Mearachd leis an ath-ainmeachadh"
 
-#: src/plugin/folderlistmodel/dirmodel.cpp:775
+#: src/plugin/folderlistmodel/dirmodel.cpp:801
 msgid "Error creating new folder"
 msgstr "Mearachd a’ cruthachadh a’ phàsgain ùir"
 
-#: src/plugin/folderlistmodel/dirmodel.cpp:802
+#: src/plugin/folderlistmodel/dirmodel.cpp:828
 msgid "Touch file error"
 msgstr ""
 
-#: src/plugin/folderlistmodel/dirmodel.cpp:1415
+#: src/plugin/folderlistmodel/dirmodel.cpp:1451
 msgid "items"
 msgstr "nithean"
 
@@ -824,11 +799,24 @@ msgid "cannot write in "
 msgstr "cha ghabh sgrìobhadh an-seo: "
 
 #, fuzzy
-#~ msgid "Select None"
-#~ msgstr "Tagh"
+#~| msgid "Clear clipboard"
+#~ msgid "Cleared clipboard"
+#~ msgstr "Falamhaich an stòr-bhòrd"
+
+#~ msgid "Paste files"
+#~ msgstr "Cuir ann faidhlichean"
 
 #, fuzzy
-#~ msgid "Select All"
+#~| msgid "Paste files"
+#~ msgid "Pasted item"
+#~ msgid_plural "Pasted items"
+#~ msgstr[0] "Cuir ann faidhlichean"
+#~ msgstr[1] "Cuir ann faidhlichean"
+#~ msgstr[2] "Cuir ann faidhlichean"
+#~ msgstr[3] "Cuir ann faidhlichean"
+
+#, fuzzy
+#~ msgid "Select None"
 #~ msgstr "Tagh"
 
 #, fuzzy, qt-format

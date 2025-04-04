@@ -56,13 +56,11 @@ msgstr "Pakk ut arkiv"
 #: src/app/qml/dialogs/OpenWithDialog.qml:67
 #: src/app/qml/dialogs/templates/ConfirmDialog.qml:45
 #: src/app/qml/dialogs/templates/ConfirmDialogWithInput.qml:60
-#: src/app/qml/ui/FolderListPagePickModeHeader.qml:185
-#: src/app/qml/ui/FolderListPageSelectionHeader.qml:44
 msgid "Cancel"
 msgstr "Avbryt"
 
 #: src/app/qml/actions/Delete.qml:5
-#: src/app/qml/dialogs/ConfirmMultipleDeleteDialog.qml:16
+#: src/app/qml/dialogs/ConfirmMultipleDeleteDialog.qml:17
 #: src/app/qml/dialogs/ConfirmSingleDeleteDialog.qml:17
 msgid "Delete"
 msgstr "Slett"
@@ -120,13 +118,25 @@ msgstr "Egenskaper"
 msgid "Rename"
 msgstr "Gi nytt navn"
 
-#: src/app/qml/actions/Search.qml:6
+#: src/app/qml/actions/Search.qml:7
 msgid "Search"
 msgstr "Søk"
 
 #: src/app/qml/actions/Select.qml:6
 msgid "Select"
 msgstr "Velg"
+
+#: src/app/qml/actions/SelectUnselectAll.qml:6
+#, fuzzy
+#| msgid "Select All"
+msgid "Deselect all"
+msgstr "Velg alt"
+
+#: src/app/qml/actions/SelectUnselectAll.qml:6
+#, fuzzy
+#| msgid "Select All"
+msgid "Select all"
+msgstr "Velg alt"
 
 #: src/app/qml/actions/Settings.qml:6
 msgid "Settings"
@@ -211,15 +221,15 @@ msgstr "Autentisering mislyktes. Prøv igjen!"
 msgid "Authenticate"
 msgstr "Autentiser"
 
-#: src/app/qml/backend/FolderListModel.qml:122 src/app/qml/filemanager.qml:196
-#: src/app/qml/filemanager.qml:199
+#: src/app/qml/backend/FolderListModel.qml:137 src/app/qml/filemanager.qml:200
+#: src/app/qml/filemanager.qml:203
 #, qt-format
 msgid "%1 file"
 msgid_plural "%1 files"
 msgstr[0] "%1 fil"
 msgstr[1] "%1 filer"
 
-#: src/app/qml/backend/FolderListModel.qml:133
+#: src/app/qml/backend/FolderListModel.qml:148
 msgid "Folder"
 msgstr "Mappe"
 
@@ -242,17 +252,17 @@ msgstr "Pakk ut arkiv"
 msgid "Are you sure you want to extract '%1' here?"
 msgstr "Vil du pakke ut «%1» her?"
 
-#: src/app/qml/dialogs/ConfirmMultipleDeleteDialog.qml:17
+#: src/app/qml/dialogs/ConfirmMultipleDeleteDialog.qml:18
 #: src/app/qml/dialogs/ConfirmSingleDeleteDialog.qml:18
 #, qt-format
 msgid "Are you sure you want to permanently delete '%1'?"
 msgstr "Er du sikker på at du vil slette «%1» permanent?"
 
-#: src/app/qml/dialogs/ConfirmMultipleDeleteDialog.qml:17
+#: src/app/qml/dialogs/ConfirmMultipleDeleteDialog.qml:18
 msgid "these files"
 msgstr "disse filene"
 
-#: src/app/qml/dialogs/ConfirmMultipleDeleteDialog.qml:20
+#: src/app/qml/dialogs/ConfirmMultipleDeleteDialog.qml:21
 #: src/app/qml/dialogs/ConfirmSingleDeleteDialog.qml:23
 msgid "Deleting files"
 msgstr "Sletter filer"
@@ -374,23 +384,23 @@ msgstr "Hva vil du gjøre med filen du har klikket på?"
 msgid "Preview"
 msgstr "Forhåndsvis"
 
-#: src/app/qml/filemanager.qml:196
+#: src/app/qml/filemanager.qml:200
 #, fuzzy
 msgid "successfully saved: "
 msgstr "lagret: "
 
-#: src/app/qml/filemanager.qml:199
+#: src/app/qml/filemanager.qml:203
 #, fuzzy
 #| msgid "File saved"
 msgid "failed to save: "
 msgstr "klarte ikke å lagre: "
 
-#: src/app/qml/filemanager.qml:201
+#: src/app/qml/filemanager.qml:205
 #, qt-format
 msgid "into: %1"
 msgstr "i: %1"
 
-#: src/app/qml/filemanager.qml:205
+#: src/app/qml/filemanager.qml:209
 msgid ""
 "Warning: Content-Hub does not overwrite existing files. The following were "
 "detected:"
@@ -398,7 +408,7 @@ msgstr ""
 "Advarsel: Innholdshubben overskriver ikke eksisterende filer. Følgende ble "
 "oppdaget:"
 
-#: src/app/qml/filemanager.qml:215
+#: src/app/qml/filemanager.qml:219
 #, fuzzy
 msgid "Import Results"
 msgstr "Importresultater"
@@ -439,120 +449,79 @@ msgstr "Tillatelser:"
 msgid "Close"
 msgstr "Lukk"
 
-#: src/app/qml/ui/FolderListPage.qml:251 src/app/qml/ui/FolderListPage.qml:307
+#: src/app/qml/ui/FolderListPage.qml:301 src/app/qml/ui/FolderListPage.qml:357
 msgid "Restricted access"
 msgstr "Begrenset tilgang"
 
-#: src/app/qml/ui/FolderListPage.qml:255
+#: src/app/qml/ui/FolderListPage.qml:305
 msgid ""
 "Authentication is required in order to see all the content of this folder."
 msgstr ""
 "Identitetsbekreftelse kreves for å kunne se alt inneholdet i denne mappen."
 
-#: src/app/qml/ui/FolderListPage.qml:293
+#: src/app/qml/ui/FolderListPage.qml:343
 msgid "No files"
 msgstr "Ingen filer"
 
-#: src/app/qml/ui/FolderListPage.qml:294
+#: src/app/qml/ui/FolderListPage.qml:344
 msgid "This folder is empty."
 msgstr "Denne mappen er tom."
 
-#: src/app/qml/ui/FolderListPage.qml:308
+#: src/app/qml/ui/FolderListPage.qml:358
 msgid "Authentication is required in order to see the content of this folder."
 msgstr "Identitetsbekreftelse kreves for å se innholdet i denne mappen."
 
-#: src/app/qml/ui/FolderListPage.qml:323
+#: src/app/qml/ui/FolderListPage.qml:373
 msgid "File operation error"
 msgstr "Filoperasjonsfeil"
 
-#: src/app/qml/ui/FolderListPageDefaultHeader.qml:32
-#: src/app/qml/ui/FolderListPagePickModeHeader.qml:31
-#, qt-format
-msgid "%1 item"
-msgid_plural "%1 items"
-msgstr[0] "%1 element"
-msgstr[1] "%1 elementer"
-
-#: src/app/qml/ui/FolderListPageDefaultHeader.qml:41
-#: src/app/qml/ui/FolderListPagePickModeHeader.qml:46
-msgid "Search Results"
-msgstr "Søkeresultater"
-
-#: src/app/qml/ui/FolderListPageDefaultHeader.qml:68
-#: src/app/qml/ui/FolderListPagePickModeHeader.qml:73
-#, fuzzy
-msgid "Search..."
-msgstr "Søk …"
-
-#: src/app/qml/ui/FolderListPageDefaultHeader.qml:118
-#: src/app/qml/ui/FolderListPagePickModeHeader.qml:125
-#, fuzzy
-#| msgid "Contents:"
-msgid "File Contents"
-msgstr "Innhold:"
-
-#: src/app/qml/ui/FolderListPageDefaultHeader.qml:134
-#: src/app/qml/ui/FolderListPagePickModeHeader.qml:141
-#, fuzzy
-msgid "Recursive"
-msgstr "Rekursivt"
-
-#: src/app/qml/ui/FolderListPageDefaultHeader.qml:135
-#: src/app/qml/ui/FolderListPagePickModeHeader.qml:142
-#, fuzzy
-msgid "Note: Slow in large directories"
-msgstr "Merk: tregt for store kataloger"
-
-#: src/app/qml/ui/FolderListPageDefaultHeader.qml:208
-#, fuzzy
-#| msgid "Clear clipboard"
-msgid "Cleared clipboard"
-msgstr "Utklippstavle tømt"
-
-#: src/app/qml/ui/FolderListPageDefaultHeader.qml:217
-msgid "Paste files"
-msgstr "Lim inn filer"
-
-#: src/app/qml/ui/FolderListPageDefaultHeader.qml:219
-msgid "Pasted item"
-msgid_plural "Pasted items"
-msgstr[0] "Innlimt element"
-msgstr[1] "Innlimte elementer"
-
-#: src/app/qml/ui/FolderListPageDefaultHeader.qml:230
-#, fuzzy, qt-format
-msgid "Added '%1' to Places"
-msgstr "La til «%1» i steder"
-
-#: src/app/qml/ui/FolderListPagePickModeHeader.qml:33
-msgid "Save here"
-msgstr "Lagre her"
-
-#: src/app/qml/ui/FolderListPagePickModeHeader.qml:35
-#, qt-format
-msgid "Select files (%1 selected)"
-msgstr "Velg filer (%1 valgt)"
-
-#: src/app/qml/ui/FolderListPageSelectionHeader.qml:36
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:62
 #, qt-format
 msgid "%1 item selected"
 msgid_plural "%1 items selected"
 msgstr[0] "%1 element valgt"
 msgstr[1] "%1 elementer valgt"
 
-#: src/app/qml/ui/FolderListPageSelectionHeader.qml:119
-#: src/app/qml/views/FolderDelegateActions.qml:183
-msgid "Could not rename"
-msgstr "Klarte ikke å gi nytt navn"
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:74
+msgid "Search Results"
+msgstr "Søkeresultater"
 
-#: src/app/qml/ui/FolderListPageSelectionHeader.qml:120
-#: src/app/qml/views/FolderDelegateActions.qml:184
-msgid ""
-"Insufficient permissions, name contains special chars (e.g. '/'), or already "
-"exists"
-msgstr ""
-"Utilstrekkelige tillatelser, navnet inneholder spesialtegn (f.eks. '/'), "
-"eller finnes allerede."
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:88
+msgid "Save here"
+msgstr "Lagre her"
+
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:90
+#, qt-format
+msgid "Select files (%1 selected)"
+msgstr "Velg filer (%1 valgt)"
+
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:93
+#, qt-format
+msgid "%1 item"
+msgid_plural "%1 items"
+msgstr[0] "%1 element"
+msgstr[1] "%1 elementer"
+
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:119
+#, fuzzy
+msgid "Search..."
+msgstr "Søk …"
+
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:195
+#, fuzzy
+#| msgid "Contents:"
+msgid "File Contents"
+msgstr "Innhold:"
+
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:211
+#, fuzzy
+msgid "Recursive"
+msgstr "Rekursivt"
+
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:212
+#, fuzzy
+msgid "Note: Slow in large directories"
+msgstr "Merk: tregt for store kataloger"
 
 #: src/app/qml/ui/ViewPopover.qml:24
 msgid "Show Hidden Files"
@@ -650,6 +619,18 @@ msgstr "Ingen tilgang til mappa"
 msgid "Can not access %1"
 msgstr "Fikk ikke tilgang til «%1»"
 
+#: src/app/qml/views/FolderDelegateActions.qml:183
+msgid "Could not rename"
+msgstr "Klarte ikke å gi nytt navn"
+
+#: src/app/qml/views/FolderDelegateActions.qml:184
+msgid ""
+"Insufficient permissions, name contains special chars (e.g. '/'), or already "
+"exists"
+msgstr ""
+"Utilstrekkelige tillatelser, navnet inneholder spesialtegn (f.eks. '/'), "
+"eller finnes allerede."
+
 #: src/app/qml/views/FolderListView.qml:87
 msgid "Directories"
 msgstr "Mapper"
@@ -666,19 +647,19 @@ msgstr "Ukjent"
 msgid "path or url may not exist or cannot be read"
 msgstr "Stien eller linken fins ikke eller kan ikke leses"
 
-#: src/plugin/folderlistmodel/dirmodel.cpp:752
+#: src/plugin/folderlistmodel/dirmodel.cpp:778
 msgid "Rename error"
 msgstr "Klarte ikke å gi nytt navn"
 
-#: src/plugin/folderlistmodel/dirmodel.cpp:775
+#: src/plugin/folderlistmodel/dirmodel.cpp:801
 msgid "Error creating new folder"
 msgstr "Klarte ikke å lage ny mappe"
 
-#: src/plugin/folderlistmodel/dirmodel.cpp:802
+#: src/plugin/folderlistmodel/dirmodel.cpp:828
 msgid "Touch file error"
 msgstr "Trykkfil-feil"
 
-#: src/plugin/folderlistmodel/dirmodel.cpp:1415
+#: src/plugin/folderlistmodel/dirmodel.cpp:1451
 msgid "items"
 msgstr "elementer"
 
@@ -792,14 +773,28 @@ msgstr "fant ikke \"net tool\", sjekk Samba-installasjon"
 msgid "cannot write in "
 msgstr "kan ikke skrive i "
 
+#, fuzzy
+#~| msgid "Clear clipboard"
+#~ msgid "Cleared clipboard"
+#~ msgstr "Utklippstavle tømt"
+
+#~ msgid "Paste files"
+#~ msgstr "Lim inn filer"
+
+#~ msgid "Pasted item"
+#~ msgid_plural "Pasted items"
+#~ msgstr[0] "Innlimt element"
+#~ msgstr[1] "Innlimte elementer"
+
+#, fuzzy, qt-format
+#~ msgid "Added '%1' to Places"
+#~ msgstr "La til «%1» i steder"
+
 #~ msgid "/usr/share/lomiri-filemanager-app/filemanager.svg"
 #~ msgstr "/usr/share/lomiri-filemanager-app/filemanager.svg"
 
 #~ msgid "Select None"
 #~ msgstr "Velg ingen"
-
-#~ msgid "Select All"
-#~ msgstr "Velg alt"
 
 #, qt-format
 #~ msgid "%1 files"
