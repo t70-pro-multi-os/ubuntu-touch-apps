@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ubuntu-filemanager-app\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-10-07 09:00+0000\n"
+"POT-Creation-Date: 2025-03-10 08:41+0000\n"
 "PO-Revision-Date: 2016-09-12 06:25+0000\n"
 "Last-Translator: Fohanno Thierry <thierry.fohanno@ofis-bzh.org>\n"
 "Language-Team: Breton <br@li.org>\n"
@@ -20,8 +20,10 @@ msgstr ""
 "X-Generator: Launchpad (build 18343)\n"
 
 #: lomiri-filemanager-app.desktop.in:7
-msgid "/usr/share/lomiri-filemanager-app/filemanager.svg"
-msgstr ""
+#, fuzzy
+#| msgid "File Manager"
+msgid "filemanager.svg"
+msgstr "Merer restroù"
 
 #: lomiri-filemanager-app.desktop.in:8
 msgid "File Manager"
@@ -216,8 +218,8 @@ msgstr "C'hwitet eo an dilesadur"
 msgid "Authenticate"
 msgstr "C'hwitet eo an dilesadur"
 
-#: src/app/qml/backend/FolderListModel.qml:122 src/app/qml/filemanager.qml:185
-#: src/app/qml/filemanager.qml:188
+#: src/app/qml/backend/FolderListModel.qml:122 src/app/qml/filemanager.qml:196
+#: src/app/qml/filemanager.qml:199
 #, fuzzy, qt-format
 msgid "%1 file"
 msgid_plural "%1 files"
@@ -388,27 +390,27 @@ msgstr "Ha fellout a ra deoc'h diwaskañ an diell amañ ?"
 msgid "Preview"
 msgstr ""
 
-#: src/app/qml/filemanager.qml:185
+#: src/app/qml/filemanager.qml:196
 msgid "successfully saved: "
 msgstr ""
 
-#: src/app/qml/filemanager.qml:188
+#: src/app/qml/filemanager.qml:199
 msgid "failed to save: "
 msgstr ""
 
-#: src/app/qml/filemanager.qml:190
+#: src/app/qml/filemanager.qml:201
 #, fuzzy, qt-format
 #| msgid "Saved to: %1"
 msgid "into: %1"
 msgstr "Enrollet e : %1"
 
-#: src/app/qml/filemanager.qml:194
+#: src/app/qml/filemanager.qml:205
 msgid ""
 "Warning: Content-Hub does not overwrite existing files. The following were "
 "detected:"
 msgstr ""
 
-#: src/app/qml/filemanager.qml:205
+#: src/app/qml/filemanager.qml:215
 msgid "Import Results"
 msgstr ""
 
@@ -449,28 +451,28 @@ msgstr "Aotreoù :"
 msgid "Close"
 msgstr ""
 
-#: src/app/qml/ui/FolderListPage.qml:249 src/app/qml/ui/FolderListPage.qml:304
+#: src/app/qml/ui/FolderListPage.qml:251 src/app/qml/ui/FolderListPage.qml:307
 msgid "Restricted access"
 msgstr ""
 
-#: src/app/qml/ui/FolderListPage.qml:253
+#: src/app/qml/ui/FolderListPage.qml:255
 msgid ""
 "Authentication is required in order to see all the content of this folder."
 msgstr ""
 
-#: src/app/qml/ui/FolderListPage.qml:290
+#: src/app/qml/ui/FolderListPage.qml:293
 msgid "No files"
 msgstr "Restr ebet"
 
-#: src/app/qml/ui/FolderListPage.qml:291
+#: src/app/qml/ui/FolderListPage.qml:294
 msgid "This folder is empty."
 msgstr ""
 
-#: src/app/qml/ui/FolderListPage.qml:305
+#: src/app/qml/ui/FolderListPage.qml:308
 msgid "Authentication is required in order to see the content of this folder."
 msgstr ""
 
-#: src/app/qml/ui/FolderListPage.qml:320
+#: src/app/qml/ui/FolderListPage.qml:323
 msgid "File operation error"
 msgstr "Fazi oc'h ober gant restroù"
 
@@ -645,6 +647,12 @@ msgstr ""
 msgid "Dark"
 msgstr ""
 
+#: src/app/qml/ui/ViewPopover.qml:104
+#, fuzzy
+#| msgid " it needs Authentication"
+msgid "Full access authentication"
+msgstr " ret eo bezañ anavezet"
+
 #: src/app/qml/views/FolderDelegateActions.qml:41
 msgid "Folder not accessible"
 msgstr "Ne c'haller ket mont d'ar renkell"
@@ -664,29 +672,29 @@ msgstr ""
 msgid "Files"
 msgstr "%1 restr"
 
-#: src/plugin/folderlistmodel/dirmodel.cpp:384
+#: src/plugin/folderlistmodel/dirmodel.cpp:385
 msgid "Unknown"
 msgstr "Dianav"
 
-#: src/plugin/folderlistmodel/dirmodel.cpp:511
+#: src/plugin/folderlistmodel/dirmodel.cpp:512
 msgid "path or url may not exist or cannot be read"
 msgstr ""
 "marteze n'eus ket eus an hent pe eus ar chomlec'h, pe ne c'hallont ket bezañ "
 "lennet"
 
-#: src/plugin/folderlistmodel/dirmodel.cpp:751
+#: src/plugin/folderlistmodel/dirmodel.cpp:752
 msgid "Rename error"
 msgstr "Fazi adenvel"
 
-#: src/plugin/folderlistmodel/dirmodel.cpp:774
+#: src/plugin/folderlistmodel/dirmodel.cpp:775
 msgid "Error creating new folder"
 msgstr "Fazi o krouiñ ur renkell nevez"
 
-#: src/plugin/folderlistmodel/dirmodel.cpp:801
+#: src/plugin/folderlistmodel/dirmodel.cpp:802
 msgid "Touch file error"
 msgstr ""
 
-#: src/plugin/folderlistmodel/dirmodel.cpp:1414
+#: src/plugin/folderlistmodel/dirmodel.cpp:1415
 msgid "items"
 msgstr "elfennoù"
 

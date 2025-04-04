@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ubuntu-filemanager-app\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-10-07 09:00+0000\n"
+"POT-Creation-Date: 2025-03-10 08:41+0000\n"
 "PO-Revision-Date: 2023-06-28 04:34+0000\n"
 "Last-Translator: \"J. Lavoie\" <j.lavoie@net-c.ca>\n"
 "Language-Team: German <https://hosted.weblate.org/projects/lomiri/lomiri-"
@@ -21,8 +21,10 @@ msgstr ""
 "X-Launchpad-Export-Date: 2017-04-08 06:04+0000\n"
 
 #: lomiri-filemanager-app.desktop.in:7
-msgid "/usr/share/lomiri-filemanager-app/filemanager.svg"
-msgstr "/usr/share/lomiri-filemanager-app/filemanager.svg"
+#, fuzzy
+#| msgid "File Manager"
+msgid "filemanager.svg"
+msgstr "Dateiverwaltung"
 
 #: lomiri-filemanager-app.desktop.in:8
 msgid "File Manager"
@@ -209,8 +211,8 @@ msgstr "Legitimierung fehlgeschlagen. Bitte wiederholen"
 msgid "Authenticate"
 msgstr "Legitimieren"
 
-#: src/app/qml/backend/FolderListModel.qml:122 src/app/qml/filemanager.qml:185
-#: src/app/qml/filemanager.qml:188
+#: src/app/qml/backend/FolderListModel.qml:122 src/app/qml/filemanager.qml:196
+#: src/app/qml/filemanager.qml:199
 #, qt-format
 msgid "%1 file"
 msgid_plural "%1 files"
@@ -372,20 +374,20 @@ msgstr "Was möchten Sie mit der Datei tun?"
 msgid "Preview"
 msgstr "Vorschau"
 
-#: src/app/qml/filemanager.qml:185
+#: src/app/qml/filemanager.qml:196
 msgid "successfully saved: "
 msgstr "erfolgreich gespeichert: "
 
-#: src/app/qml/filemanager.qml:188
+#: src/app/qml/filemanager.qml:199
 msgid "failed to save: "
 msgstr "Speichern fehlgeschlagen: "
 
-#: src/app/qml/filemanager.qml:190
+#: src/app/qml/filemanager.qml:201
 #, qt-format
 msgid "into: %1"
 msgstr "unter: %1"
 
-#: src/app/qml/filemanager.qml:194
+#: src/app/qml/filemanager.qml:205
 msgid ""
 "Warning: Content-Hub does not overwrite existing files. The following were "
 "detected:"
@@ -393,7 +395,7 @@ msgstr ""
 "Achtung: Content-Hub überschreibt keine Dateien. Nachstehendes ist schon "
 "vorhanden:"
 
-#: src/app/qml/filemanager.qml:205
+#: src/app/qml/filemanager.qml:215
 msgid "Import Results"
 msgstr "Import Ergebnisse"
 
@@ -433,28 +435,28 @@ msgstr "Berechtigungen:"
 msgid "Close"
 msgstr "Schließen"
 
-#: src/app/qml/ui/FolderListPage.qml:249 src/app/qml/ui/FolderListPage.qml:304
+#: src/app/qml/ui/FolderListPage.qml:251 src/app/qml/ui/FolderListPage.qml:307
 msgid "Restricted access"
 msgstr "Eingeschränkter Zugriff"
 
-#: src/app/qml/ui/FolderListPage.qml:253
+#: src/app/qml/ui/FolderListPage.qml:255
 msgid ""
 "Authentication is required in order to see all the content of this folder."
 msgstr "Authentifizierung erforderlich, um gesamten Ordnerinhalt zu sehen."
 
-#: src/app/qml/ui/FolderListPage.qml:290
+#: src/app/qml/ui/FolderListPage.qml:293
 msgid "No files"
 msgstr "Keine Dateien"
 
-#: src/app/qml/ui/FolderListPage.qml:291
+#: src/app/qml/ui/FolderListPage.qml:294
 msgid "This folder is empty."
 msgstr "Dieser Ordner ist leer."
 
-#: src/app/qml/ui/FolderListPage.qml:305
+#: src/app/qml/ui/FolderListPage.qml:308
 msgid "Authentication is required in order to see the content of this folder."
 msgstr "Authentifizierung erforderlich, um gesamten Ordnerinhalt zu sehen."
 
-#: src/app/qml/ui/FolderListPage.qml:320
+#: src/app/qml/ui/FolderListPage.qml:323
 msgid "File operation error"
 msgstr "Dateiverarbeitungsfehler"
 
@@ -620,6 +622,12 @@ msgstr "Hell"
 msgid "Dark"
 msgstr "Dunkel"
 
+#: src/app/qml/ui/ViewPopover.qml:104
+#, fuzzy
+#| msgid " it needs Authentication"
+msgid "Full access authentication"
+msgstr " benötigt Authentifizierung"
+
 #: src/app/qml/views/FolderDelegateActions.qml:41
 msgid "Folder not accessible"
 msgstr "Ordner nicht aufrufbar"
@@ -638,29 +646,29 @@ msgstr "Verzeichnisse"
 msgid "Files"
 msgstr "Dateien"
 
-#: src/plugin/folderlistmodel/dirmodel.cpp:384
+#: src/plugin/folderlistmodel/dirmodel.cpp:385
 msgid "Unknown"
 msgstr "Unbekannt"
 
-#: src/plugin/folderlistmodel/dirmodel.cpp:511
+#: src/plugin/folderlistmodel/dirmodel.cpp:512
 msgid "path or url may not exist or cannot be read"
 msgstr ""
 "Pfad oder Adresse existiert möglicherweise nicht oder kann nicht gelesen "
 "werden"
 
-#: src/plugin/folderlistmodel/dirmodel.cpp:751
+#: src/plugin/folderlistmodel/dirmodel.cpp:752
 msgid "Rename error"
 msgstr "Fehler beim Umbenennen"
 
-#: src/plugin/folderlistmodel/dirmodel.cpp:774
+#: src/plugin/folderlistmodel/dirmodel.cpp:775
 msgid "Error creating new folder"
 msgstr "Fehler beim Erstellen eines neuen Ordners"
 
-#: src/plugin/folderlistmodel/dirmodel.cpp:801
+#: src/plugin/folderlistmodel/dirmodel.cpp:802
 msgid "Touch file error"
 msgstr "Bearbeitungsfehler"
 
-#: src/plugin/folderlistmodel/dirmodel.cpp:1414
+#: src/plugin/folderlistmodel/dirmodel.cpp:1415
 msgid "items"
 msgstr "Einträge"
 
@@ -773,6 +781,9 @@ msgstr "Netzwerkhilfsprogramm nicht gefunden, Samba-Installation prüfen"
 #: src/plugin/folderlistmodel/smb/qsambaclient/src/smbusershare.cpp:80
 msgid "cannot write in "
 msgstr "kann nicht geschrieben werden in "
+
+#~ msgid "/usr/share/lomiri-filemanager-app/filemanager.svg"
+#~ msgstr "/usr/share/lomiri-filemanager-app/filemanager.svg"
 
 #~ msgid "Select None"
 #~ msgstr "Auswahl zurücksetzen"

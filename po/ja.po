@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ubuntu-filemanager-app\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-10-07 09:00+0000\n"
+"POT-Creation-Date: 2025-03-10 08:41+0000\n"
 "PO-Revision-Date: 2024-08-14 12:07+0000\n"
 "Last-Translator: umesaburo sagawa <atowa-notonare-yamatonare427@pm.me>\n"
 "Language-Team: Japanese <https://hosted.weblate.org/projects/lomiri/lomiri-"
@@ -21,8 +21,10 @@ msgstr ""
 "X-Launchpad-Export-Date: 2017-04-08 06:04+0000\n"
 
 #: lomiri-filemanager-app.desktop.in:7
-msgid "/usr/share/lomiri-filemanager-app/filemanager.svg"
-msgstr "/usr/share/lomiri-filemanager-app/filemanager.svg"
+#, fuzzy
+#| msgid "File Manager"
+msgid "filemanager.svg"
+msgstr "ファイルマネージャー"
 
 #: lomiri-filemanager-app.desktop.in:8
 msgid "File Manager"
@@ -208,8 +210,8 @@ msgstr "認証に失敗しました。再試行してください"
 msgid "Authenticate"
 msgstr "認証"
 
-#: src/app/qml/backend/FolderListModel.qml:122 src/app/qml/filemanager.qml:185
-#: src/app/qml/filemanager.qml:188
+#: src/app/qml/backend/FolderListModel.qml:122 src/app/qml/filemanager.qml:196
+#: src/app/qml/filemanager.qml:199
 #, qt-format
 msgid "%1 file"
 msgid_plural "%1 files"
@@ -370,27 +372,27 @@ msgstr "クリックしたファイルをどうしますか？"
 msgid "Preview"
 msgstr "プレビュー"
 
-#: src/app/qml/filemanager.qml:185
+#: src/app/qml/filemanager.qml:196
 msgid "successfully saved: "
 msgstr "保存に成功しました "
 
-#: src/app/qml/filemanager.qml:188
+#: src/app/qml/filemanager.qml:199
 msgid "failed to save: "
 msgstr "保存に失敗: "
 
-#: src/app/qml/filemanager.qml:190
+#: src/app/qml/filemanager.qml:201
 #, qt-format
 msgid "into: %1"
 msgstr "保存先: 1%"
 
-#: src/app/qml/filemanager.qml:194
+#: src/app/qml/filemanager.qml:205
 msgid ""
 "Warning: Content-Hub does not overwrite existing files. The following were "
 "detected:"
 msgstr ""
 "警告:Content-Hubは既存のファイルを上書きしません。以下のものが検出された："
 
-#: src/app/qml/filemanager.qml:205
+#: src/app/qml/filemanager.qml:215
 msgid "Import Results"
 msgstr "インポート結果"
 
@@ -430,28 +432,28 @@ msgstr "パーミッション:"
 msgid "Close"
 msgstr "閉じる"
 
-#: src/app/qml/ui/FolderListPage.qml:249 src/app/qml/ui/FolderListPage.qml:304
+#: src/app/qml/ui/FolderListPage.qml:251 src/app/qml/ui/FolderListPage.qml:307
 msgid "Restricted access"
 msgstr "アクセス制限"
 
-#: src/app/qml/ui/FolderListPage.qml:253
+#: src/app/qml/ui/FolderListPage.qml:255
 msgid ""
 "Authentication is required in order to see all the content of this folder."
 msgstr "このフォルダのすべてのコンテンツを見るには認証が必要です。"
 
-#: src/app/qml/ui/FolderListPage.qml:290
+#: src/app/qml/ui/FolderListPage.qml:293
 msgid "No files"
 msgstr "ファイルなし"
 
-#: src/app/qml/ui/FolderListPage.qml:291
+#: src/app/qml/ui/FolderListPage.qml:294
 msgid "This folder is empty."
 msgstr "このフォルダは空です。"
 
-#: src/app/qml/ui/FolderListPage.qml:305
+#: src/app/qml/ui/FolderListPage.qml:308
 msgid "Authentication is required in order to see the content of this folder."
 msgstr "このフォルダの内容を見るためには、認証が必要です。"
 
-#: src/app/qml/ui/FolderListPage.qml:320
+#: src/app/qml/ui/FolderListPage.qml:323
 msgid "File operation error"
 msgstr "ファイル操作エラー"
 
@@ -614,6 +616,12 @@ msgstr "ライト"
 msgid "Dark"
 msgstr "ダーク"
 
+#: src/app/qml/ui/ViewPopover.qml:104
+#, fuzzy
+#| msgid " it needs Authentication"
+msgid "Full access authentication"
+msgstr " は認証が必要です"
+
 #: src/app/qml/views/FolderDelegateActions.qml:41
 msgid "Folder not accessible"
 msgstr "アクセスできないフォルダ"
@@ -632,27 +640,27 @@ msgstr "ディレクトリー"
 msgid "Files"
 msgstr "ファイル"
 
-#: src/plugin/folderlistmodel/dirmodel.cpp:384
+#: src/plugin/folderlistmodel/dirmodel.cpp:385
 msgid "Unknown"
 msgstr "不明"
 
-#: src/plugin/folderlistmodel/dirmodel.cpp:511
+#: src/plugin/folderlistmodel/dirmodel.cpp:512
 msgid "path or url may not exist or cannot be read"
 msgstr "パスやURLが存在しないか、読み込みできません"
 
-#: src/plugin/folderlistmodel/dirmodel.cpp:751
+#: src/plugin/folderlistmodel/dirmodel.cpp:752
 msgid "Rename error"
 msgstr "名前の変更エラー"
 
-#: src/plugin/folderlistmodel/dirmodel.cpp:774
+#: src/plugin/folderlistmodel/dirmodel.cpp:775
 msgid "Error creating new folder"
 msgstr "新規フォルダ作成エラー"
 
-#: src/plugin/folderlistmodel/dirmodel.cpp:801
+#: src/plugin/folderlistmodel/dirmodel.cpp:802
 msgid "Touch file error"
 msgstr "タッチファイルエラー"
 
-#: src/plugin/folderlistmodel/dirmodel.cpp:1414
+#: src/plugin/folderlistmodel/dirmodel.cpp:1415
 msgid "items"
 msgstr "アイテム"
 
@@ -765,6 +773,9 @@ msgstr "netツールが見つかりません、sambaのインストールを確�
 #: src/plugin/folderlistmodel/smb/qsambaclient/src/smbusershare.cpp:80
 msgid "cannot write in "
 msgstr "書き込めません。 "
+
+#~ msgid "/usr/share/lomiri-filemanager-app/filemanager.svg"
+#~ msgstr "/usr/share/lomiri-filemanager-app/filemanager.svg"
 
 #~ msgid "Select None"
 #~ msgstr "選択解除"

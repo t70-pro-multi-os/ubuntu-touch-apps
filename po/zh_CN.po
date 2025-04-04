@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ubuntu-filemanager-app\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-10-07 09:00+0000\n"
+"POT-Creation-Date: 2025-03-10 08:41+0000\n"
 "PO-Revision-Date: 2024-04-23 12:06+0000\n"
 "Last-Translator: 复予 <clonewith@qq.com>\n"
 "Language-Team: Chinese (Simplified) <https://hosted.weblate.org/projects/"
@@ -20,8 +20,10 @@ msgstr ""
 "X-Launchpad-Export-Date: 2017-04-08 06:04+0000\n"
 
 #: lomiri-filemanager-app.desktop.in:7
-msgid "/usr/share/lomiri-filemanager-app/filemanager.svg"
-msgstr "/usr/share/lomiri-filemanager-app/filemanager.svg"
+#, fuzzy
+#| msgid "File Manager"
+msgid "filemanager.svg"
+msgstr "文件管理器"
 
 #: lomiri-filemanager-app.desktop.in:8
 msgid "File Manager"
@@ -207,8 +209,8 @@ msgstr "验证失败。请重试"
 msgid "Authenticate"
 msgstr "验证"
 
-#: src/app/qml/backend/FolderListModel.qml:122 src/app/qml/filemanager.qml:185
-#: src/app/qml/filemanager.qml:188
+#: src/app/qml/backend/FolderListModel.qml:122 src/app/qml/filemanager.qml:196
+#: src/app/qml/filemanager.qml:199
 #, qt-format
 msgid "%1 file"
 msgid_plural "%1 files"
@@ -369,26 +371,26 @@ msgstr "你想对此文件做什么？"
 msgid "Preview"
 msgstr "预览"
 
-#: src/app/qml/filemanager.qml:185
+#: src/app/qml/filemanager.qml:196
 msgid "successfully saved: "
 msgstr "保存成功： "
 
-#: src/app/qml/filemanager.qml:188
+#: src/app/qml/filemanager.qml:199
 msgid "failed to save: "
 msgstr "保存失败： "
 
-#: src/app/qml/filemanager.qml:190
+#: src/app/qml/filemanager.qml:201
 #, qt-format
 msgid "into: %1"
 msgstr "到：%1"
 
-#: src/app/qml/filemanager.qml:194
+#: src/app/qml/filemanager.qml:205
 msgid ""
 "Warning: Content-Hub does not overwrite existing files. The following were "
 "detected:"
 msgstr "警告：内容中心未覆盖已有文件。检测到如下文件："
 
-#: src/app/qml/filemanager.qml:205
+#: src/app/qml/filemanager.qml:215
 msgid "Import Results"
 msgstr "导入结果"
 
@@ -428,28 +430,28 @@ msgstr "权限:"
 msgid "Close"
 msgstr "关闭"
 
-#: src/app/qml/ui/FolderListPage.qml:249 src/app/qml/ui/FolderListPage.qml:304
+#: src/app/qml/ui/FolderListPage.qml:251 src/app/qml/ui/FolderListPage.qml:307
 msgid "Restricted access"
 msgstr "访问被拒绝"
 
-#: src/app/qml/ui/FolderListPage.qml:253
+#: src/app/qml/ui/FolderListPage.qml:255
 msgid ""
 "Authentication is required in order to see all the content of this folder."
 msgstr "需要验证才能查看此文件夹内所有内容。"
 
-#: src/app/qml/ui/FolderListPage.qml:290
+#: src/app/qml/ui/FolderListPage.qml:293
 msgid "No files"
 msgstr "没有文件"
 
-#: src/app/qml/ui/FolderListPage.qml:291
+#: src/app/qml/ui/FolderListPage.qml:294
 msgid "This folder is empty."
 msgstr "文件夹为空。"
 
-#: src/app/qml/ui/FolderListPage.qml:305
+#: src/app/qml/ui/FolderListPage.qml:308
 msgid "Authentication is required in order to see the content of this folder."
 msgstr "需要验证才能查看此文件夹的内容。"
 
-#: src/app/qml/ui/FolderListPage.qml:320
+#: src/app/qml/ui/FolderListPage.qml:323
 msgid "File operation error"
 msgstr "文件操作错误"
 
@@ -610,6 +612,12 @@ msgstr "亮"
 msgid "Dark"
 msgstr "暗"
 
+#: src/app/qml/ui/ViewPopover.qml:104
+#, fuzzy
+#| msgid " it needs Authentication"
+msgid "Full access authentication"
+msgstr " 它需要进行认证"
+
 #: src/app/qml/views/FolderDelegateActions.qml:41
 msgid "Folder not accessible"
 msgstr "文件夹无法访问"
@@ -628,27 +636,27 @@ msgstr "目录"
 msgid "Files"
 msgstr "文件"
 
-#: src/plugin/folderlistmodel/dirmodel.cpp:384
+#: src/plugin/folderlistmodel/dirmodel.cpp:385
 msgid "Unknown"
 msgstr "未知"
 
-#: src/plugin/folderlistmodel/dirmodel.cpp:511
+#: src/plugin/folderlistmodel/dirmodel.cpp:512
 msgid "path or url may not exist or cannot be read"
 msgstr "路径或url不存在或不能读取"
 
-#: src/plugin/folderlistmodel/dirmodel.cpp:751
+#: src/plugin/folderlistmodel/dirmodel.cpp:752
 msgid "Rename error"
 msgstr "重命名出错"
 
-#: src/plugin/folderlistmodel/dirmodel.cpp:774
+#: src/plugin/folderlistmodel/dirmodel.cpp:775
 msgid "Error creating new folder"
 msgstr "创建文件夹出错"
 
-#: src/plugin/folderlistmodel/dirmodel.cpp:801
+#: src/plugin/folderlistmodel/dirmodel.cpp:802
 msgid "Touch file error"
 msgstr "创建文件时发生错误"
 
-#: src/plugin/folderlistmodel/dirmodel.cpp:1414
+#: src/plugin/folderlistmodel/dirmodel.cpp:1415
 msgid "items"
 msgstr "项目"
 
@@ -761,6 +769,9 @@ msgstr "没有找到Samba工具，请检查安装状态"
 #: src/plugin/folderlistmodel/smb/qsambaclient/src/smbusershare.cpp:80
 msgid "cannot write in "
 msgstr "无法写入： "
+
+#~ msgid "/usr/share/lomiri-filemanager-app/filemanager.svg"
+#~ msgstr "/usr/share/lomiri-filemanager-app/filemanager.svg"
 
 #~ msgid "Select None"
 #~ msgstr "取消选择"

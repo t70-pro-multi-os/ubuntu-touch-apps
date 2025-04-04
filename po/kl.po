@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: lomiri-filemanager-app\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-10-07 09:00+0000\n"
+"POT-Creation-Date: 2025-03-10 08:41+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 
 #: lomiri-filemanager-app.desktop.in:7
-msgid "/usr/share/lomiri-filemanager-app/filemanager.svg"
+msgid "filemanager.svg"
 msgstr ""
 
 #: lomiri-filemanager-app.desktop.in:8
@@ -206,8 +206,8 @@ msgstr ""
 msgid "Authenticate"
 msgstr ""
 
-#: src/app/qml/backend/FolderListModel.qml:122 src/app/qml/filemanager.qml:185
-#: src/app/qml/filemanager.qml:188
+#: src/app/qml/backend/FolderListModel.qml:122 src/app/qml/filemanager.qml:196
+#: src/app/qml/filemanager.qml:199
 #, qt-format
 msgid "%1 file"
 msgid_plural "%1 files"
@@ -369,26 +369,26 @@ msgstr ""
 msgid "Preview"
 msgstr ""
 
-#: src/app/qml/filemanager.qml:185
+#: src/app/qml/filemanager.qml:196
 msgid "successfully saved: "
 msgstr ""
 
-#: src/app/qml/filemanager.qml:188
+#: src/app/qml/filemanager.qml:199
 msgid "failed to save: "
 msgstr ""
 
-#: src/app/qml/filemanager.qml:190
+#: src/app/qml/filemanager.qml:201
 #, qt-format
 msgid "into: %1"
 msgstr ""
 
-#: src/app/qml/filemanager.qml:194
+#: src/app/qml/filemanager.qml:205
 msgid ""
 "Warning: Content-Hub does not overwrite existing files. The following were "
 "detected:"
 msgstr ""
 
-#: src/app/qml/filemanager.qml:205
+#: src/app/qml/filemanager.qml:215
 msgid "Import Results"
 msgstr ""
 
@@ -428,28 +428,28 @@ msgstr ""
 msgid "Close"
 msgstr ""
 
-#: src/app/qml/ui/FolderListPage.qml:249 src/app/qml/ui/FolderListPage.qml:304
+#: src/app/qml/ui/FolderListPage.qml:251 src/app/qml/ui/FolderListPage.qml:307
 msgid "Restricted access"
 msgstr ""
 
-#: src/app/qml/ui/FolderListPage.qml:253
+#: src/app/qml/ui/FolderListPage.qml:255
 msgid ""
 "Authentication is required in order to see all the content of this folder."
 msgstr ""
 
-#: src/app/qml/ui/FolderListPage.qml:290
+#: src/app/qml/ui/FolderListPage.qml:293
 msgid "No files"
 msgstr ""
 
-#: src/app/qml/ui/FolderListPage.qml:291
+#: src/app/qml/ui/FolderListPage.qml:294
 msgid "This folder is empty."
 msgstr ""
 
-#: src/app/qml/ui/FolderListPage.qml:305
+#: src/app/qml/ui/FolderListPage.qml:308
 msgid "Authentication is required in order to see the content of this folder."
 msgstr ""
 
-#: src/app/qml/ui/FolderListPage.qml:320
+#: src/app/qml/ui/FolderListPage.qml:323
 msgid "File operation error"
 msgstr ""
 
@@ -613,6 +613,10 @@ msgstr ""
 msgid "Dark"
 msgstr ""
 
+#: src/app/qml/ui/ViewPopover.qml:104
+msgid "Full access authentication"
+msgstr ""
+
 #: src/app/qml/views/FolderDelegateActions.qml:41
 msgid "Folder not accessible"
 msgstr ""
@@ -631,27 +635,27 @@ msgstr ""
 msgid "Files"
 msgstr ""
 
-#: src/plugin/folderlistmodel/dirmodel.cpp:384
+#: src/plugin/folderlistmodel/dirmodel.cpp:385
 msgid "Unknown"
 msgstr ""
 
-#: src/plugin/folderlistmodel/dirmodel.cpp:511
+#: src/plugin/folderlistmodel/dirmodel.cpp:512
 msgid "path or url may not exist or cannot be read"
 msgstr ""
 
-#: src/plugin/folderlistmodel/dirmodel.cpp:751
+#: src/plugin/folderlistmodel/dirmodel.cpp:752
 msgid "Rename error"
 msgstr ""
 
-#: src/plugin/folderlistmodel/dirmodel.cpp:774
+#: src/plugin/folderlistmodel/dirmodel.cpp:775
 msgid "Error creating new folder"
 msgstr ""
 
-#: src/plugin/folderlistmodel/dirmodel.cpp:801
+#: src/plugin/folderlistmodel/dirmodel.cpp:802
 msgid "Touch file error"
 msgstr ""
 
-#: src/plugin/folderlistmodel/dirmodel.cpp:1414
+#: src/plugin/folderlistmodel/dirmodel.cpp:1415
 msgid "items"
 msgstr ""
 

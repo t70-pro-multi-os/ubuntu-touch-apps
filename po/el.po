@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ubuntu-filemanager-app\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-10-07 09:00+0000\n"
+"POT-Creation-Date: 2025-03-10 08:41+0000\n"
 "PO-Revision-Date: 2024-03-11 08:26+0000\n"
 "Last-Translator: Giannis Vassilopoulos <jv23040320@gmail.com>\n"
 "Language-Team: Greek <https://hosted.weblate.org/projects/lomiri/lomiri-"
@@ -21,8 +21,10 @@ msgstr ""
 "X-Launchpad-Export-Date: 2017-04-08 06:04+0000\n"
 
 #: lomiri-filemanager-app.desktop.in:7
-msgid "/usr/share/lomiri-filemanager-app/filemanager.svg"
-msgstr "/usr/share/lomiri-filemanager-app/filemanager.svg"
+#, fuzzy
+#| msgid "File Manager"
+msgid "filemanager.svg"
+msgstr "Διαχειριστής αρχείων"
 
 #: lomiri-filemanager-app.desktop.in:8
 msgid "File Manager"
@@ -212,8 +214,8 @@ msgstr "Αποτυχία πιστοποίησης. Παρακαλούμε προ
 msgid "Authenticate"
 msgstr "Πιστοποίηση"
 
-#: src/app/qml/backend/FolderListModel.qml:122 src/app/qml/filemanager.qml:185
-#: src/app/qml/filemanager.qml:188
+#: src/app/qml/backend/FolderListModel.qml:122 src/app/qml/filemanager.qml:196
+#: src/app/qml/filemanager.qml:199
 #, qt-format
 msgid "%1 file"
 msgid_plural "%1 files"
@@ -375,20 +377,20 @@ msgstr "Τι θέλετε να κάνετε με το επιλεγμένο αρ�
 msgid "Preview"
 msgstr "Προεπισκόπηση"
 
-#: src/app/qml/filemanager.qml:185
+#: src/app/qml/filemanager.qml:196
 msgid "successfully saved: "
 msgstr "αποθηκεύτηκε επιτυχώς: "
 
-#: src/app/qml/filemanager.qml:188
+#: src/app/qml/filemanager.qml:199
 msgid "failed to save: "
 msgstr "αποτυχία αποθήκευσης: "
 
-#: src/app/qml/filemanager.qml:190
+#: src/app/qml/filemanager.qml:201
 #, qt-format
 msgid "into: %1"
 msgstr "στο: %1"
 
-#: src/app/qml/filemanager.qml:194
+#: src/app/qml/filemanager.qml:205
 msgid ""
 "Warning: Content-Hub does not overwrite existing files. The following were "
 "detected:"
@@ -396,7 +398,7 @@ msgstr ""
 "Προειδοποίηση: Το Content-Hub δεν επισκιάζει τα υπάρχοντα αρχεία. Τα "
 "ακόλουθα εντοπίστηκαν:"
 
-#: src/app/qml/filemanager.qml:205
+#: src/app/qml/filemanager.qml:215
 msgid "Import Results"
 msgstr "Εισαγωγή αποτελεσμάτων"
 
@@ -436,29 +438,29 @@ msgstr "Δικαιώματα:"
 msgid "Close"
 msgstr "Κλείσιμο"
 
-#: src/app/qml/ui/FolderListPage.qml:249 src/app/qml/ui/FolderListPage.qml:304
+#: src/app/qml/ui/FolderListPage.qml:251 src/app/qml/ui/FolderListPage.qml:307
 msgid "Restricted access"
 msgstr "Απαγορευμένη πρόσβαση"
 
-#: src/app/qml/ui/FolderListPage.qml:253
+#: src/app/qml/ui/FolderListPage.qml:255
 msgid ""
 "Authentication is required in order to see all the content of this folder."
 msgstr ""
 "Απαιτείται πιστοποίηση για να δείτε όλο το περιεχόμενο αυτού του φακέλου."
 
-#: src/app/qml/ui/FolderListPage.qml:290
+#: src/app/qml/ui/FolderListPage.qml:293
 msgid "No files"
 msgstr "Κανένα αρχείο"
 
-#: src/app/qml/ui/FolderListPage.qml:291
+#: src/app/qml/ui/FolderListPage.qml:294
 msgid "This folder is empty."
 msgstr "Ο φάκελος είναι άδειος."
 
-#: src/app/qml/ui/FolderListPage.qml:305
+#: src/app/qml/ui/FolderListPage.qml:308
 msgid "Authentication is required in order to see the content of this folder."
 msgstr "Απαιτείται πιστοποίηση για να δείτε το περιεχόμενο αυτού του φακέλου."
 
-#: src/app/qml/ui/FolderListPage.qml:320
+#: src/app/qml/ui/FolderListPage.qml:323
 msgid "File operation error"
 msgstr "Σφάλμα λειτουργίας αρχείου"
 
@@ -624,6 +626,12 @@ msgstr "Φωτεινό"
 msgid "Dark"
 msgstr "Σκούρο"
 
+#: src/app/qml/ui/ViewPopover.qml:104
+#, fuzzy
+#| msgid " it needs Authentication"
+msgid "Full access authentication"
+msgstr " απαιτεί πιστοποίηση"
+
 #: src/app/qml/views/FolderDelegateActions.qml:41
 msgid "Folder not accessible"
 msgstr "Μη προσβάσιμος φάκελος"
@@ -642,28 +650,28 @@ msgstr "Κατάλογοι"
 msgid "Files"
 msgstr "Αρχεία"
 
-#: src/plugin/folderlistmodel/dirmodel.cpp:384
+#: src/plugin/folderlistmodel/dirmodel.cpp:385
 msgid "Unknown"
 msgstr "'Αγνωστο"
 
-#: src/plugin/folderlistmodel/dirmodel.cpp:511
+#: src/plugin/folderlistmodel/dirmodel.cpp:512
 msgid "path or url may not exist or cannot be read"
 msgstr ""
 "η διαδρομή ή η διεύθυνση μπορεί να μην υπάρχει ή να μην μπορεί να διαβαστεί"
 
-#: src/plugin/folderlistmodel/dirmodel.cpp:751
+#: src/plugin/folderlistmodel/dirmodel.cpp:752
 msgid "Rename error"
 msgstr "Σφάλμα μετονομασίας"
 
-#: src/plugin/folderlistmodel/dirmodel.cpp:774
+#: src/plugin/folderlistmodel/dirmodel.cpp:775
 msgid "Error creating new folder"
 msgstr "Σφάλμα δημιουργίας νέου φακέλου"
 
-#: src/plugin/folderlistmodel/dirmodel.cpp:801
+#: src/plugin/folderlistmodel/dirmodel.cpp:802
 msgid "Touch file error"
 msgstr "Σφάλμα αρχείου επαφής"
 
-#: src/plugin/folderlistmodel/dirmodel.cpp:1414
+#: src/plugin/folderlistmodel/dirmodel.cpp:1415
 msgid "items"
 msgstr "αντικείμενα"
 
@@ -776,6 +784,9 @@ msgstr "το εργαλείο δικτύου δεν βρέθηκε, ελέγξτ
 #: src/plugin/folderlistmodel/smb/qsambaclient/src/smbusershare.cpp:80
 msgid "cannot write in "
 msgstr "αδυναμία εγγραφής σε "
+
+#~ msgid "/usr/share/lomiri-filemanager-app/filemanager.svg"
+#~ msgstr "/usr/share/lomiri-filemanager-app/filemanager.svg"
 
 #~ msgid "Select None"
 #~ msgstr "Καμία επιλογή"
