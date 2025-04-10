@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: ubuntu-filemanager-app\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-03-10 08:41+0000\n"
-"PO-Revision-Date: 2025-04-09 10:38+0000\n"
+"PO-Revision-Date: 2025-04-10 22:45+0000\n"
 "Last-Translator: Jozef Mlich <jmlich83@gmail.com>\n"
 "Language-Team: Czech <https://hosted.weblate.org/projects/lomiri/"
 "lomiri-filemanager-app/cs/>\n"
@@ -594,10 +594,8 @@ msgid "Dark"
 msgstr "Tmavý"
 
 #: src/app/qml/ui/ViewPopover.qml:104
-#, fuzzy
-#| msgid " it needs Authentication"
 msgid "Full access authentication"
-msgstr " požadováno ověření"
+msgstr "Ověření pro úplný přístup"
 
 #: src/app/qml/views/FolderDelegateActions.qml:41
 msgid "Folder not accessible"
