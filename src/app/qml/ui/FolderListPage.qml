@@ -115,7 +115,6 @@ SidebarPageLayout {
         id: folderPage
 
         readonly property bool narrowAspect: width <= units.gu(50)
-        readonly property bool displayBottomToolbar: !mainView.isLargeDisplay && mainView.tallAspect
         readonly property var selectionManager: pageModel.model.selectionObject
 
         header: FolderListPageDefaultHeader {
@@ -166,7 +165,6 @@ SidebarPageLayout {
             contentHubMode: mainView.isContentHub
             importMode: mainView.importMode
             narrowAspect: folderPage.narrowAspect
-            displayBottomToolbar: folderPage.displayBottomToolbar
             searchBarIsShown: defaultHeader.showSearchBar
             openDefault: globalSettings.openDefault
 
@@ -207,18 +205,6 @@ SidebarPageLayout {
                     tooltipTimer.restart()
                 }
             }
-
-            Loader {
-                id: bottomToolbar
-                active: folderPage.displayBottomToolbar
-                asynchronous: true
-                sourceComponent: bottomToolbarComponent
-                height: item ? units.gu(7) : 0
-                anchors {
-                    left: parent.left
-                    right: parent.right
-                }
-            }
         }
 
         Rectangle {
@@ -226,25 +212,6 @@ SidebarPageLayout {
             height: units.dp(1)
             color: theme.palette.normal.base
             visible: viewLoader.item.flickableItem.contentHeight > viewLoader.item.flickableItem.height
-        }
-
-        Component {
-            id: bottomToolbarComponent
-
-            BottomNavigationToolbar {
-                anchors {
-                    left: parent.left
-                    right: parent.right
-                    bottom: parent.bottom
-                }
-
-                secondaryTrailingActionBar.actions: actionsCollection.bottomToolbarSecondaryTrailingActionBar
-                trailingActionBar.actions: actionsCollection.bottomToolbarTrailingActionBar
-                leadingActionBar.actions: actionsCollection.bottomToolbarLeadingActionBar
-
-                swipeLeftAction: actionsCollection.goBackAction
-                swipeRightAction: actionsCollection.goForwardAction
-            }
         }
 
         // *** VIEW COMPONENTS ***

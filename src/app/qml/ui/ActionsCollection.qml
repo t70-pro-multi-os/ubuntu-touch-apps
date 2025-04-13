@@ -36,7 +36,6 @@ Item {
     property bool selectionMode: false
     property bool contentHubMode: false
     property bool importMode: false
-    property bool displayBottomToolbar: false
     property bool narrowAspect: false
     property bool searchBarIsShown: false
 
@@ -56,17 +55,11 @@ Item {
         }
     }
 
-    readonly property var defaultHeaderSecondaryTrailingActions: displayBottomToolbar ? []
-    : [
-        clearClipboardAction, pasteAction
-    ]
+    readonly property var defaultHeaderSecondaryTrailingActions: [ clearClipboardAction, pasteAction ]
 
-    readonly property var extensionLeadingActions: displayBottomToolbar ? []
-    : [
-        goForwardAction, goBackAction
-    ]
+    readonly property var extensionLeadingActions: [ goForwardAction, goBackAction ]
 
-    readonly property var extensionTrailingActions: displayBottomToolbar ? []
+    readonly property var extensionTrailingActions: narrowAspect ? [ settingsAction ]
     : [
         settingsAction, viewTypeAction
     ]
@@ -76,19 +69,6 @@ Item {
     ]
 
     readonly property var selectionTrailingActions: {
-        if (displayBottomToolbar) {
-            if (narrowAspect) {
-                return [
-                    selectUnselectAllAction, openAdvancedAction
-                    , renameAction, propertiesAction
-                ]
-            } else {
-                return [
-                    selectUnselectAllAction, openAdvancedAction
-                    , renameAction, propertiesAction
-                ]
-            }
-        } else {
             if (narrowAspect) {
                 return [
                     cutAction, copyAction, selectUnselectAllAction
@@ -102,36 +82,11 @@ Item {
                     , deleteAction, propertiesAction
                 ]
             }
-        }
     }
 
     readonly property var pickerModeTrailingActions: [
         cancelPickerModeAction, selectAction, newAction, searchAction
     ]
-
-    readonly property var bottomToolbarSecondaryTrailingActionBar: {
-        if (contentHubMode) return []
-
-        return [
-            clearClipboardAction, pasteAction
-            , copyAction, cutAction
-            , deleteAction
-        ]
-    }
-
-    readonly property var bottomToolbarTrailingActionBar: [ settingsAction, viewTypeAction ]
-    readonly property var bottomToolbarLeadingActionBar: {
-        if (narrowAspect) {
-            return [
-                goForwardAction, goBackAction
-            ]
-        } else {
-            return [
-                goHomeAction, goUpAction
-                , goForwardAction, goBackAction
-            ]
-        }
-    }
 
     property alias goBackAction: goBackAction
     property alias goForwardAction: goForwardAction
