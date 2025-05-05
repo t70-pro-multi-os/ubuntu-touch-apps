@@ -1,6 +1,99 @@
+2025-05-05 Mike Gabriel
+
+        * Release 1.1.4 (HEAD -> main, tag: v1.1.4)
+
+2025-04-13 Mike Gabriel
+
+        * Merge branch 'main_-_removebottombar' into 'main' (0b99ae14)
+
+2025-04-12 kugiigi
+
+        * Remove bottom toolbar (e3b7095f)
+
+2025-04-11 bittin1ddc447d824349b2
+
+        * Translated using Weblate (Swedish) (9b053288)
+
+2025-04-10 Jozef Mlich
+
+        * Translated using Weblate (Czech) (eab7f491)
+
+2025-04-09 Jozef Mlich
+
+        * Translated using Weblate (Czech) (92af7650)
+
+2025-04-08 Serhii Horichenko
+
+        * Translated using Weblate (Ukrainian) (8d773e3f)
+
+2025-04-04 Heimen Stoffels
+
+        * Translated using Weblate (Dutch) (ea6bb578)
+
+2025-04-05 Ettore Atalan
+
+        * Translated using Weblate (German) (dd429df7)
+
+2025-04-04 Hosted Weblate
+
+        * Update translation files (4d3f1ea1)
+
+2025-04-04 Mike Gabriel
+
+        * Merge branch 'main_-_bottomtoolbar' into 'main' (3226e310)
+
+2025-03-24 Kugi Eusebio
+
+        * Enable creating new folders in import mode (74bf879e)
+
+2025-03-04 kugiigi
+
+        * Updated pot file (ab6a2a44)
+
+2025-03-03 kugiigi
+
+        * Implemented a bottom toolbar for small displays (3caa0cad)
+
+2025-04-04 Mike Gabriel
+
+        * Merge branch 'main_-_fixqmlerrors' into 'main' (adf18235)
+
+2025-02-25 kugiigi
+
+        * Fix bottom tooltip anchor error (b5edb1fd)
+        * Fix minor QML errors (aa6669c4)
+
+2025-04-04 Hosted Weblate
+
+        * Update translation files (d85e677d)
+
+2025-04-04 Mike Gabriel
+
+        * Merge branch 'main_-_authenticationsettings' into 'main' (da8253c4)
+
+2025-03-10 kugiigi
+
+        * Add toggle for full access authentication (dd443a79)
+
+2025-02-06 Milo Ivir
+
+        * Translated using Weblate (Croatian) (f705f23b)
+
+2025-02-05 Milo Ivir
+
+        * Translated using Weblate (Croatian) (5e98a9b6)
+
+2025-02-04 Milo Ivir
+
+        * Translated using Weblate (Croatian) (6699a894)
+
+2025-02-01 Milo Ivir
+
+        * Translated using Weblate (Croatian) (37f8a44c)
+
 2025-01-21 Mike Gabriel
 
-        * Release 1.1.3 (HEAD -> main, tag: v1.1.3)
+        * Release 1.1.3 (b2aeb122) (tag: v1.1.3)
 
 2025-01-12 தமிழ்நேரம்
 
