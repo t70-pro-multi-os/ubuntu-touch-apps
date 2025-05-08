@@ -8,36 +8,40 @@ msgstr ""
 "Project-Id-Version: lomiri-filemanager-app\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-03-10 08:41+0000\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: Automatically generated\n"
-"Language-Team: none\n"
+"PO-Revision-Date: 2025-05-10 18:00+0000\n"
+"Last-Translator: Priit Jõerüüt <hwlate@joeruut.com>\n"
+"Language-Team: Estonian <https://hosted.weblate.org/projects/lomiri/"
+"lomiri-filemanager-app/et/>\n"
 "Language: et\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 5.12-dev\n"
 
 #: lomiri-filemanager-app.desktop.in:7
 msgid "filemanager.svg"
-msgstr ""
+msgstr "filemanager.svg"
 
 #: lomiri-filemanager-app.desktop.in:8
 msgid "File Manager"
-msgstr ""
+msgstr "Failihaldur"
 
 #: lomiri-filemanager-app.desktop.in:9
 msgid "folder;manager;explore;disk;filesystem;"
 msgstr ""
+"folder;manager;explore;disk;filesystem;kaust;kaustad;fail;failid;failisüsteem;asukoht;asukohad;ketas;kettad;vaata;otsi;"
+""
 
 #: src/app/qml/actions/AddBookmark.qml:6
 msgid "Add bookmark"
-msgstr ""
+msgstr "Lisa järjehoidja"
 
 #: src/app/qml/actions/ArchiveExtract.qml:6
 #: src/app/qml/dialogs/OpenArchiveDialog.qml:18
 #: src/app/qml/dialogs/OpenWithDialog.qml:33
 msgid "Extract archive"
-msgstr ""
+msgstr "Paki arhiivifail lahti"
 
 #: src/app/qml/actions/Cancel.qml:6
 #: src/app/qml/authentication/FingerprintDialog.qml:68
@@ -52,698 +56,703 @@ msgstr ""
 #: src/app/qml/dialogs/templates/ConfirmDialog.qml:45
 #: src/app/qml/dialogs/templates/ConfirmDialogWithInput.qml:60
 msgid "Cancel"
-msgstr ""
+msgstr "Katkesta"
 
 #: src/app/qml/actions/Delete.qml:5
 #: src/app/qml/dialogs/ConfirmMultipleDeleteDialog.qml:17
 #: src/app/qml/dialogs/ConfirmSingleDeleteDialog.qml:17
 msgid "Delete"
-msgstr ""
+msgstr "Kustuta"
 
 #: src/app/qml/actions/FileClearSelection.qml:8
 msgid "Clear clipboard"
-msgstr ""
+msgstr "Kustuta lõikelaua kirjed"
 
 #: src/app/qml/actions/FileCopy.qml:5
 msgid "Copy"
-msgstr ""
+msgstr "Kopeeri"
 
 #: src/app/qml/actions/FileCut.qml:5
 msgid "Cut"
-msgstr ""
+msgstr "Lõika"
 
 #: src/app/qml/actions/FilePaste.qml:30
 #, qt-format
 msgid "Paste %1 file"
 msgid_plural "Paste %1 files"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Aseta %1 fail"
+msgstr[1] "Aseta %1 faili"
 
 #: src/app/qml/actions/GoBack.qml:5
 msgid "Go back"
-msgstr ""
+msgstr "Mine tagasi"
 
 #: src/app/qml/actions/GoNext.qml:5
 msgid "Go next"
-msgstr ""
+msgstr "Mine edasi"
 
 #: src/app/qml/actions/GoTo.qml:6
 msgid "Go To"
-msgstr ""
+msgstr "Mine asukohta"
 
 #: src/app/qml/actions/NewItem.qml:6
 msgid "New Item"
-msgstr ""
+msgstr "Uus objekt"
 
 #: src/app/qml/actions/OpenAdvanced.qml:6
 msgid "Open with..."
-msgstr ""
+msgstr "Ava rakendusega…"
 
 #: src/app/qml/actions/PlacesBookmarks.qml:6 src/app/qml/ui/PlacesPage.qml:16
 msgid "Places"
-msgstr ""
+msgstr "Asukohad"
 
 #: src/app/qml/actions/Properties.qml:6
 #: src/app/qml/dialogs/OpenWithDialog.qml:58
 msgid "Properties"
-msgstr ""
+msgstr "Omadused"
 
 #: src/app/qml/actions/Rename.qml:5
 #: src/app/qml/dialogs/ConfirmRenameDialog.qml:20
 msgid "Rename"
-msgstr ""
+msgstr "Muuda nime"
 
 #: src/app/qml/actions/Search.qml:7
 msgid "Search"
-msgstr ""
+msgstr "Otsi"
 
 #: src/app/qml/actions/Select.qml:6
 msgid "Select"
-msgstr ""
+msgstr "Vali"
 
 #: src/app/qml/actions/SelectUnselectAll.qml:6
 msgid "Deselect all"
-msgstr ""
+msgstr "Eemalda kogu valik"
 
 #: src/app/qml/actions/SelectUnselectAll.qml:6
 msgid "Select all"
-msgstr ""
+msgstr "Vali kõik"
 
 #: src/app/qml/actions/Settings.qml:6
 msgid "Settings"
-msgstr ""
+msgstr "Seadistused"
 
 #: src/app/qml/actions/Share.qml:5
 msgid "Share"
-msgstr ""
+msgstr "Jaga"
 
 #: src/app/qml/actions/TabsAdd.qml:5
 msgid "Add tab"
-msgstr ""
+msgstr "Lisa vahekaart"
 
 #: src/app/qml/actions/TabsCloseThis.qml:5
 msgid "Close this tab"
-msgstr ""
+msgstr "Sulge see vahekaart"
 
 #: src/app/qml/actions/TabsOpenInNewTab.qml:5
 msgid "Open in a new tab"
-msgstr ""
+msgstr "Ava uuel vahekaardil"
 
 #: src/app/qml/actions/Terminal.qml:5
 msgid "Open Terminal Here"
-msgstr ""
+msgstr "Ava siin terminal"
 
 #: src/app/qml/actions/UnlockFullAccess.qml:6
 msgid "Unlock"
-msgstr ""
+msgstr "Eemalda lukustus"
 
 #: src/app/qml/authentication/FingerprintDialog.qml:26
 #: src/app/qml/authentication/PasswordDialog.qml:43
 #: src/app/qml/dialogs/NetAuthenticationDialog.qml:28
 msgid "Authentication required"
-msgstr ""
+msgstr "Autentimine on vajalik"
 
 #: src/app/qml/authentication/FingerprintDialog.qml:27
 msgid "Use your fingerprint to access restricted content"
-msgstr ""
+msgstr "Ligipääsuks piiratud sisule kasuta sõrmejäljetuvastust"
 
 #. TRANSLATORS: "Touch" here is a verb
 #: src/app/qml/authentication/FingerprintDialog.qml:55
 msgid "Touch sensor"
-msgstr ""
+msgstr "Puuduta andurit"
 
 #: src/app/qml/authentication/FingerprintDialog.qml:60
 msgid "Use password"
-msgstr ""
+msgstr "Kasuta salasõna"
 
 #: src/app/qml/authentication/FingerprintDialog.qml:124
 msgid "Authentication failed!"
-msgstr ""
+msgstr "Autentimine ei õnnestunud!"
 
 #: src/app/qml/authentication/FingerprintDialog.qml:135
 msgid "Please retry"
-msgstr ""
+msgstr "Palun proovi uuesti"
 
 #: src/app/qml/authentication/PasswordDialog.qml:35
 msgid "Authentication failed"
-msgstr ""
+msgstr "Autentimine ei õnnestunud"
 
 #: src/app/qml/authentication/PasswordDialog.qml:45
 msgid "Your passphrase is required to access restricted content"
-msgstr ""
+msgstr "Ligipääsuks piiratud sisule sisesta oma salafraas"
 
 #: src/app/qml/authentication/PasswordDialog.qml:46
 msgid "Your passcode is required to access restricted content"
-msgstr ""
+msgstr "Ligipääsuks piiratud sisule sisesta oma salakood"
 
 #: src/app/qml/authentication/PasswordDialog.qml:57
 msgid "passphrase (default is 0000 if unset)"
-msgstr ""
+msgstr "salafraas (kui pole määratud, siis vaikimisi 0000)"
 
 #: src/app/qml/authentication/PasswordDialog.qml:57
 msgid "passcode (default is 0000 if unset)"
-msgstr ""
+msgstr "salakood (kui pole määratud, siis vaikimisi 0000)"
 
 #: src/app/qml/authentication/PasswordDialog.qml:69
 msgid "Authentication failed. Please retry"
-msgstr ""
+msgstr "Autentimine ei õnnestunud. Palun proovi uuesti"
 
 #: src/app/qml/authentication/PasswordDialog.qml:74
 msgid "Authenticate"
-msgstr ""
+msgstr "Autentimine on vajalik"
 
 #: src/app/qml/backend/FolderListModel.qml:137 src/app/qml/filemanager.qml:200
 #: src/app/qml/filemanager.qml:203
 #, qt-format
 msgid "%1 file"
 msgid_plural "%1 files"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%1 fail"
+msgstr[1] "%1 faili"
 
 #: src/app/qml/backend/FolderListModel.qml:148
 msgid "Folder"
-msgstr ""
+msgstr "Kaust"
 
 #: src/app/qml/components/TextualButtonStyle.qml:48
 #: src/app/qml/components/TextualButtonStyle.qml:56
 #: src/app/qml/components/TextualButtonStyle.qml:63
 msgid "Pick"
-msgstr ""
+msgstr "Vali"
 
 #: src/app/qml/content-hub/FileOpener.qml:27
 msgid "Open with"
-msgstr ""
+msgstr "Ava rakendusega"
 
 #: src/app/qml/dialogs/ConfirmExtractDialog.qml:15
 msgid "Extract Archive"
-msgstr ""
+msgstr "Paki arhiivifail lahti"
 
 #: src/app/qml/dialogs/ConfirmExtractDialog.qml:16
 #, qt-format
 msgid "Are you sure you want to extract '%1' here?"
-msgstr ""
+msgstr "Kas oled kindel, et soovid „%1“ siia lahti pakkida?"
 
 #: src/app/qml/dialogs/ConfirmMultipleDeleteDialog.qml:18
 #: src/app/qml/dialogs/ConfirmSingleDeleteDialog.qml:18
 #, qt-format
 msgid "Are you sure you want to permanently delete '%1'?"
-msgstr ""
+msgstr "Kas sa oled kindel, et soovid „%1“ jäädavalt kustutada?"
 
 #: src/app/qml/dialogs/ConfirmMultipleDeleteDialog.qml:18
 msgid "these files"
-msgstr ""
+msgstr "need failid"
 
 #: src/app/qml/dialogs/ConfirmMultipleDeleteDialog.qml:21
 #: src/app/qml/dialogs/ConfirmSingleDeleteDialog.qml:23
 msgid "Deleting files"
-msgstr ""
+msgstr "Kustutame faile"
 
 #: src/app/qml/dialogs/ConfirmRenameDialog.qml:21
 msgid "Enter a new name"
-msgstr ""
+msgstr "Sisesta uus nimi"
 
 #: src/app/qml/dialogs/CreateItemDialog.qml:14
 msgid "Create Item"
-msgstr ""
+msgstr "Loo objekt"
 
 #: src/app/qml/dialogs/CreateItemDialog.qml:15
 msgid "Enter name for new item"
-msgstr ""
+msgstr "Sisesta uue objekti nimi"
 
 #: src/app/qml/dialogs/CreateItemDialog.qml:19
 msgid "Item name"
-msgstr ""
+msgstr "Objekti nimi"
 
 #: src/app/qml/dialogs/CreateItemDialog.qml:25
 msgid "Create file"
-msgstr ""
+msgstr "Loo fail"
 
 #: src/app/qml/dialogs/CreateItemDialog.qml:34
 #, qt-format
 msgid "Created file '%1'"
-msgstr ""
+msgstr "„%1“ fail on loodud"
 
 #: src/app/qml/dialogs/CreateItemDialog.qml:46
 msgid "Create Folder"
-msgstr ""
+msgstr "Loo kaust"
 
 #: src/app/qml/dialogs/CreateItemDialog.qml:53
 #, qt-format
 msgid "Created folder '%1'"
-msgstr ""
+msgstr "„%1“ kaust on loodud"
 
 #: src/app/qml/dialogs/ExtractingDialog.qml:23
 #, qt-format
 msgid "Extracting archive '%1'"
-msgstr ""
+msgstr "Pakin lahti „%1“ arhiivi"
 
 #: src/app/qml/dialogs/ExtractingDialog.qml:35
 #: src/app/qml/dialogs/NotifyDialog.qml:30
 #: src/app/qml/dialogs/templates/ConfirmDialog.qml:33
 #: src/app/qml/dialogs/templates/ConfirmDialogWithInput.qml:49
 msgid "OK"
-msgstr ""
+msgstr "Sobib"
 
 #: src/app/qml/dialogs/ExtractingDialog.qml:59
 msgid "Extracting failed"
-msgstr ""
+msgstr "Lahtipakkimine ei õnnestunud"
 
 #: src/app/qml/dialogs/ExtractingDialog.qml:60
 #, qt-format
 msgid "Extracting the archive '%1' failed."
-msgstr ""
+msgstr "„%1“ arhiivi lahtipakkimine ei õnnestunud."
 
 #: src/app/qml/dialogs/FileActionDialog.qml:30
 msgid "Choose action"
-msgstr ""
+msgstr "Vali toiming"
 
 #: src/app/qml/dialogs/FileActionDialog.qml:31
 #, qt-format
 msgid "For file: %1"
-msgstr ""
+msgstr "Failile: %1"
 
 #: src/app/qml/dialogs/FileActionDialog.qml:36
 msgid "Open"
-msgstr ""
+msgstr "Ava"
 
 #: src/app/qml/dialogs/FileOperationProgressDialog.qml:27
 msgid "Operation in progress"
-msgstr ""
+msgstr "Toiming on töös"
 
 #: src/app/qml/dialogs/FileOperationProgressDialog.qml:29
 msgid "File operation"
-msgstr ""
+msgstr "Toiming failidega"
 
 #: src/app/qml/dialogs/NetAuthenticationDialog.qml:45
 msgid "User"
-msgstr ""
+msgstr "Kasutaja"
 
 #: src/app/qml/dialogs/NetAuthenticationDialog.qml:58
 msgid "Password"
-msgstr ""
+msgstr "Salasõna"
 
 #: src/app/qml/dialogs/NetAuthenticationDialog.qml:72
 msgid "Save password"
-msgstr ""
+msgstr "Salvesta salasõna"
 
 #: src/app/qml/dialogs/NetAuthenticationDialog.qml:108
 msgid "Ok"
-msgstr ""
+msgstr "Sobib"
 
 #: src/app/qml/dialogs/OpenArchiveDialog.qml:8
 msgid "Archive file"
-msgstr ""
+msgstr "Arhiivifail"
 
 #: src/app/qml/dialogs/OpenArchiveDialog.qml:9
 msgid "Do you want to extract the archive here?"
-msgstr ""
+msgstr "Kas sa soovid selle arhiivi siia lahti pakkida?"
 
 #: src/app/qml/dialogs/OpenArchiveDialog.qml:28
 #: src/app/qml/dialogs/OpenWithDialog.qml:44
 msgid "Open with another app"
-msgstr ""
+msgstr "Ava muu rakendusega"
 
 #: src/app/qml/dialogs/OpenWithDialog.qml:8
 msgid "Open file"
-msgstr ""
+msgstr "Ava fail"
 
 #: src/app/qml/dialogs/OpenWithDialog.qml:9
 msgid "What do you want to do with the clicked file?"
-msgstr ""
+msgstr "Mida sa soovid teha failiga, millel just klõpsisid?"
 
 #: src/app/qml/dialogs/OpenWithDialog.qml:22
 msgid "Preview"
-msgstr ""
+msgstr "Eelvaade"
 
 #: src/app/qml/filemanager.qml:200
 msgid "successfully saved: "
-msgstr ""
+msgstr "salvestamine õnnestus: "
 
 #: src/app/qml/filemanager.qml:203
 msgid "failed to save: "
-msgstr ""
+msgstr "salvestamine ei õnnestunud: "
 
 #: src/app/qml/filemanager.qml:205
 #, qt-format
 msgid "into: %1"
-msgstr ""
+msgstr "asukohta: %1"
 
 #: src/app/qml/filemanager.qml:209
 msgid ""
 "Warning: Content-Hub does not overwrite existing files. The following were "
 "detected:"
 msgstr ""
+"Hoiatus: Sisukeskus (Content-Hub) ei kirjuta olemasolevaid faile üle. "
+"Tuvastasin alljärgnevad:"
 
 #: src/app/qml/filemanager.qml:219
 msgid "Import Results"
-msgstr ""
+msgstr "Impordi tulemused"
 
 #: src/app/qml/ui/FileDetailsPopover.qml:34
 msgid "Readable"
-msgstr ""
+msgstr "Loetav"
 
 #: src/app/qml/ui/FileDetailsPopover.qml:37
 msgid "Writable"
-msgstr ""
+msgstr "Kirjutatav"
 
 #: src/app/qml/ui/FileDetailsPopover.qml:40
 msgid "Executable"
-msgstr ""
+msgstr "Käivitatav"
 
 #: src/app/qml/ui/FileDetailsPopover.qml:100
 msgid "Where:"
-msgstr ""
+msgstr "Kus:"
 
 #: src/app/qml/ui/FileDetailsPopover.qml:127
 msgid "Created:"
-msgstr ""
+msgstr "Loodud:"
 
 #: src/app/qml/ui/FileDetailsPopover.qml:141
 msgid "Modified:"
-msgstr ""
+msgstr "Muudetud:"
 
 #: src/app/qml/ui/FileDetailsPopover.qml:155
 msgid "Accessed:"
-msgstr ""
+msgstr "Viimati kasutatud:"
 
 #: src/app/qml/ui/FileDetailsPopover.qml:176
 msgid "Permissions:"
-msgstr ""
+msgstr "Õigused:"
 
 #: src/app/qml/ui/FileDetailsPopover.qml:184
 msgid "Close"
-msgstr ""
+msgstr "Sulge"
 
 #: src/app/qml/ui/FolderListPage.qml:301 src/app/qml/ui/FolderListPage.qml:357
 msgid "Restricted access"
-msgstr ""
+msgstr "Piiratud ligipääs"
 
 #: src/app/qml/ui/FolderListPage.qml:305
 msgid ""
 "Authentication is required in order to see all the content of this folder."
-msgstr ""
+msgstr "Selle kausta kogu sisu nägemiseks on vajalik autentimine."
 
 #: src/app/qml/ui/FolderListPage.qml:343
 msgid "No files"
-msgstr ""
+msgstr "Faile pole"
 
 #: src/app/qml/ui/FolderListPage.qml:344
 msgid "This folder is empty."
-msgstr ""
+msgstr "See kaust on tühi."
 
 #: src/app/qml/ui/FolderListPage.qml:358
 msgid "Authentication is required in order to see the content of this folder."
-msgstr ""
+msgstr "Selle kausta sisu nägemiseks on vajalik autentimine."
 
 #: src/app/qml/ui/FolderListPage.qml:373
 msgid "File operation error"
-msgstr ""
+msgstr "Viga toimingul failidega"
 
 #: src/app/qml/ui/FolderListPageDefaultHeader.qml:62
 #, qt-format
 msgid "%1 item selected"
 msgid_plural "%1 items selected"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%1 objekt valitud"
+msgstr[1] "%1 objekti valitud"
 
 #: src/app/qml/ui/FolderListPageDefaultHeader.qml:74
 msgid "Search Results"
-msgstr ""
+msgstr "Otsingutulemused"
 
 #: src/app/qml/ui/FolderListPageDefaultHeader.qml:88
 msgid "Save here"
-msgstr ""
+msgstr "Salvesta siia"
 
 #: src/app/qml/ui/FolderListPageDefaultHeader.qml:90
 #, qt-format
 msgid "Select files (%1 selected)"
-msgstr ""
+msgstr "Vali failid (%1 on valitud)"
 
 #: src/app/qml/ui/FolderListPageDefaultHeader.qml:93
 #, qt-format
 msgid "%1 item"
 msgid_plural "%1 items"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%1 objekt"
+msgstr[1] "%1 objekti"
 
 #: src/app/qml/ui/FolderListPageDefaultHeader.qml:119
 msgid "Search..."
-msgstr ""
+msgstr "Otsi..."
 
 #: src/app/qml/ui/FolderListPageDefaultHeader.qml:195
 msgid "File Contents"
-msgstr ""
+msgstr "Faili sisu"
 
 #: src/app/qml/ui/FolderListPageDefaultHeader.qml:211
 msgid "Recursive"
-msgstr ""
+msgstr "Rekursiivne"
 
 #: src/app/qml/ui/FolderListPageDefaultHeader.qml:212
 msgid "Note: Slow in large directories"
-msgstr ""
+msgstr "Märkus: suurte kaustade puhul on see aeglane"
 
 #: src/app/qml/ui/ViewPopover.qml:24
 msgid "Show Hidden Files"
-msgstr ""
+msgstr "Näita peidetud faile"
 
 #: src/app/qml/ui/ViewPopover.qml:42
 msgid "Default open action"
-msgstr ""
+msgstr "Vaikimisi tegevus avamisel"
 
 #: src/app/qml/ui/ViewPopover.qml:55
 msgid "View As"
-msgstr ""
+msgstr "Vaata kui"
 
 #: src/app/qml/ui/ViewPopover.qml:57
 msgid "List"
-msgstr ""
+msgstr "Loend"
 
 #: src/app/qml/ui/ViewPopover.qml:57
 msgid "Icons"
-msgstr ""
+msgstr "Ikoonid"
 
 #: src/app/qml/ui/ViewPopover.qml:62
 msgid "Grid size"
-msgstr ""
+msgstr "Ruudustiku suurus"
 
 #: src/app/qml/ui/ViewPopover.qml:65 src/app/qml/ui/ViewPopover.qml:73
 msgid "S"
-msgstr ""
+msgstr "S - väike"
 
 #: src/app/qml/ui/ViewPopover.qml:65 src/app/qml/ui/ViewPopover.qml:73
 msgid "M"
-msgstr ""
+msgstr "M - keskmine"
 
 #: src/app/qml/ui/ViewPopover.qml:65 src/app/qml/ui/ViewPopover.qml:73
 msgid "L"
-msgstr ""
+msgstr "L - suur"
 
 #: src/app/qml/ui/ViewPopover.qml:65 src/app/qml/ui/ViewPopover.qml:73
 msgid "XL"
-msgstr ""
+msgstr "XL - väga suur"
 
 #: src/app/qml/ui/ViewPopover.qml:70
 msgid "List size"
-msgstr ""
+msgstr "Loendi suurus"
 
 #: src/app/qml/ui/ViewPopover.qml:78
 msgid "Sort By"
-msgstr ""
+msgstr "Järjestuse alus"
 
 #: src/app/qml/ui/ViewPopover.qml:80
 msgid "Name"
-msgstr ""
+msgstr "Nimi"
 
 #: src/app/qml/ui/ViewPopover.qml:80
 msgid "Date"
-msgstr ""
+msgstr "Kuupäev"
 
 #: src/app/qml/ui/ViewPopover.qml:80
 msgid "Size"
-msgstr ""
+msgstr "Suurus"
 
 #: src/app/qml/ui/ViewPopover.qml:85
 msgid "Sort Order"
-msgstr ""
+msgstr "Järjestuse suund"
 
 #: src/app/qml/ui/ViewPopover.qml:92
 msgid "Theme"
-msgstr ""
+msgstr "Kujundus"
 
 #: src/app/qml/ui/ViewPopover.qml:94
 msgid "System"
-msgstr ""
+msgstr "Süsteemi kujundus"
 
 #: src/app/qml/ui/ViewPopover.qml:94
 msgid "Light"
-msgstr ""
+msgstr "Hele kujundus"
 
 #: src/app/qml/ui/ViewPopover.qml:94
 msgid "Dark"
-msgstr ""
+msgstr "Tume kujundus"
 
 #: src/app/qml/ui/ViewPopover.qml:104
 msgid "Full access authentication"
-msgstr ""
+msgstr "Autentimine täismahus ligipääsuks"
 
 #: src/app/qml/views/FolderDelegateActions.qml:41
 msgid "Folder not accessible"
-msgstr ""
+msgstr "Kaust pole ligipääsetav"
 
 #. TRANSLATORS: this refers to a folder name
 #: src/app/qml/views/FolderDelegateActions.qml:43
 #, qt-format
 msgid "Can not access %1"
-msgstr ""
+msgstr "„%1“ kaustale puudub ligipääs"
 
 #: src/app/qml/views/FolderDelegateActions.qml:183
 msgid "Could not rename"
-msgstr ""
+msgstr "Nime muutmine polnud võimalik"
 
 #: src/app/qml/views/FolderDelegateActions.qml:184
 msgid ""
 "Insufficient permissions, name contains special chars (e.g. '/'), or already "
 "exists"
 msgstr ""
+"Põhjuseks on puuduolevad õigused, erimärk nimes (nt „/“) või on sellise "
+"nimega fail juba olemas"
 
 #: src/app/qml/views/FolderListView.qml:87
 msgid "Directories"
-msgstr ""
+msgstr "Kaustad"
 
 #: src/app/qml/views/FolderListView.qml:87
 msgid "Files"
-msgstr ""
+msgstr "Failid"
 
 #: src/plugin/folderlistmodel/dirmodel.cpp:385
 msgid "Unknown"
-msgstr ""
+msgstr "Teadmata"
 
 #: src/plugin/folderlistmodel/dirmodel.cpp:512
 msgid "path or url may not exist or cannot be read"
-msgstr ""
+msgstr "asukohta või võrguaadressi pole olemas või ta pole loetav"
 
 #: src/plugin/folderlistmodel/dirmodel.cpp:778
 msgid "Rename error"
-msgstr ""
+msgstr "Nime muutmise viga"
 
 #: src/plugin/folderlistmodel/dirmodel.cpp:801
 msgid "Error creating new folder"
-msgstr ""
+msgstr "Kausta loomise viga"
 
 #: src/plugin/folderlistmodel/dirmodel.cpp:828
 msgid "Touch file error"
-msgstr ""
+msgstr "Viga faili puudutamisel"
 
 #: src/plugin/folderlistmodel/dirmodel.cpp:1451
 msgid "items"
-msgstr ""
+msgstr "objekti"
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:320
 msgid "File or Directory does not exist"
-msgstr ""
+msgstr "Faili või kausta pole olemas"
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:321
 msgid " does not exist"
-msgstr ""
+msgstr " pole olemas"
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:326
 msgid "Cannot access File or Directory"
-msgstr ""
+msgstr "Puudub ligipääs failile või kaustale"
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:327
 msgid " it needs Authentication"
-msgstr ""
+msgstr " ta eeldab autentimist"
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:361
 msgid "Cannot copy/move items"
-msgstr ""
+msgstr "Objektide kopeerimine ja teisaldamine pole võimalik"
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:362
 #: src/plugin/folderlistmodel/filesystemaction.cpp:1487
 msgid "no write permission on folder "
-msgstr ""
+msgstr "pole kirjutusõigusi kaustas "
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:642
 msgid "Could not remove the item "
-msgstr ""
+msgstr "Objekti ei õnnestu eemaldada: "
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:680
 msgid "Could not find a suitable name to backup"
-msgstr ""
+msgstr "Ei leia sobilikku nime varukoopiale"
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:733
 msgid "Could not create the directory"
-msgstr ""
+msgstr "Kausta ei õnnestu luua"
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:738
 msgid "Could not create link to"
-msgstr ""
+msgstr "Ei õnnestunud luua linki asukohale"
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:746
 msgid "Could not set permissions to dir"
-msgstr ""
+msgstr "Ei õnnestunud määrata kausta õigusi"
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:756
 msgid "Could not open file"
-msgstr ""
+msgstr "Ei õnnestunud avada faili"
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:772
 msgid "There is no space to copy"
-msgstr ""
+msgstr "Kopeerimiseks pole ruumi"
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:780
 msgid "Could not create file"
-msgstr ""
+msgstr "Faili loomine ei õnnestunud"
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:837
 msgid "Could not remove the directory/file "
-msgstr ""
+msgstr "Kausta või faili eemaldamine ei õnnestunud: "
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:850
 msgid "Could not move the directory/file "
-msgstr ""
+msgstr "Kausta või faili teisaldamine ei õnnestunud: "
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:1089
 msgid "Write error in "
-msgstr ""
+msgstr "Viga kirjutamisel: "
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:1101
 msgid "Read error in "
-msgstr ""
+msgstr "Viga lugemisel: "
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:1318
 msgid " Copy"
-msgstr ""
+msgstr " - koopia"
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:1371
 msgid "Set permissions error in "
-msgstr ""
+msgstr "Õiguste määramise viga: "
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:1437
 msgid "Could not create trash info file"
-msgstr ""
+msgstr "Prügikasti teabefaili loomine ei õnnestunud"
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:1449
 msgid "Could not remove the trash info file"
-msgstr ""
+msgstr "Prügikasti teabefaili eemaldamine ei õnnestunud"
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:1479
 #: src/plugin/folderlistmodel/filesystemaction.cpp:1486
 msgid "Cannot move items"
-msgstr ""
+msgstr "Objekte pole võimalik teisaldada"
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:1481
 msgid "origin and destination folders are the same"
-msgstr ""
+msgstr "lähte- ja sihtkaustad on samad"
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:1524
 msgid "There is no space to download"
-msgstr ""
+msgstr "Allalaadimiseks pole piisavalt andmeruumi"
 
 #: src/plugin/folderlistmodel/smb/qsambaclient/src/smbusershare.cpp:72
 msgid "net tool not found, check samba installation"
 msgstr ""
+"„net tool“ tarvikut ei leidu, palun kontrolli samba paigalduse korrektsust"
 
 #: src/plugin/folderlistmodel/smb/qsambaclient/src/smbusershare.cpp:80
 msgid "cannot write in "
-msgstr ""
+msgstr "ei õnnestu kirjutada: "
