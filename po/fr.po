@@ -8,23 +8,21 @@ msgstr ""
 "Project-Id-Version: ubuntu-filemanager-app\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-03-10 08:41+0000\n"
-"PO-Revision-Date: 2024-03-11 08:26+0000\n"
-"Last-Translator: saveurlinux <cosse@codelutin.com>\n"
-"Language-Team: French <https://hosted.weblate.org/projects/lomiri/lomiri-"
-"filemanager-app/fr/>\n"
+"PO-Revision-Date: 2025-05-14 23:12+0000\n"
+"Last-Translator: Steve <steve.kueffer.ch@gmail.com>\n"
+"Language-Team: French <https://hosted.weblate.org/projects/lomiri/"
+"lomiri-filemanager-app/fr/>\n"
 "Language: fr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 5.5-dev\n"
+"X-Generator: Weblate 5.12-dev\n"
 "X-Launchpad-Export-Date: 2017-04-08 06:04+0000\n"
 
 #: lomiri-filemanager-app.desktop.in:7
-#, fuzzy
-#| msgid "File Manager"
 msgid "filemanager.svg"
-msgstr "Fichiers"
+msgstr "filemanager.svg"
 
 #: lomiri-filemanager-app.desktop.in:8
 msgid "File Manager"
@@ -127,14 +125,10 @@ msgid "Select"
 msgstr "Sélectionner"
 
 #: src/app/qml/actions/SelectUnselectAll.qml:6
-#, fuzzy
-#| msgid "Select All"
 msgid "Deselect all"
-msgstr "Tout sélectionner"
+msgstr "Tout désélectionner"
 
 #: src/app/qml/actions/SelectUnselectAll.qml:6
-#, fuzzy
-#| msgid "Select All"
 msgid "Select all"
 msgstr "Tout sélectionner"
 
@@ -596,10 +590,8 @@ msgid "Dark"
 msgstr "Sombre"
 
 #: src/app/qml/ui/ViewPopover.qml:104
-#, fuzzy
-#| msgid " it needs Authentication"
 msgid "Full access authentication"
-msgstr " une authentification est requise"
+msgstr "Authentification de l'accès complet"
 
 #: src/app/qml/views/FolderDelegateActions.qml:41
 msgid "Folder not accessible"
