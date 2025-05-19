@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: ubuntu-filemanager-app\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-03-10 08:41+0000\n"
-"PO-Revision-Date: 2023-01-24 17:50+0000\n"
-"Last-Translator: Allan Nordhøy <epost@anotheragency.no>\n"
+"PO-Revision-Date: 2025-05-19 10:38+0000\n"
+"Last-Translator: Ida Brenna <ida@larald.no>\n"
 "Language-Team: Norwegian Bokmål <https://hosted.weblate.org/projects/lomiri/"
 "lomiri-filemanager-app/nb_NO/>\n"
 "Language: nb\n"
@@ -17,14 +17,12 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 4.16-dev\n"
+"X-Generator: Weblate 5.12-dev\n"
 "X-Launchpad-Export-Date: 2017-04-08 06:04+0000\n"
 
 #: lomiri-filemanager-app.desktop.in:7
-#, fuzzy
-#| msgid "File Manager"
 msgid "filemanager.svg"
-msgstr "Filbehandling"
+msgstr "filemanager.svg"
 
 #: lomiri-filemanager-app.desktop.in:8
 msgid "File Manager"
@@ -127,16 +125,12 @@ msgid "Select"
 msgstr "Velg"
 
 #: src/app/qml/actions/SelectUnselectAll.qml:6
-#, fuzzy
-#| msgid "Select All"
 msgid "Deselect all"
-msgstr "Velg alt"
+msgstr "Fjern markering på alle"
 
 #: src/app/qml/actions/SelectUnselectAll.qml:6
-#, fuzzy
-#| msgid "Select All"
 msgid "Select all"
-msgstr "Velg alt"
+msgstr "Velg alle"
 
 #: src/app/qml/actions/Settings.qml:6
 msgid "Settings"
@@ -215,7 +209,7 @@ msgstr "passkode (forvalg er 0000 hvis ikke satt)"
 
 #: src/app/qml/authentication/PasswordDialog.qml:69
 msgid "Authentication failed. Please retry"
-msgstr "Autentisering mislyktes. Prøv igjen!"
+msgstr "Autentisering mislyktes. Prøv igjen"
 
 #: src/app/qml/authentication/PasswordDialog.qml:74
 msgid "Authenticate"
@@ -385,13 +379,10 @@ msgid "Preview"
 msgstr "Forhåndsvis"
 
 #: src/app/qml/filemanager.qml:200
-#, fuzzy
 msgid "successfully saved: "
-msgstr "lagret: "
+msgstr "lagringen lyktes: "
 
 #: src/app/qml/filemanager.qml:203
-#, fuzzy
-#| msgid "File saved"
 msgid "failed to save: "
 msgstr "klarte ikke å lagre: "
 
@@ -409,7 +400,6 @@ msgstr ""
 "oppdaget:"
 
 #: src/app/qml/filemanager.qml:219
-#, fuzzy
 msgid "Import Results"
 msgstr "Importresultater"
 
@@ -503,25 +493,20 @@ msgstr[0] "%1 element"
 msgstr[1] "%1 elementer"
 
 #: src/app/qml/ui/FolderListPageDefaultHeader.qml:119
-#, fuzzy
 msgid "Search..."
-msgstr "Søk …"
+msgstr "Søk…"
 
 #: src/app/qml/ui/FolderListPageDefaultHeader.qml:195
-#, fuzzy
-#| msgid "Contents:"
 msgid "File Contents"
-msgstr "Innhold:"
+msgstr "Filinnhold"
 
 #: src/app/qml/ui/FolderListPageDefaultHeader.qml:211
-#, fuzzy
 msgid "Recursive"
 msgstr "Rekursivt"
 
 #: src/app/qml/ui/FolderListPageDefaultHeader.qml:212
-#, fuzzy
 msgid "Note: Slow in large directories"
-msgstr "Merk: tregt for store kataloger"
+msgstr "Merk: Tregt i store mapper"
 
 #: src/app/qml/ui/ViewPopover.qml:24
 msgid "Show Hidden Files"
@@ -604,10 +589,8 @@ msgid "Dark"
 msgstr "Mørk"
 
 #: src/app/qml/ui/ViewPopover.qml:104
-#, fuzzy
-#| msgid " it needs Authentication"
 msgid "Full access authentication"
-msgstr " trenger bekreftelse"
+msgstr "Autentisering for full tilgang"
 
 #: src/app/qml/views/FolderDelegateActions.qml:41
 msgid "Folder not accessible"
@@ -629,7 +612,7 @@ msgid ""
 "exists"
 msgstr ""
 "Utilstrekkelige tillatelser, navnet inneholder spesialtegn (f.eks. '/'), "
-"eller finnes allerede."
+"eller finnes allerede"
 
 #: src/app/qml/views/FolderListView.qml:87
 msgid "Directories"
