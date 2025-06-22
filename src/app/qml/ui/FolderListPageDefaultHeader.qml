@@ -43,6 +43,8 @@ PageHeader {
             searchField.__closePopover()
     }
 
+    onShowSearchBarChanged: if (!showSearchBar) folderModel.model.setSearchString("");
+
     contents: RowLayout {
         anchors.fill: parent
 
@@ -129,8 +131,6 @@ PageHeader {
                 }
                 if (visible)
                     forceActiveFocus()
-                else
-                    folderModel.model.setSearchString("");
             }
 
             onActiveFocusChanged: {
