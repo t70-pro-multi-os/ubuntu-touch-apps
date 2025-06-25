@@ -1,5 +1,6 @@
 /*
  * Copyright (C) 2013 Canonical Ltd
+ * Copyright (C) 2025 UBports Foundation
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License version 3 as
@@ -15,7 +16,7 @@
  *
  * Authored by: Arto Jalkanen <ajalkane@gmail.com>
  */
-import QtQuick 2.4
+import QtQuick 2.12
 import Lomiri.Components 1.3
 import Lomiri.Components.Popups 1.3
 import QtQuick.Layouts 1.1
@@ -76,6 +77,7 @@ Dialog {
             source: model.mimeType.indexOf("image/") > -1 ? model.filePath : ""
             fillMode: Image.PreserveAspectFit
             asynchronous: true
+            autoTransform: true
         }
 
         ListItemLayout {
