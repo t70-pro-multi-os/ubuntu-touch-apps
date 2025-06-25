@@ -38,10 +38,12 @@ src/app/qml/backend/GlobalSettings.qml
 src/app/qml/components/BottomPanelStack.qml
 src/app/qml/components/EmptyState.qml
 src/app/qml/components/HorizontalOptionSelector.qml
+src/app/qml/components/MediaListView.qml
 src/app/qml/components/PathHistoryRow.qml
 src/app/qml/components/ResizeableSidebar.qml
 src/app/qml/components/SectionDivider.qml
 src/app/qml/components/SidebarPageLayout.qml
+src/app/qml/components/SingleMediaViewer.qml
 src/app/qml/components/TextualButtonStyle.qml
 src/app/qml/components/VerticalDivider.qml
 src/app/qml/content-hub/FileOpener.qml
@@ -66,7 +68,7 @@ src/app/qml/tooltips/template/Tooltip.qml
 src/app/qml/ui/FileDetailsPopover.qml
 src/app/qml/ui/FolderListPage.qml
 src/app/qml/ui/FolderListPageDefaultHeader.qml
-src/app/qml/ui/ImagePreview.qml
+src/app/qml/ui/MediaViewer.qml
 src/app/qml/ui/PlacesPage.qml
 src/app/qml/ui/ViewPopover.qml
 src/app/qml/views/FolderDelegateActions.qml
