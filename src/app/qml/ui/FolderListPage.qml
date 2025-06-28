@@ -117,6 +117,8 @@ SidebarPageLayout {
         readonly property bool narrowAspect: width <= units.gu(50)
         readonly property var selectionManager: pageModel.model.selectionObject
 
+        anchors.fill: parent
+
         header: FolderListPageDefaultHeader {
             id: defaultHeader
             fileOperationDialog: fileOperationDialogObj
