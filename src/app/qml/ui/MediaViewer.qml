@@ -232,7 +232,7 @@ Page {
         // setCurrentIndex() to initialize the view.
         property variant media: null
 
-        mediaUrl: model.filePath
+        model: mediaModel
 
         function findIndex(itemToFind) {
             for (let i = 0; i < model.count; ++i) {
@@ -268,7 +268,7 @@ Page {
             id: media
             objectName: "openedMedia" + index
 
-            mediaSource: model
+            mediaUrl: model.filePath
 
             width: galleryPhotoViewer.width
             height: galleryPhotoViewer.height
