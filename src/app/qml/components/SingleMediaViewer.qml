@@ -22,44 +22,43 @@ Item {
     id: viewer
 
     readonly property bool pinchInProgress: zoomPinchArea.pinch.active
-    readonly property bool isAnimated: mediaSource.filePath.indexOf(".gif") !== -1
+    readonly property bool isAnimated: mediaUrl.toString().indexOf(".gif") !== -1
     readonly property bool isPaused: isAnimated && imageLoader.item && imageLoader.item.paused
     readonly property bool userInteracting: pinchInProgress || !fullyUnzoomed
     readonly property bool fullyZoomed: zoomPinchArea.currentZoom == zoomPinchArea.maximumZoom
     readonly property bool fullyUnzoomed: zoomPinchArea.currentZoom == 1
     readonly property bool imageReady: image && image.status == Image.Ready
     readonly property alias image: imageLoader.item
+    readonly property alias imageWidth: internal.imageWidth
+    readonly property alias imageHeight: internal.imageHeight
     readonly property real aspectRatio: imageWidth / imageHeight
+    readonly property alias thumbSize: internal.thumbSize
 
-    // Original dimensions of the current image set when image is loaded
-    property real imageWidth: 0
-    property real imageHeight: 0
-
-    property var mediaSource
-    property size thumbSize: Qt.size(viewer.width * 1.05, viewer.height * 1.05)
+    property url mediaUrl
+    property alias maximumZoom: zoomPinchArea.maximumZoom
 
     signal clicked()
 
     onWidthChanged: {
         // Only change thumbSize if width increases more than 5%
         // that way we do not reload image for small resizes
-        if (width > thumbSize.width) {
-            thumbSize = Qt.size(width * 1.05, height * 1.05);
+        if (width > internal.thumbSize.width) {
+            internal.thumbSize = Qt.size(width * 1.05, height * 1.05);
         }
     }
 
     onHeightChanged: {
         // Only change thumbSize if height increases more than 5%
         // that way we do not reload image for small resizes
-        if (height > thumbSize.height) {
-            thumbSize = Qt.size(width * 1.05, height * 1.05);
+        if (height > internal.thumbSize.height) {
+            internal.thumbSize = Qt.size(width * 1.05, height * 1.05);
         }
     }
 
     onImageReadyChanged: {
         if (imageReady) {
-            imageWidth = image.paintedWidth;
-            imageHeight = image.paintedHeight;
+            internal.imageWidth = image.paintedWidth;
+            internal.imageHeight = image.paintedHeight;
         }
     }
 
@@ -120,6 +119,16 @@ Item {
         if (isAnimated && imageLoader.item) {
             imageLoader.item.paused = !imageLoader.item.paused;
         }
+    }
+
+    QtObject {
+        id: internal
+
+        // Original dimensions of the current image set when image is loaded
+        property real imageWidth: 0
+        property real imageHeight: 0
+
+        property size thumbSize: Qt.size(viewer.width * 1.05, viewer.height * 1.05)
     }
 
     ActivityIndicator {
@@ -264,7 +273,7 @@ Item {
                         id: animatedImageRenderer
                         objectName: "animatedImageRenderer"
 
-                        source: mediaSource.filePath
+                        source: viewer.mediaUrl
                         fillMode: Image.PreserveAspectFit
                         autoTransform: true
                         asynchronous: true
@@ -281,7 +290,7 @@ Item {
                         id: imageRenderer
                         objectName: "imageRenderer"
 
-                        source: mediaSource.filePath
+                        source: viewer.mediaUrl
                         autoTransform: true
                         fillMode: Image.PreserveAspectFit
                         asynchronous: true
@@ -304,7 +313,7 @@ Item {
                     cache: false
 
                     // Display full resolution when zoomed in
-                    source: !viewer.isAnimated && zoomPinchArea.currentZoom > 1 ? mediaSource.filePath : ""
+                    source: !viewer.isAnimated && zoomPinchArea.currentZoom > 1 ? viewer.mediaUrl : ""
 
                     autoTransform: true
                     opacity: status == Image.Ready ? 1.0 : 0.0

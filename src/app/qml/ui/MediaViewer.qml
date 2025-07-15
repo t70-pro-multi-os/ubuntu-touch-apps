@@ -232,7 +232,7 @@ Page {
         // setCurrentIndex() to initialize the view.
         property variant media: null
 
-        model: mediaModel
+        mediaUrl: model.filePath
 
         function findIndex(itemToFind) {
             for (let i = 0; i < model.count; ++i) {
