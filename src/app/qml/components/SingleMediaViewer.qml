@@ -29,6 +29,11 @@ Item {
     readonly property bool fullyUnzoomed: zoomPinchArea.currentZoom == 1
     readonly property bool imageReady: image && image.status == Image.Ready
     readonly property alias image: imageLoader.item
+    readonly property real aspectRatio: imageWidth / imageHeight
+
+    // Original dimensions of the current image set when image is loaded
+    property real imageWidth: 0
+    property real imageHeight: 0
 
     property var mediaSource
     property size thumbSize: Qt.size(viewer.width * 1.05, viewer.height * 1.05)
@@ -51,18 +56,42 @@ Item {
         }
     }
 
+    onImageReadyChanged: {
+        if (imageReady) {
+            imageWidth = image.paintedWidth;
+            imageHeight = image.paintedHeight;
+        }
+    }
+
     function zoomIn(_contentWidth, _contentHeight, _centerPoint, _animated=false) {
-        let _newZoom = _contentWidth / flickable.width;
+        let _newZoom = Math.max(_contentWidth / flickable.width, _contentHeight / flickable.height);
         let _newWidth = _contentWidth;
         let _newHeight = _contentHeight;
+        let _newPaintedWidth = viewer.imageWidth * _newZoom;
+        let _newPaintedHeight = viewer.imageHeight * _newZoom;
 
+        // Do not overshoot from maximum zoom
         if (_newZoom > zoomPinchArea.maximumZoom) {
-            _newWidth = flickable.width * zoomPinchArea.maximumZoom;
-            _newHeight = flickable.height * zoomPinchArea.maximumZoom;
+            _newPaintedWidth = viewer.imageWidth * zoomPinchArea.maximumZoom;
+            _newPaintedHeight = viewer.imageHeight * zoomPinchArea.maximumZoom;
+        }
+
+        // We eliminate the black bars when zoomed in and panning
+        // so we limit the flickable content dimensions to the image's actual surface
+        if (flickable.width >= _newPaintedWidth) {
+            _newWidth = flickable.width;
+        } else {
+            _newWidth = _newPaintedWidth;
+        }
+
+        if (flickable.height >= _newPaintedHeight) {
+            _newHeight = flickable.height;
+        } else {
+            _newHeight = _newPaintedHeight;
         }
 
         if (zoomPinchArea.currentZoom !== zoomPinchArea.maximumZoom
-                || _newZoom < zoomPinchArea.maximumZoom) {
+                || _newZoom <= zoomPinchArea.maximumZoom) {
             if (_animated) {
                 flickable.animatedResizeContent(_newWidth, _newHeight, _centerPoint);
             } else {
@@ -124,7 +153,7 @@ Item {
         ParallelAnimation {
             id: resizeContentAnimation
 
-            property int duration: LomiriAnimation.SnapDuration
+            property int duration: LomiriAnimation.FastDuration
 
             LomiriNumberAnimation {
                 id: contentWidthAnimation
@@ -162,7 +191,9 @@ Item {
         PinchArea {
             id: zoomPinchArea
 
-            readonly property real currentZoom: flickable.contentWidth / flickable.width
+            // We get the higher value since that means that dimension is originally
+            // equal to the container's dimension and can be used as basis of the zoom value
+            readonly property real currentZoom: Math.max(flickable.contentWidth / flickable.width, flickable.contentHeight / flickable.height)
 
             property real initialWidth
             property real initialHeight
@@ -183,12 +214,12 @@ Item {
                 let _newHeight = initialHeight * pinch.scale;
 
                 // Do not overshoot when zooming out
-                if (_newWidth < flickable.width || _newHeight < flickable.height) {
-                    viewer.zoomOut(false);
-                } else {
+                if (_newWidth > flickable.width || _newHeight > flickable.height) {
                     flickable.contentX += pinch.previousCenter.x - pinch.center.x;
                     flickable.contentY += pinch.previousCenter.y - pinch.center.y;
                     viewer.zoomIn(_newWidth, _newHeight, pinch.center, false);
+                } else {
+                    viewer.zoomOut(false);
                 }
             }
 
@@ -335,7 +366,7 @@ Item {
                         let _newHeight = wheel.angleDelta.y / 120 * flickable.contentHeight * zoomStepSize + flickable.contentHeight;
                         let _centerPoint = viewerMouseArea.mapToItem(flickable, flickable.contentX + viewerMouseArea.mouseX, flickable.contentY + viewerMouseArea.mouseY);
 
-                        if (_newWidth > flickable.width && _newHeight > flickable.height) {
+                        if (_newWidth > flickable.width || _newHeight > flickable.height) {
                             viewer.zoomIn(_newWidth, _newHeight, _centerPoint, false);
                             flickable.returnToBounds();
                         } else {
