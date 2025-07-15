@@ -328,6 +328,7 @@ Item {
 
                     anchors.fill: parent
                     hoverEnabled: true
+                    cursorShape: !viewer.fullyUnzoomed && (containsPress || flickable.dragging) ? Qt.ClosedHandCursor : Qt.ArrowCursor
 
                     onWheel: {
                         let _newWidth = wheel.angleDelta.y / 120 * flickable.contentWidth * zoomStepSize + flickable.contentWidth;
