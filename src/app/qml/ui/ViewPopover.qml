@@ -96,6 +96,9 @@ Dialog {
     }
 
     ListItem {
+        visible: !noAuthentication
+        enabled: mainView.fullAccessGranted
+
         ListItemLayout {
             anchors { left: parent.left; right: parent.right }
             anchors.leftMargin: units.gu(-2)
