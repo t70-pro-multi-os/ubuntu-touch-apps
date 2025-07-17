@@ -18,11 +18,13 @@
 import QtQuick 2.12
 import Lomiri.Components 1.3
 
+// Required for image provider to work
+import Lomiri.Components.Extras 0.2
+
 Item {
     id: viewer
 
     readonly property bool pinchInProgress: zoomPinchArea.pinch.active
-    readonly property bool isAnimated: mediaUrl.toString().indexOf(".gif") !== -1
     readonly property bool isPaused: isAnimated && imageLoader.item && imageLoader.item.paused
     readonly property bool userInteracting: pinchInProgress || !fullyUnzoomed
     readonly property bool fullyZoomed: zoomPinchArea.currentZoom == zoomPinchArea.maximumZoom
@@ -33,9 +35,61 @@ Item {
     readonly property alias imageHeight: internal.imageHeight
     readonly property real aspectRatio: imageWidth / imageHeight
     readonly property alias thumbSize: internal.thumbSize
+    readonly property string fileExtension: mediaUrl ? internal.getFileExtension(mediaUrl.toString()) : ""
+
+    // Some animated formats share the same file extension as static ones
+    // such as webp so we check the frame count once loaded to know
+    // which is actually animated.
+    readonly property bool hasMultipleFrames: internal.frameCount > 1
 
     property url mediaUrl
-    property alias maximumZoom: zoomPinchArea.maximumZoom
+    property real maximumZoom: 10
+
+    // Use system image provider but it will be limited to the paths it supports
+    property bool useImageProvider: false
+
+    // The high resolution image is scaled based on its current dimensions
+    // otherwise, full resolution is loaded upon zooming in
+    // This should be enabled if there are performance issues
+    // when initially zooming in
+    property bool dynamicImageScaling: false
+
+    // Tiled image used as background in case there's transparency
+    property alias backgroundTiledImageSource: backgroundImage.source
+
+    // These can be overriden with custom logic for identifying the media type
+    property bool isVideo: {
+        switch(fileExtension) {
+            case "3gp":
+            case "avi":
+            case "m4v":
+            case "mkv":
+            case "mov":
+            case "mp4":
+            case "mpeg":
+            case "mpg":
+            case "webm":
+            case "wmv":
+                return true
+            default:
+                return false
+        }
+    }
+    property bool isAnimated: {
+        switch(fileExtension) {
+            case "gif":
+            // TODO: webp can be animated or static
+            // Let's treat it as animated so animated ones will be played
+            // and static ones will still be displayed anyway.
+            // We use hasMultipleFrames as another way to know
+            // if it's actually animated
+            case "webp":
+            case "apng": // Possibly not supported but still displayed anyway
+                return true
+            default:
+                return false
+        }
+    }
 
     signal clicked()
 
@@ -59,6 +113,9 @@ Item {
         if (imageReady) {
             internal.imageWidth = image.paintedWidth;
             internal.imageHeight = image.paintedHeight;
+        } else {
+            // Reset frame count
+            internal.frameCount = 0;
         }
     }
 
@@ -112,7 +169,9 @@ Item {
     }
 
     function reset() {
-        zoomOut(false);
+        if (!viewer.isVideo) {
+            zoomOut(false);
+        }
     }
 
     function togglePlayback() {
@@ -127,8 +186,19 @@ Item {
         // Original dimensions of the current image set when image is loaded
         property real imageWidth: 0
         property real imageHeight: 0
+        property int frameCount: 0
 
         property size thumbSize: Qt.size(viewer.width * 1.05, viewer.height * 1.05)
+
+        function getFileExtension(_filename) {
+            const _arr = _filename.split('.');
+
+            if (_arr.length > 1) {
+                return _arr.pop();
+            } else {
+                return "";
+            }
+        }
     }
 
     ActivityIndicator {
@@ -206,9 +276,9 @@ Item {
 
             property real initialWidth
             property real initialHeight
-            property int maximumZoom: 10
+            property int maximumZoom: viewer.maximumZoom
 
-            enabled: viewer.imageReady
+            enabled: viewer.imageReady && !viewer.isVideo
 
             width: Math.max(flickable.contentWidth, flickable.width)
             height: Math.max(flickable.contentHeight, flickable.height)
@@ -244,18 +314,19 @@ Item {
                 height: flickable.contentHeight
 
                 Image {
+                    id: backgroundImage
+
                     // Reduce width/hight so background is not visible on the border of camera photos
                     width: viewer.image ? viewer.image.paintedWidth - 1 : parent.width
                     height: viewer.image ? viewer.image.paintedHeight - 1 : parent.height
                     anchors.centerIn: imageLoader
-                    visible: viewer.image && viewer.image.opacity == 1.0
+                    visible: !viewer.isVideo && viewer.image && viewer.image.opacity == 1.0
 
                     asynchronous: true
                     cache: true
                     fillMode: Image.Tile
                     horizontalAlignment: Image.AlignLeft
                     verticalAlignment: Image.AlignTop
-                    source: "../assets/transparency-bg.png"
                 }
 
                 Loader {
@@ -273,13 +344,18 @@ Item {
                         id: animatedImageRenderer
                         objectName: "animatedImageRenderer"
 
+                        // TODO: Image provider doesn't support animated formats yet
+                        // so we use direct path
                         source: viewer.mediaUrl
+
                         fillMode: Image.PreserveAspectFit
                         autoTransform: true
                         asynchronous: true
                         cache: false
                         opacity: status == Image.Ready ? 1.0 : 0.0
                         Behavior on opacity { LomiriNumberAnimation { duration: LomiriAnimation.FastDuration } }
+
+                        onFrameCountChanged: internal.frameCount = frameCount;
                     }
                 }
 
@@ -290,7 +366,18 @@ Item {
                         id: imageRenderer
                         objectName: "imageRenderer"
 
-                        source: viewer.mediaUrl
+                        source: {
+                            if (viewer.isVideo) {
+                                // Video thumbnails come from the image provider so we use it regardless of useImageProvider
+                                return "image://thumbnailer/" + viewer.mediaUrl
+                            } else {
+                                if (viewer.useImageProvider) {
+                                    return "image://photo/" + viewer.mediaUrl
+                                }
+
+                                return viewer.mediaUrl
+                            }
+                        }
                         autoTransform: true
                         fillMode: Image.PreserveAspectFit
                         asynchronous: true
@@ -313,7 +400,22 @@ Item {
                     cache: false
 
                     // Display full resolution when zoomed in
-                    source: !viewer.isAnimated && zoomPinchArea.currentZoom > 1 ? viewer.mediaUrl : ""
+                    source: {
+                        if (!viewer.isAnimated && zoomPinchArea.currentZoom > 1) {
+                            if (viewer.useImageProvider) {
+                                return "image://photo/" + viewer.mediaUrl
+                            }
+
+                            return viewer.mediaUrl
+                        }
+
+                        return ""
+                    }
+
+                    sourceSize {
+                        width: viewer.dynamicImageScaling ? width : undefined
+                        height: viewer.dynamicImageScaling ? height : undefined
+                    }
 
                     autoTransform: true
                     opacity: status == Image.Ready ? 1.0 : 0.0
@@ -328,7 +430,7 @@ Item {
                     width: parent.width
                     height: mediaLoadingErrorIcon.height + units.gu(5) + mediaLoadingErrorLabel.contentHeight
                     visible: opacity > 0
-                    opacity: viewer.image && viewer.image.status == Image.Error ? 1.0 : 0.0
+                    opacity: !viewer.isVideo && viewer.image && viewer.image.status == Image.Error ? 1.0 : 0.0
                     Behavior on opacity { LomiriNumberAnimation { duration: LomiriAnimation.FastDuration } }
 
                     Icon {
@@ -358,6 +460,15 @@ Item {
                         fontSize: "large"
                         color: "lightgrey"
                     }
+                }
+
+                // If video is enabled and the media is a video, show a 'play' icon
+                Loader {
+                    active: viewer.isVideo
+                    anchors.centerIn: parent
+                    width: units.gu(7)
+                    height: width
+                    sourceComponent: PlayIcon {}
                 }
 
                 MouseArea {
@@ -390,7 +501,7 @@ Item {
 
                         clickTimer.stop();
 
-                        if (viewer.ListView.view.moving) {
+                        if (viewer.ListView.view && viewer.ListView.view.moving) {
                             // FIXME: workaround for Qt bug specific to touch:
                             // doubleClicked is received even though the MouseArea
                             // was tapped only once but another MouseArea was also
@@ -398,6 +509,8 @@ Item {
                             // Ref.: https://bugreports.qt.io/browse/QTBUG-39332
                             return;
                         }
+
+                        if (viewer.isVideo) return;
 
                         if (viewer.imageReady && viewer.fullyUnzoomed) {
                             let _centerPoint = viewerMouseArea.mapToItem(flickable, flickable.contentX + viewerMouseArea.mouseX, flickable.contentY + viewerMouseArea.mouseY);
@@ -411,8 +524,19 @@ Item {
                     }
 
                     onClicked: {
-                        viewerMouseArea.eventAccepted = false;
-                        clickTimer.start();
+                        // For videos, we check for a tap in the center on the
+                        // play button icon
+                        if (viewer.isVideo
+                            && mouse.x > width / 2 - units.gu(5)
+                            && mouse.x < width / 2 + units.gu(5)
+                            && mouse.y > height / 2 - units.gu(5)
+                            && mouse.y < height / 2 + units.gu(5)) {
+                            var url = viewer.mediaUrl.toString().replace("file://", "video://");
+                            Qt.openUrlExternally(url);
+                        } else {
+                            viewerMouseArea.eventAccepted = false;
+                            clickTimer.start();
+                        }
                     }
 
                     Timer {

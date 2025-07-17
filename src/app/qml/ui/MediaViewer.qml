@@ -75,7 +75,7 @@ Page {
             Action {
                 text: galleryPhotoViewer.currentItem && galleryPhotoViewer.currentItem.isPaused ? i18n.tr("Play") : i18n.tr("Pause")
                 iconName: galleryPhotoViewer.currentItem && galleryPhotoViewer.currentItem.isPaused ? "media-playback-start" : "media-playback-pause"
-                visible: galleryPhotoViewer.currentItem && galleryPhotoViewer.currentItem.isAnimated
+                visible: galleryPhotoViewer.currentItem && galleryPhotoViewer.currentItem.isAnimated && galleryPhotoViewer.currentItem.hasMultipleFrames
                 shortcut: "Space"
                 onTriggered: {
                     if (galleryPhotoViewer.currentItem) {
@@ -269,6 +269,9 @@ Page {
             objectName: "openedMedia" + index
 
             mediaUrl: model.filePath
+            useImageProvider: false
+            dynamicImageScaling: false
+            backgroundTiledImageSource: "../assets/transparency-bg.png"
 
             width: galleryPhotoViewer.width
             height: galleryPhotoViewer.height
