@@ -8,24 +8,24 @@ msgstr ""
 "Project-Id-Version: lomiri-filemanager-app\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-03-10 08:41+0000\n"
-"PO-Revision-Date: 2024-01-28 12:24+0000\n"
+"PO-Revision-Date: 2025-08-01 05:18+0000\n"
 "Last-Translator: ButterflyOfFire <boffire@users.noreply.hosted.weblate.org>\n"
-"Language-Team: Kabyle <https://hosted.weblate.org/projects/lomiri/lomiri-"
-"filemanager-app/kab/>\n"
+"Language-Team: Kabyle <https://hosted.weblate.org/projects/lomiri/"
+"lomiri-filemanager-app/kab/>\n"
 "Language: kab\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 5.4-dev\n"
+"X-Generator: Weblate 5.13-dev\n"
 
 #: lomiri-filemanager-app.desktop.in:7
 msgid "filemanager.svg"
-msgstr ""
+msgstr "filemanager.svg"
 
 #: lomiri-filemanager-app.desktop.in:8
 msgid "File Manager"
-msgstr ""
+msgstr "Amsefrak n ifuyla"
 
 #: lomiri-filemanager-app.desktop.in:9
 msgid "folder;manager;explore;disk;filesystem;"
@@ -53,25 +53,22 @@ msgstr ""
 #: src/app/qml/dialogs/OpenWithDialog.qml:67
 #: src/app/qml/dialogs/templates/ConfirmDialog.qml:45
 #: src/app/qml/dialogs/templates/ConfirmDialogWithInput.qml:60
-#, fuzzy
 msgid "Cancel"
-msgstr "Cancel"
+msgstr "Semmet"
 
 #: src/app/qml/actions/Delete.qml:5
 #: src/app/qml/dialogs/ConfirmMultipleDeleteDialog.qml:17
 #: src/app/qml/dialogs/ConfirmSingleDeleteDialog.qml:17
-#, fuzzy
 msgid "Delete"
-msgstr "Delete"
+msgstr "Kkes"
 
 #: src/app/qml/actions/FileClearSelection.qml:8
 msgid "Clear clipboard"
 msgstr ""
 
 #: src/app/qml/actions/FileCopy.qml:5
-#, fuzzy
 msgid "Copy"
-msgstr "Copy"
+msgstr "Nɣel"
 
 #: src/app/qml/actions/FileCut.qml:5
 msgid "Cut"
@@ -86,7 +83,7 @@ msgstr[1] ""
 
 #: src/app/qml/actions/GoBack.qml:5
 msgid "Go back"
-msgstr ""
+msgstr "Tuɣalin"
 
 #: src/app/qml/actions/GoNext.qml:5
 msgid "Go next"
@@ -94,15 +91,15 @@ msgstr ""
 
 #: src/app/qml/actions/GoTo.qml:6
 msgid "Go To"
-msgstr ""
+msgstr "Ddu ɣer"
 
 #: src/app/qml/actions/NewItem.qml:6
 msgid "New Item"
-msgstr ""
+msgstr "Aferdis amaynut"
 
 #: src/app/qml/actions/OpenAdvanced.qml:6
 msgid "Open with..."
-msgstr ""
+msgstr "Ldi s…"
 
 #: src/app/qml/actions/PlacesBookmarks.qml:6 src/app/qml/ui/PlacesPage.qml:16
 msgid "Places"
@@ -116,15 +113,15 @@ msgstr ""
 #: src/app/qml/actions/Rename.qml:5
 #: src/app/qml/dialogs/ConfirmRenameDialog.qml:20
 msgid "Rename"
-msgstr ""
+msgstr "Snifel isem"
 
 #: src/app/qml/actions/Search.qml:7
 msgid "Search"
-msgstr ""
+msgstr "Nadi"
 
 #: src/app/qml/actions/Select.qml:6
 msgid "Select"
-msgstr ""
+msgstr "Fren"
 
 #: src/app/qml/actions/SelectUnselectAll.qml:6
 msgid "Deselect all"
@@ -179,7 +176,7 @@ msgstr ""
 
 #: src/app/qml/authentication/FingerprintDialog.qml:60
 msgid "Use password"
-msgstr ""
+msgstr "Seqdec awal n uɛeddi"
 
 #: src/app/qml/authentication/FingerprintDialog.qml:124
 msgid "Authentication failed!"
@@ -215,7 +212,7 @@ msgstr ""
 
 #: src/app/qml/authentication/PasswordDialog.qml:74
 msgid "Authenticate"
-msgstr ""
+msgstr "Sesteb"
 
 #: src/app/qml/backend/FolderListModel.qml:137 src/app/qml/filemanager.qml:200
 #: src/app/qml/filemanager.qml:203
@@ -227,13 +224,13 @@ msgstr[1] ""
 
 #: src/app/qml/backend/FolderListModel.qml:148
 msgid "Folder"
-msgstr ""
+msgstr "Akaram"
 
 #: src/app/qml/components/TextualButtonStyle.qml:48
 #: src/app/qml/components/TextualButtonStyle.qml:56
 #: src/app/qml/components/TextualButtonStyle.qml:63
 msgid "Pick"
-msgstr ""
+msgstr "Fren"
 
 #: src/app/qml/content-hub/FileOpener.qml:27
 msgid "Open with"
@@ -329,7 +326,7 @@ msgstr ""
 
 #: src/app/qml/dialogs/FileActionDialog.qml:36
 msgid "Open"
-msgstr ""
+msgstr "Ldi"
 
 #: src/app/qml/dialogs/FileOperationProgressDialog.qml:27
 msgid "Operation in progress"
@@ -345,7 +342,7 @@ msgstr ""
 
 #: src/app/qml/dialogs/NetAuthenticationDialog.qml:58
 msgid "Password"
-msgstr ""
+msgstr "Awal n uɛeddi"
 
 #: src/app/qml/dialogs/NetAuthenticationDialog.qml:72
 msgid "Save password"
@@ -433,11 +430,11 @@ msgstr ""
 
 #: src/app/qml/ui/FileDetailsPopover.qml:176
 msgid "Permissions:"
-msgstr ""
+msgstr "Tisirag:"
 
 #: src/app/qml/ui/FileDetailsPopover.qml:184
 msgid "Close"
-msgstr ""
+msgstr "Mdel"
 
 #: src/app/qml/ui/FolderListPage.qml:301 src/app/qml/ui/FolderListPage.qml:357
 msgid "Restricted access"
@@ -493,7 +490,7 @@ msgstr[1] ""
 
 #: src/app/qml/ui/FolderListPageDefaultHeader.qml:119
 msgid "Search..."
-msgstr ""
+msgstr "Nadi…"
 
 #: src/app/qml/ui/FolderListPageDefaultHeader.qml:195
 msgid "File Contents"
@@ -521,11 +518,11 @@ msgstr ""
 
 #: src/app/qml/ui/ViewPopover.qml:57
 msgid "List"
-msgstr ""
+msgstr "Tabdart"
 
 #: src/app/qml/ui/ViewPopover.qml:57
 msgid "Icons"
-msgstr ""
+msgstr "Tignitin"
 
 #: src/app/qml/ui/ViewPopover.qml:62
 msgid "Grid size"
@@ -557,15 +554,15 @@ msgstr ""
 
 #: src/app/qml/ui/ViewPopover.qml:80
 msgid "Name"
-msgstr ""
+msgstr "Isem"
 
 #: src/app/qml/ui/ViewPopover.qml:80
 msgid "Date"
-msgstr ""
+msgstr "Azemz"
 
 #: src/app/qml/ui/ViewPopover.qml:80
 msgid "Size"
-msgstr ""
+msgstr "Tiddi"
 
 #: src/app/qml/ui/ViewPopover.qml:85
 msgid "Sort Order"
@@ -573,11 +570,11 @@ msgstr ""
 
 #: src/app/qml/ui/ViewPopover.qml:92
 msgid "Theme"
-msgstr ""
+msgstr "Asentel"
 
 #: src/app/qml/ui/ViewPopover.qml:94
 msgid "System"
-msgstr ""
+msgstr "Anagraw"
 
 #: src/app/qml/ui/ViewPopover.qml:94
 msgid "Light"
@@ -613,15 +610,15 @@ msgstr ""
 
 #: src/app/qml/views/FolderListView.qml:87
 msgid "Directories"
-msgstr ""
+msgstr "Ikaramen"
 
 #: src/app/qml/views/FolderListView.qml:87
 msgid "Files"
-msgstr ""
+msgstr "Ifuyla"
 
 #: src/plugin/folderlistmodel/dirmodel.cpp:385
 msgid "Unknown"
-msgstr ""
+msgstr "Arussin"
 
 #: src/plugin/folderlistmodel/dirmodel.cpp:512
 msgid "path or url may not exist or cannot be read"
@@ -641,7 +638,7 @@ msgstr ""
 
 #: src/plugin/folderlistmodel/dirmodel.cpp:1451
 msgid "items"
-msgstr ""
+msgstr "iferdisen"
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:320
 msgid "File or Directory does not exist"
@@ -718,7 +715,7 @@ msgstr ""
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:1318
 msgid " Copy"
-msgstr ""
+msgstr " Nɣel"
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:1371
 msgid "Set permissions error in "
