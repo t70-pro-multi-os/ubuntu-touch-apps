@@ -276,7 +276,7 @@ Item {
 
             property real initialWidth
             property real initialHeight
-            property int maximumZoom: viewer.maximumZoom
+            property real maximumZoom: viewer.maximumZoom
 
             enabled: viewer.imageReady && !viewer.isVideo
 
