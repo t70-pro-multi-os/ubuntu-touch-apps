@@ -513,11 +513,35 @@ Item {
                         if (viewer.isVideo) return;
 
                         if (viewer.imageReady && viewer.fullyUnzoomed) {
-                            let _centerPoint = viewerMouseArea.mapToItem(flickable, flickable.contentX + viewerMouseArea.mouseX, flickable.contentY + viewerMouseArea.mouseY);
-                            let _newWidth = flickable.width * zoomPinchArea.maximumZoom;
-                            let _newHeight = flickable.height * zoomPinchArea.maximumZoom;
+                            const _centerPoint = viewerMouseArea.mapToItem(flickable, flickable.contentX + viewerMouseArea.mouseX, flickable.contentY + viewerMouseArea.mouseY);
+                            const _maxZoom = zoomPinchArea.maximumZoom;
+                            const _currentZoom = zoomPinchArea.currentZoom;
+                            const _imageWidth = viewer.imageWidth;
+                            const _imageHeight = viewer.imageHeight;
+                            const _contentWidth = flickable.contentWidth;
+                            const _contentHeight = flickable.contentHeight;
+                            const _flickableWidth = flickable.width;
+                            const _flickableHeight = flickable.height;
+                            const _newWidth = _flickableWidth * _maxZoom;
+                            const _newHeight = _flickableHeight * _maxZoom;
 
-                            viewer.zoomIn(_newWidth, _newHeight, _centerPoint, true);
+                            // When zoomed in, black bars/empty spaces are eliminated
+                            // by making the flickable content dimensions equal to the image dimensions
+                            // once the image becomes larger than the flickable container.
+                            // Because of this, the mouse center point has to be adjusted
+                            // so that the image's position when max zoomed in will still be accurate
+                            // based on where the user double clicked
+
+                            // We first calculate the adjusted contentX and contextY
+                            const _newContentX = (_centerPoint.x * (_maxZoom - 1)) + ((_maxZoom * (_imageWidth - _flickableWidth)) / 2);
+                            const _newContentY = (_centerPoint.y * (_maxZoom - 1)) + ((_maxZoom * (_imageHeight - _flickableHeight)) / 2);
+
+                            // We then derive the adjusted center point from the adjusted contentX and contextY
+                            const _newX = (_newContentX * _contentWidth * _currentZoom) / ((_imageWidth * _maxZoom * _currentZoom) - _contentWidth);
+                            const _newY = (_newContentY * _contentHeight * _currentZoom) / ((_imageHeight * _maxZoom * _currentZoom) - _contentHeight);
+                            const _adjustedCenterPoint = Qt.point(_newX, _newY);
+
+                            viewer.zoomIn(_newWidth, _newHeight, _adjustedCenterPoint, true);
                         } else {
                             viewer.zoomOut(true);
                         }
