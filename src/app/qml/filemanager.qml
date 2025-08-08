@@ -230,13 +230,9 @@ MainView {
         for (var i = 0; i < args.length; i++) {
             var url = args[i]
             if (url.startsWith("file://")) {
-                // any fileName specified ?
-                const file = url.replace(/^.*[\\\/]/, '');
-                if (file.indexOf('.') > 0) {
-                    return url.substring(0, url.lastIndexOf("/"));
-                } else {
-                    return url
-                }
+                // There's no way to differentiate a file name from a folder name since both can have a period
+                // Just don't support filenames and instead support folders with a period
+                return url
             }
         }
 
