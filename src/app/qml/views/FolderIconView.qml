@@ -52,6 +52,7 @@ ScrollView {
 
         cellWidth: calcCellwidth()
         cellHeight: cellWidth + units.gu(2)
+        boundsBehavior: Flickable.DragOverBounds
 
         model: folderModel.model
 

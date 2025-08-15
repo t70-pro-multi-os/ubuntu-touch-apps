@@ -35,6 +35,7 @@ Page {
         ListView {
             anchors.fill: parent
             model: folderModel.places
+            boundsBehavior: Flickable.DragOverBounds
 
             delegate: ListItem {
                 divider.visible: false

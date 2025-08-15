@@ -37,6 +37,7 @@ ScrollView {
         id: root
         anchors.fill: parent
         model: folderModel.model
+        boundsBehavior: Flickable.DragOverBounds
 
         PullToRefresh {
             onRefresh: {
