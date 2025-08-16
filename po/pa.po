@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ubuntu-filemanager-app\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-03-10 08:41+0000\n"
+"POT-Creation-Date: 2025-06-25 07:41+0000\n"
 "PO-Revision-Date: 2015-02-10 05:33+0000\n"
 "Last-Translator: Gursharnjit_Singh <ubuntuser13@gmail.com>\n"
 "Language-Team: Punjabi <pa@li.org>\n"
@@ -46,7 +46,7 @@ msgstr "ਅਕਾਈਵ ਖਿਲਾਰੋ"
 #: src/app/qml/actions/Cancel.qml:6
 #: src/app/qml/authentication/FingerprintDialog.qml:68
 #: src/app/qml/authentication/PasswordDialog.qml:80
-#: src/app/qml/dialogs/CreateItemDialog.qml:64
+#: src/app/qml/dialogs/CreateItemDialog.qml:67
 #: src/app/qml/dialogs/ExtractingDialog.qml:44
 #: src/app/qml/dialogs/FileActionDialog.qml:46
 #: src/app/qml/dialogs/FileOperationProgressDialog.qml:44
@@ -141,7 +141,7 @@ msgstr "ਚੁਣੋ"
 msgid "Settings"
 msgstr "ਸੈਟਿੰਗ"
 
-#: src/app/qml/actions/Share.qml:5
+#: src/app/qml/actions/Share.qml:5 src/app/qml/ui/MediaViewer.qml:94
 msgid "Share"
 msgstr ""
 
@@ -239,6 +239,10 @@ msgstr[1] "%1 ਫਾਈਲ"
 msgid "Folder"
 msgstr "ਨਵਾਂ ਫੋਲਡਰ"
 
+#: src/app/qml/components/SingleMediaViewer.qml:317
+msgid "An error has occurred attempting to load media"
+msgstr ""
+
 #: src/app/qml/components/TextualButtonStyle.qml:48
 #: src/app/qml/components/TextualButtonStyle.qml:56
 #: src/app/qml/components/TextualButtonStyle.qml:63
@@ -278,37 +282,37 @@ msgstr "ਫ਼ਾਈਲਾਂ ਹਟਾ ਰਿਹਾ"
 msgid "Enter a new name"
 msgstr "ਇੱਕ ਨਵਾਂ ਨਾਂ ਭਰੋ"
 
-#: src/app/qml/dialogs/CreateItemDialog.qml:14
+#: src/app/qml/dialogs/CreateItemDialog.qml:15
 #, fuzzy
 msgid "Create Item"
 msgstr "ਫ਼ਾਈਲ ਬਣਾਓ"
 
-#: src/app/qml/dialogs/CreateItemDialog.qml:15
+#: src/app/qml/dialogs/CreateItemDialog.qml:16
 #, fuzzy
 msgid "Enter name for new item"
 msgstr "ਨਵੀ ਫ਼ਾਈਲ ਲਈ ਨਾਂ ਭਰੋ"
 
-#: src/app/qml/dialogs/CreateItemDialog.qml:19
+#: src/app/qml/dialogs/CreateItemDialog.qml:20
 #, fuzzy
 msgid "Item name"
 msgstr "ਨਾਂ ਬਦਲੋ"
 
-#: src/app/qml/dialogs/CreateItemDialog.qml:25
+#: src/app/qml/dialogs/CreateItemDialog.qml:26
 msgid "Create file"
 msgstr "ਫ਼ਾਈਲ ਬਣਾਓ"
 
-#: src/app/qml/dialogs/CreateItemDialog.qml:34
+#: src/app/qml/dialogs/CreateItemDialog.qml:36
 #, fuzzy, qt-format
 #| msgid "Create file"
 msgid "Created file '%1'"
 msgstr "ਫ਼ਾਈਲ ਬਣਾਓ"
 
-#: src/app/qml/dialogs/CreateItemDialog.qml:46
+#: src/app/qml/dialogs/CreateItemDialog.qml:48
 #, fuzzy
 msgid "Create Folder"
 msgstr "ਫੋਲਡਰ ਬਣਾਓ"
 
-#: src/app/qml/dialogs/CreateItemDialog.qml:53
+#: src/app/qml/dialogs/CreateItemDialog.qml:56
 #, fuzzy, qt-format
 msgid "Created folder '%1'"
 msgstr "ਫੋਲਡਰ ਬਣਾਓ"
@@ -380,7 +384,7 @@ msgid "Do you want to extract the archive here?"
 msgstr "ਕੀ ਤੁਸੀਂ ਅਕਾਈਵ ਇੱਥੇ ਖਿਲੇਰਣਾ ਚਾਹੁੰਦੇ ਹੋ?"
 
 #: src/app/qml/dialogs/OpenArchiveDialog.qml:28
-#: src/app/qml/dialogs/OpenWithDialog.qml:44
+#: src/app/qml/dialogs/OpenWithDialog.qml:44 src/app/qml/ui/MediaViewer.qml:87
 msgid "Open with another app"
 msgstr "ਹੋਰ ਐਪ ਨਾਲ ਖੋਲ੍ਹੋ"
 
@@ -458,59 +462,59 @@ msgstr "ਅਾਗਿਆ:"
 msgid "Close"
 msgstr ""
 
-#: src/app/qml/ui/FolderListPage.qml:301 src/app/qml/ui/FolderListPage.qml:357
+#: src/app/qml/ui/FolderListPage.qml:268 src/app/qml/ui/FolderListPage.qml:324
 msgid "Restricted access"
 msgstr ""
 
-#: src/app/qml/ui/FolderListPage.qml:305
+#: src/app/qml/ui/FolderListPage.qml:272
 msgid ""
 "Authentication is required in order to see all the content of this folder."
 msgstr ""
 
-#: src/app/qml/ui/FolderListPage.qml:343
+#: src/app/qml/ui/FolderListPage.qml:310
 msgid "No files"
 msgstr "ਕੋਈ ਫਾਈਲ ਨਹੀਂ"
 
-#: src/app/qml/ui/FolderListPage.qml:344
+#: src/app/qml/ui/FolderListPage.qml:311
 msgid "This folder is empty."
 msgstr ""
 
-#: src/app/qml/ui/FolderListPage.qml:358
+#: src/app/qml/ui/FolderListPage.qml:325
 msgid "Authentication is required in order to see the content of this folder."
 msgstr ""
 
-#: src/app/qml/ui/FolderListPage.qml:373
+#: src/app/qml/ui/FolderListPage.qml:340
 msgid "File operation error"
 msgstr "ਫ਼ਾਈਲ ਕਾਰਵਾਈ ਖਾਮੀ"
 
-#: src/app/qml/ui/FolderListPageDefaultHeader.qml:62
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:64
 #, qt-format
 msgid "%1 item selected"
 msgid_plural "%1 items selected"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/app/qml/ui/FolderListPageDefaultHeader.qml:74
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:76
 msgid "Search Results"
 msgstr ""
 
-#: src/app/qml/ui/FolderListPageDefaultHeader.qml:88
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:90
 msgid "Save here"
 msgstr ""
 
-#: src/app/qml/ui/FolderListPageDefaultHeader.qml:90
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:92
 #, qt-format
 msgid "Select files (%1 selected)"
 msgstr ""
 
-#: src/app/qml/ui/FolderListPageDefaultHeader.qml:93
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:95
 #, fuzzy, qt-format
 msgid "%1 item"
 msgid_plural "%1 items"
 msgstr[0] "ਚੀਜ਼ਾਂ"
 msgstr[1] "ਚੀਜ਼ਾਂ"
 
-#: src/app/qml/ui/FolderListPageDefaultHeader.qml:119
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:121
 msgid "Search..."
 msgstr ""
 
@@ -526,6 +530,26 @@ msgstr ""
 
 #: src/app/qml/ui/FolderListPageDefaultHeader.qml:212
 msgid "Note: Slow in large directories"
+msgstr ""
+
+#: src/app/qml/ui/MediaViewer.qml:70
+msgid "No media"
+msgstr ""
+
+#: src/app/qml/ui/MediaViewer.qml:76
+msgid "Play"
+msgstr ""
+
+#: src/app/qml/ui/MediaViewer.qml:76
+msgid "Pause"
+msgstr ""
+
+#: src/app/qml/ui/MediaViewer.qml:101
+msgid "Media Info"
+msgstr ""
+
+#: src/app/qml/ui/MediaViewer.qml:211
+msgid "No media files in current folder"
 msgstr ""
 
 #: src/app/qml/ui/ViewPopover.qml:24
@@ -626,11 +650,11 @@ msgstr "ਫ਼ੋਲਡਰ ਪਹੁੰਚ ਕਰਨ ਯੋਗ ਨਹੀ"
 msgid "Can not access %1"
 msgstr "ਪਹੁੰਚ ਨਹੀ ਸਕਦਾ %1"
 
-#: src/app/qml/views/FolderDelegateActions.qml:183
+#: src/app/qml/views/FolderDelegateActions.qml:187
 msgid "Could not rename"
 msgstr "ਨਾਂ ਨਹੀ ਬਦਲ ਸਕਦਾ"
 
-#: src/app/qml/views/FolderDelegateActions.qml:184
+#: src/app/qml/views/FolderDelegateActions.qml:188
 #, fuzzy
 msgid ""
 "Insufficient permissions, name contains special chars (e.g. '/'), or already "
@@ -650,7 +674,7 @@ msgstr "ਕੋਈ ਫਾਈਲ ਨਹੀਂ"
 msgid "Unknown"
 msgstr ""
 
-#: src/plugin/folderlistmodel/dirmodel.cpp:512
+#: src/plugin/folderlistmodel/dirmodel.cpp:511
 msgid "path or url may not exist or cannot be read"
 msgstr "ਰਸਤਾ ਜਾਂ url ਮੌਜੂਦ ਨਹੀਂ ਜਾਂ ਪੜ੍ਹੇ ਨਹੀਂ ਜਾ ਸਕਦੇ"
 

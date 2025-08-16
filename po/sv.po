@@ -7,11 +7,11 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ubuntu-filemanager-app\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-03-10 08:41+0000\n"
+"POT-Creation-Date: 2025-06-25 07:41+0000\n"
 "PO-Revision-Date: 2025-04-11 09:49+0000\n"
 "Last-Translator: bittin1ddc447d824349b2 <bittin@reimu.nl>\n"
-"Language-Team: Swedish <https://hosted.weblate.org/projects/lomiri/"
-"lomiri-filemanager-app/sv/>\n"
+"Language-Team: Swedish <https://hosted.weblate.org/projects/lomiri/lomiri-"
+"filemanager-app/sv/>\n"
 "Language: sv\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -45,7 +45,7 @@ msgstr "Packa upp arkiv"
 #: src/app/qml/actions/Cancel.qml:6
 #: src/app/qml/authentication/FingerprintDialog.qml:68
 #: src/app/qml/authentication/PasswordDialog.qml:80
-#: src/app/qml/dialogs/CreateItemDialog.qml:64
+#: src/app/qml/dialogs/CreateItemDialog.qml:67
 #: src/app/qml/dialogs/ExtractingDialog.qml:44
 #: src/app/qml/dialogs/FileActionDialog.qml:46
 #: src/app/qml/dialogs/FileOperationProgressDialog.qml:44
@@ -136,7 +136,7 @@ msgstr "Välj alla"
 msgid "Settings"
 msgstr "Inställningar"
 
-#: src/app/qml/actions/Share.qml:5
+#: src/app/qml/actions/Share.qml:5 src/app/qml/ui/MediaViewer.qml:94
 msgid "Share"
 msgstr "Dela"
 
@@ -227,6 +227,10 @@ msgstr[1] "%1 filer"
 msgid "Folder"
 msgstr "Mapp"
 
+#: src/app/qml/components/SingleMediaViewer.qml:317
+msgid "An error has occurred attempting to load media"
+msgstr ""
+
 #: src/app/qml/components/TextualButtonStyle.qml:48
 #: src/app/qml/components/TextualButtonStyle.qml:56
 #: src/app/qml/components/TextualButtonStyle.qml:63
@@ -265,32 +269,32 @@ msgstr "Tar bort filer"
 msgid "Enter a new name"
 msgstr "Skriv in nytt namn"
 
-#: src/app/qml/dialogs/CreateItemDialog.qml:14
+#: src/app/qml/dialogs/CreateItemDialog.qml:15
 msgid "Create Item"
 msgstr "Skapa objekt"
 
-#: src/app/qml/dialogs/CreateItemDialog.qml:15
+#: src/app/qml/dialogs/CreateItemDialog.qml:16
 msgid "Enter name for new item"
 msgstr "Skriv ett namn för det nya objektet"
 
-#: src/app/qml/dialogs/CreateItemDialog.qml:19
+#: src/app/qml/dialogs/CreateItemDialog.qml:20
 msgid "Item name"
 msgstr "Objektnamn"
 
-#: src/app/qml/dialogs/CreateItemDialog.qml:25
+#: src/app/qml/dialogs/CreateItemDialog.qml:26
 msgid "Create file"
 msgstr "Skapa ny fil"
 
-#: src/app/qml/dialogs/CreateItemDialog.qml:34
+#: src/app/qml/dialogs/CreateItemDialog.qml:36
 #, qt-format
 msgid "Created file '%1'"
 msgstr "Skapad fil '%1'"
 
-#: src/app/qml/dialogs/CreateItemDialog.qml:46
+#: src/app/qml/dialogs/CreateItemDialog.qml:48
 msgid "Create Folder"
 msgstr "Skapa en ny mapp"
 
-#: src/app/qml/dialogs/CreateItemDialog.qml:53
+#: src/app/qml/dialogs/CreateItemDialog.qml:56
 #, qt-format
 msgid "Created folder '%1'"
 msgstr "Skapad mapp '%1'"
@@ -362,7 +366,7 @@ msgid "Do you want to extract the archive here?"
 msgstr "Vill du extrahera arkivet här?"
 
 #: src/app/qml/dialogs/OpenArchiveDialog.qml:28
-#: src/app/qml/dialogs/OpenWithDialog.qml:44
+#: src/app/qml/dialogs/OpenWithDialog.qml:44 src/app/qml/ui/MediaViewer.qml:87
 msgid "Open with another app"
 msgstr "Öppna med annan app"
 
@@ -438,59 +442,59 @@ msgstr "Rättigheter:"
 msgid "Close"
 msgstr "Stäng"
 
-#: src/app/qml/ui/FolderListPage.qml:301 src/app/qml/ui/FolderListPage.qml:357
+#: src/app/qml/ui/FolderListPage.qml:268 src/app/qml/ui/FolderListPage.qml:324
 msgid "Restricted access"
 msgstr "Begränsad åtkomst"
 
-#: src/app/qml/ui/FolderListPage.qml:305
+#: src/app/qml/ui/FolderListPage.qml:272
 msgid ""
 "Authentication is required in order to see all the content of this folder."
 msgstr "Autentisering krävs, för att se allt innehåll av denna mapp."
 
-#: src/app/qml/ui/FolderListPage.qml:343
+#: src/app/qml/ui/FolderListPage.qml:310
 msgid "No files"
 msgstr "Inga filer"
 
-#: src/app/qml/ui/FolderListPage.qml:344
+#: src/app/qml/ui/FolderListPage.qml:311
 msgid "This folder is empty."
 msgstr "Denna mapp är tom."
 
-#: src/app/qml/ui/FolderListPage.qml:358
+#: src/app/qml/ui/FolderListPage.qml:325
 msgid "Authentication is required in order to see the content of this folder."
 msgstr "Autentisering krävs, för att se innehållet i denna mapp."
 
-#: src/app/qml/ui/FolderListPage.qml:373
+#: src/app/qml/ui/FolderListPage.qml:340
 msgid "File operation error"
 msgstr "Filhanteringsfel"
 
-#: src/app/qml/ui/FolderListPageDefaultHeader.qml:62
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:64
 #, qt-format
 msgid "%1 item selected"
 msgid_plural "%1 items selected"
 msgstr[0] "%1 objekt valt"
 msgstr[1] "%1 objekt valda"
 
-#: src/app/qml/ui/FolderListPageDefaultHeader.qml:74
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:76
 msgid "Search Results"
 msgstr "Sökresultat"
 
-#: src/app/qml/ui/FolderListPageDefaultHeader.qml:88
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:90
 msgid "Save here"
 msgstr "Spara här"
 
-#: src/app/qml/ui/FolderListPageDefaultHeader.qml:90
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:92
 #, qt-format
 msgid "Select files (%1 selected)"
 msgstr "Valda filer (%1 vald)"
 
-#: src/app/qml/ui/FolderListPageDefaultHeader.qml:93
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:95
 #, qt-format
 msgid "%1 item"
 msgid_plural "%1 items"
 msgstr[0] "%1 objekt"
 msgstr[1] "%1 objekt"
 
-#: src/app/qml/ui/FolderListPageDefaultHeader.qml:119
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:121
 msgid "Search..."
 msgstr "Sök..."
 
@@ -505,6 +509,26 @@ msgstr "Rekursiv"
 #: src/app/qml/ui/FolderListPageDefaultHeader.qml:212
 msgid "Note: Slow in large directories"
 msgstr "Obs: Långsam i stora kataloger"
+
+#: src/app/qml/ui/MediaViewer.qml:70
+msgid "No media"
+msgstr ""
+
+#: src/app/qml/ui/MediaViewer.qml:76
+msgid "Play"
+msgstr ""
+
+#: src/app/qml/ui/MediaViewer.qml:76
+msgid "Pause"
+msgstr ""
+
+#: src/app/qml/ui/MediaViewer.qml:101
+msgid "Media Info"
+msgstr ""
+
+#: src/app/qml/ui/MediaViewer.qml:211
+msgid "No media files in current folder"
+msgstr ""
 
 #: src/app/qml/ui/ViewPopover.qml:24
 msgid "Show Hidden Files"
@@ -600,11 +624,11 @@ msgstr "Mapp inte tillgänglig"
 msgid "Can not access %1"
 msgstr "Kan inte öppna %1"
 
-#: src/app/qml/views/FolderDelegateActions.qml:183
+#: src/app/qml/views/FolderDelegateActions.qml:187
 msgid "Could not rename"
 msgstr "Kunde inte döpa om"
 
-#: src/app/qml/views/FolderDelegateActions.qml:184
+#: src/app/qml/views/FolderDelegateActions.qml:188
 msgid ""
 "Insufficient permissions, name contains special chars (e.g. '/'), or already "
 "exists"
@@ -624,7 +648,7 @@ msgstr "Filer"
 msgid "Unknown"
 msgstr "Okänd"
 
-#: src/plugin/folderlistmodel/dirmodel.cpp:512
+#: src/plugin/folderlistmodel/dirmodel.cpp:511
 msgid "path or url may not exist or cannot be read"
 msgstr "Sökväg eller adress existerar inte eller kan inte läsas"
 

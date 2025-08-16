@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ubuntu-filemanager-app\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-03-10 08:41+0000\n"
+"POT-Creation-Date: 2025-06-25 07:41+0000\n"
 "PO-Revision-Date: 2020-02-18 17:21+0000\n"
 "Last-Translator: Riccardo Riccio <rickyriccio@tiscali.it>\n"
 "Language-Team: Slovenian <https://translate.ubports.com/projects/ubports/"
@@ -48,7 +48,7 @@ msgstr ""
 #: src/app/qml/actions/Cancel.qml:6
 #: src/app/qml/authentication/FingerprintDialog.qml:68
 #: src/app/qml/authentication/PasswordDialog.qml:80
-#: src/app/qml/dialogs/CreateItemDialog.qml:64
+#: src/app/qml/dialogs/CreateItemDialog.qml:67
 #: src/app/qml/dialogs/ExtractingDialog.qml:44
 #: src/app/qml/dialogs/FileActionDialog.qml:46
 #: src/app/qml/dialogs/FileOperationProgressDialog.qml:44
@@ -147,7 +147,7 @@ msgstr "Izberi vse"
 msgid "Settings"
 msgstr "Nastavitve"
 
-#: src/app/qml/actions/Share.qml:5
+#: src/app/qml/actions/Share.qml:5 src/app/qml/ui/MediaViewer.qml:94
 msgid "Share"
 msgstr "Deli"
 
@@ -245,6 +245,10 @@ msgstr[3] "%1 datotek"
 msgid "Folder"
 msgstr "Nova mapa"
 
+#: src/app/qml/components/SingleMediaViewer.qml:317
+msgid "An error has occurred attempting to load media"
+msgstr ""
+
 #: src/app/qml/components/TextualButtonStyle.qml:48
 #: src/app/qml/components/TextualButtonStyle.qml:56
 #: src/app/qml/components/TextualButtonStyle.qml:63
@@ -284,37 +288,37 @@ msgstr ""
 msgid "Enter a new name"
 msgstr "Vnesite novo ime"
 
-#: src/app/qml/dialogs/CreateItemDialog.qml:14
+#: src/app/qml/dialogs/CreateItemDialog.qml:15
 #, fuzzy
 msgid "Create Item"
 msgstr "Ustvari datoteko"
 
-#: src/app/qml/dialogs/CreateItemDialog.qml:15
+#: src/app/qml/dialogs/CreateItemDialog.qml:16
 #, fuzzy
 msgid "Enter name for new item"
 msgstr "Vnesite ime za novo datoteko"
 
-#: src/app/qml/dialogs/CreateItemDialog.qml:19
+#: src/app/qml/dialogs/CreateItemDialog.qml:20
 #, fuzzy
 msgid "Item name"
 msgstr "Preimenuj"
 
-#: src/app/qml/dialogs/CreateItemDialog.qml:25
+#: src/app/qml/dialogs/CreateItemDialog.qml:26
 msgid "Create file"
 msgstr "Ustvari datoteko"
 
-#: src/app/qml/dialogs/CreateItemDialog.qml:34
+#: src/app/qml/dialogs/CreateItemDialog.qml:36
 #, fuzzy, qt-format
 #| msgid "Create file"
 msgid "Created file '%1'"
 msgstr "Ustvari datoteko"
 
-#: src/app/qml/dialogs/CreateItemDialog.qml:46
+#: src/app/qml/dialogs/CreateItemDialog.qml:48
 #, fuzzy
 msgid "Create Folder"
 msgstr "Ustvari mapo"
 
-#: src/app/qml/dialogs/CreateItemDialog.qml:53
+#: src/app/qml/dialogs/CreateItemDialog.qml:56
 #, fuzzy, qt-format
 msgid "Created folder '%1'"
 msgstr "Ustvari mapo"
@@ -386,7 +390,7 @@ msgid "Do you want to extract the archive here?"
 msgstr ""
 
 #: src/app/qml/dialogs/OpenArchiveDialog.qml:28
-#: src/app/qml/dialogs/OpenWithDialog.qml:44
+#: src/app/qml/dialogs/OpenWithDialog.qml:44 src/app/qml/ui/MediaViewer.qml:87
 msgid "Open with another app"
 msgstr ""
 
@@ -463,32 +467,32 @@ msgstr "Dovoljenja:"
 msgid "Close"
 msgstr ""
 
-#: src/app/qml/ui/FolderListPage.qml:301 src/app/qml/ui/FolderListPage.qml:357
+#: src/app/qml/ui/FolderListPage.qml:268 src/app/qml/ui/FolderListPage.qml:324
 msgid "Restricted access"
 msgstr ""
 
-#: src/app/qml/ui/FolderListPage.qml:305
+#: src/app/qml/ui/FolderListPage.qml:272
 msgid ""
 "Authentication is required in order to see all the content of this folder."
 msgstr ""
 
-#: src/app/qml/ui/FolderListPage.qml:343
+#: src/app/qml/ui/FolderListPage.qml:310
 msgid "No files"
 msgstr "Ni datotek"
 
-#: src/app/qml/ui/FolderListPage.qml:344
+#: src/app/qml/ui/FolderListPage.qml:311
 msgid "This folder is empty."
 msgstr ""
 
-#: src/app/qml/ui/FolderListPage.qml:358
+#: src/app/qml/ui/FolderListPage.qml:325
 msgid "Authentication is required in order to see the content of this folder."
 msgstr ""
 
-#: src/app/qml/ui/FolderListPage.qml:373
+#: src/app/qml/ui/FolderListPage.qml:340
 msgid "File operation error"
 msgstr "Napaka med opravilom z datoteko"
 
-#: src/app/qml/ui/FolderListPageDefaultHeader.qml:62
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:64
 #, qt-format
 msgid "%1 item selected"
 msgid_plural "%1 items selected"
@@ -497,20 +501,20 @@ msgstr[1] ""
 msgstr[2] ""
 msgstr[3] ""
 
-#: src/app/qml/ui/FolderListPageDefaultHeader.qml:74
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:76
 msgid "Search Results"
 msgstr ""
 
-#: src/app/qml/ui/FolderListPageDefaultHeader.qml:88
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:90
 msgid "Save here"
 msgstr ""
 
-#: src/app/qml/ui/FolderListPageDefaultHeader.qml:90
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:92
 #, qt-format
 msgid "Select files (%1 selected)"
 msgstr ""
 
-#: src/app/qml/ui/FolderListPageDefaultHeader.qml:93
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:95
 #, fuzzy, qt-format
 msgid "%1 item"
 msgid_plural "%1 items"
@@ -519,7 +523,7 @@ msgstr[1] "predmetov"
 msgstr[2] "predmetov"
 msgstr[3] "predmetov"
 
-#: src/app/qml/ui/FolderListPageDefaultHeader.qml:119
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:121
 msgid "Search..."
 msgstr ""
 
@@ -535,6 +539,26 @@ msgstr ""
 
 #: src/app/qml/ui/FolderListPageDefaultHeader.qml:212
 msgid "Note: Slow in large directories"
+msgstr ""
+
+#: src/app/qml/ui/MediaViewer.qml:70
+msgid "No media"
+msgstr ""
+
+#: src/app/qml/ui/MediaViewer.qml:76
+msgid "Play"
+msgstr ""
+
+#: src/app/qml/ui/MediaViewer.qml:76
+msgid "Pause"
+msgstr ""
+
+#: src/app/qml/ui/MediaViewer.qml:101
+msgid "Media Info"
+msgstr ""
+
+#: src/app/qml/ui/MediaViewer.qml:211
+msgid "No media files in current folder"
 msgstr ""
 
 #: src/app/qml/ui/ViewPopover.qml:24
@@ -635,11 +659,11 @@ msgstr "Mapa ni dostopna"
 msgid "Can not access %1"
 msgstr "Do %1 ni mogoče dostopati"
 
-#: src/app/qml/views/FolderDelegateActions.qml:183
+#: src/app/qml/views/FolderDelegateActions.qml:187
 msgid "Could not rename"
 msgstr "Ni mogoče preimenovati"
 
-#: src/app/qml/views/FolderDelegateActions.qml:184
+#: src/app/qml/views/FolderDelegateActions.qml:188
 #, fuzzy
 msgid ""
 "Insufficient permissions, name contains special chars (e.g. '/'), or already "
@@ -659,7 +683,7 @@ msgstr "Ni datotek"
 msgid "Unknown"
 msgstr "Neznano"
 
-#: src/plugin/folderlistmodel/dirmodel.cpp:512
+#: src/plugin/folderlistmodel/dirmodel.cpp:511
 msgid "path or url may not exist or cannot be read"
 msgstr "pot ali url morda ne obstaja oz. ni mogoče prebrati"
 

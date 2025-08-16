@@ -7,11 +7,11 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ubuntu-filemanager-app\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-03-10 08:41+0000\n"
+"POT-Creation-Date: 2025-06-25 07:41+0000\n"
 "PO-Revision-Date: 2025-04-08 12:19+0000\n"
 "Last-Translator: Serhii Horichenko <serhii@horichenko.com>\n"
-"Language-Team: Ukrainian <https://hosted.weblate.org/projects/lomiri/"
-"lomiri-filemanager-app/uk/>\n"
+"Language-Team: Ukrainian <https://hosted.weblate.org/projects/lomiri/lomiri-"
+"filemanager-app/uk/>\n"
 "Language: uk\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -48,7 +48,7 @@ msgstr "Розпакувати архів"
 #: src/app/qml/actions/Cancel.qml:6
 #: src/app/qml/authentication/FingerprintDialog.qml:68
 #: src/app/qml/authentication/PasswordDialog.qml:80
-#: src/app/qml/dialogs/CreateItemDialog.qml:64
+#: src/app/qml/dialogs/CreateItemDialog.qml:67
 #: src/app/qml/dialogs/ExtractingDialog.qml:44
 #: src/app/qml/dialogs/FileActionDialog.qml:46
 #: src/app/qml/dialogs/FileOperationProgressDialog.qml:44
@@ -140,7 +140,7 @@ msgstr "Обрати все"
 msgid "Settings"
 msgstr "Налаштування"
 
-#: src/app/qml/actions/Share.qml:5
+#: src/app/qml/actions/Share.qml:5 src/app/qml/ui/MediaViewer.qml:94
 msgid "Share"
 msgstr "Поділитися"
 
@@ -232,6 +232,10 @@ msgstr[2] "%1 файлів"
 msgid "Folder"
 msgstr "Директорія"
 
+#: src/app/qml/components/SingleMediaViewer.qml:317
+msgid "An error has occurred attempting to load media"
+msgstr ""
+
 #: src/app/qml/components/TextualButtonStyle.qml:48
 #: src/app/qml/components/TextualButtonStyle.qml:56
 #: src/app/qml/components/TextualButtonStyle.qml:63
@@ -270,32 +274,32 @@ msgstr "Видалення файлів"
 msgid "Enter a new name"
 msgstr "Введіть нове ім'я"
 
-#: src/app/qml/dialogs/CreateItemDialog.qml:14
+#: src/app/qml/dialogs/CreateItemDialog.qml:15
 msgid "Create Item"
 msgstr "Створити об'єкт"
 
-#: src/app/qml/dialogs/CreateItemDialog.qml:15
+#: src/app/qml/dialogs/CreateItemDialog.qml:16
 msgid "Enter name for new item"
 msgstr "Введіть ім'я для нового об'єкту"
 
-#: src/app/qml/dialogs/CreateItemDialog.qml:19
+#: src/app/qml/dialogs/CreateItemDialog.qml:20
 msgid "Item name"
 msgstr "ім'я об'єкту"
 
-#: src/app/qml/dialogs/CreateItemDialog.qml:25
+#: src/app/qml/dialogs/CreateItemDialog.qml:26
 msgid "Create file"
 msgstr "Створити файл"
 
-#: src/app/qml/dialogs/CreateItemDialog.qml:34
+#: src/app/qml/dialogs/CreateItemDialog.qml:36
 #, qt-format
 msgid "Created file '%1'"
 msgstr "Створено файл \"%1\""
 
-#: src/app/qml/dialogs/CreateItemDialog.qml:46
+#: src/app/qml/dialogs/CreateItemDialog.qml:48
 msgid "Create Folder"
 msgstr "Створити директорію"
 
-#: src/app/qml/dialogs/CreateItemDialog.qml:53
+#: src/app/qml/dialogs/CreateItemDialog.qml:56
 #, qt-format
 msgid "Created folder '%1'"
 msgstr "Створено теку \"%1\""
@@ -367,7 +371,7 @@ msgid "Do you want to extract the archive here?"
 msgstr "Ви хочете розпакувати архів тут?"
 
 #: src/app/qml/dialogs/OpenArchiveDialog.qml:28
-#: src/app/qml/dialogs/OpenWithDialog.qml:44
+#: src/app/qml/dialogs/OpenWithDialog.qml:44 src/app/qml/ui/MediaViewer.qml:87
 msgid "Open with another app"
 msgstr "Відкрити в іншій програмі"
 
@@ -444,32 +448,32 @@ msgstr "Права:"
 msgid "Close"
 msgstr "Закрити"
 
-#: src/app/qml/ui/FolderListPage.qml:301 src/app/qml/ui/FolderListPage.qml:357
+#: src/app/qml/ui/FolderListPage.qml:268 src/app/qml/ui/FolderListPage.qml:324
 msgid "Restricted access"
 msgstr "Захищений доступ"
 
-#: src/app/qml/ui/FolderListPage.qml:305
+#: src/app/qml/ui/FolderListPage.qml:272
 msgid ""
 "Authentication is required in order to see all the content of this folder."
 msgstr "Для перегляду вмісту цієї теки потрібно пройти аутентифікацію."
 
-#: src/app/qml/ui/FolderListPage.qml:343
+#: src/app/qml/ui/FolderListPage.qml:310
 msgid "No files"
 msgstr "Нема файлів"
 
-#: src/app/qml/ui/FolderListPage.qml:344
+#: src/app/qml/ui/FolderListPage.qml:311
 msgid "This folder is empty."
 msgstr "Ця тека порожня."
 
-#: src/app/qml/ui/FolderListPage.qml:358
+#: src/app/qml/ui/FolderListPage.qml:325
 msgid "Authentication is required in order to see the content of this folder."
 msgstr "Для перегляду вмісту цієї теки потрібна аутентифікація."
 
-#: src/app/qml/ui/FolderListPage.qml:373
+#: src/app/qml/ui/FolderListPage.qml:340
 msgid "File operation error"
 msgstr "Помилка файлової операції"
 
-#: src/app/qml/ui/FolderListPageDefaultHeader.qml:62
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:64
 #, qt-format
 msgid "%1 item selected"
 msgid_plural "%1 items selected"
@@ -477,20 +481,20 @@ msgstr[0] "%1 елемент обраний"
 msgstr[1] "%1 елементи обрано"
 msgstr[2] "%1 елементів обрано"
 
-#: src/app/qml/ui/FolderListPageDefaultHeader.qml:74
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:76
 msgid "Search Results"
 msgstr "Результати пошуку"
 
-#: src/app/qml/ui/FolderListPageDefaultHeader.qml:88
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:90
 msgid "Save here"
 msgstr "Зберегти тут"
 
-#: src/app/qml/ui/FolderListPageDefaultHeader.qml:90
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:92
 #, qt-format
 msgid "Select files (%1 selected)"
 msgstr "Оберіть файли (%1 обрано)"
 
-#: src/app/qml/ui/FolderListPageDefaultHeader.qml:93
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:95
 #, qt-format
 msgid "%1 item"
 msgid_plural "%1 items"
@@ -498,7 +502,7 @@ msgstr[0] "%1 елемент"
 msgstr[1] "%1 елементи"
 msgstr[2] "%1 елементів"
 
-#: src/app/qml/ui/FolderListPageDefaultHeader.qml:119
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:121
 msgid "Search..."
 msgstr "Пошук..."
 
@@ -513,6 +517,26 @@ msgstr "Рекурсивно"
 #: src/app/qml/ui/FolderListPageDefaultHeader.qml:212
 msgid "Note: Slow in large directories"
 msgstr "Примітка: Повільно працює у великих теках"
+
+#: src/app/qml/ui/MediaViewer.qml:70
+msgid "No media"
+msgstr ""
+
+#: src/app/qml/ui/MediaViewer.qml:76
+msgid "Play"
+msgstr ""
+
+#: src/app/qml/ui/MediaViewer.qml:76
+msgid "Pause"
+msgstr ""
+
+#: src/app/qml/ui/MediaViewer.qml:101
+msgid "Media Info"
+msgstr ""
+
+#: src/app/qml/ui/MediaViewer.qml:211
+msgid "No media files in current folder"
+msgstr ""
 
 #: src/app/qml/ui/ViewPopover.qml:24
 msgid "Show Hidden Files"
@@ -608,11 +632,11 @@ msgstr "Тека не доступна"
 msgid "Can not access %1"
 msgstr "Доступ до %1 відсутній"
 
-#: src/app/qml/views/FolderDelegateActions.qml:183
+#: src/app/qml/views/FolderDelegateActions.qml:187
 msgid "Could not rename"
 msgstr "Перейменувати не вийшло"
 
-#: src/app/qml/views/FolderDelegateActions.qml:184
+#: src/app/qml/views/FolderDelegateActions.qml:188
 msgid ""
 "Insufficient permissions, name contains special chars (e.g. '/'), or already "
 "exists"
@@ -632,7 +656,7 @@ msgstr "Файли"
 msgid "Unknown"
 msgstr "Невідомо"
 
-#: src/plugin/folderlistmodel/dirmodel.cpp:512
+#: src/plugin/folderlistmodel/dirmodel.cpp:511
 msgid "path or url may not exist or cannot be read"
 msgstr "шлях або посилання можливо не існують або недоступні"
 
