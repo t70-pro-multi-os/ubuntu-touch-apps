@@ -8,16 +8,16 @@ msgstr ""
 "Project-Id-Version: lomiri-filemanager-app\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-06-25 07:41+0000\n"
-"PO-Revision-Date: 2025-05-10 18:00+0000\n"
-"Last-Translator: Priit Jõerüüt <hwlate@joeruut.com>\n"
-"Language-Team: Estonian <https://hosted.weblate.org/projects/lomiri/lomiri-"
-"filemanager-app/et/>\n"
+"PO-Revision-Date: 2025-08-23 19:02+0000\n"
+"Last-Translator: Priit Jõerüüt <jrthwlate@users.noreply.hosted.weblate.org>\n"
+"Language-Team: Estonian <https://hosted.weblate.org/projects/lomiri/"
+"lomiri-filemanager-app/et/>\n"
 "Language: et\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.12-dev\n"
+"X-Generator: Weblate 5.13\n"
 
 #: lomiri-filemanager-app.desktop.in:7
 msgid "filemanager.svg"
@@ -230,7 +230,7 @@ msgstr "Kaust"
 
 #: src/app/qml/components/SingleMediaViewer.qml:317
 msgid "An error has occurred attempting to load media"
-msgstr ""
+msgstr "Meediumi laadimisel tekkis viga"
 
 #: src/app/qml/components/TextualButtonStyle.qml:48
 #: src/app/qml/components/TextualButtonStyle.qml:56
@@ -514,23 +514,23 @@ msgstr "Märkus: suurte kaustade puhul on see aeglane"
 
 #: src/app/qml/ui/MediaViewer.qml:70
 msgid "No media"
-msgstr ""
+msgstr "Meedium puudub"
 
 #: src/app/qml/ui/MediaViewer.qml:76
 msgid "Play"
-msgstr ""
+msgstr "Esita"
 
 #: src/app/qml/ui/MediaViewer.qml:76
 msgid "Pause"
-msgstr ""
+msgstr "Peata"
 
 #: src/app/qml/ui/MediaViewer.qml:101
 msgid "Media Info"
-msgstr ""
+msgstr "Meediumi teave"
 
 #: src/app/qml/ui/MediaViewer.qml:211
 msgid "No media files in current folder"
-msgstr ""
+msgstr "Käesolevas kaustas pole meediafaile"
 
 #: src/app/qml/ui/ViewPopover.qml:24
 msgid "Show Hidden Files"
