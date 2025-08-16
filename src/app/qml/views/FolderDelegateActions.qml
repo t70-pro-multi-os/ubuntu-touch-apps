@@ -102,9 +102,13 @@ QtObject {
             var popup = PopupUtils.open(Qt.resolvedUrl("../dialogs/OpenWithDialog.qml"), mainView, props)
 
             popup.showPreview.connect(function() {
-                if(model.mimeType.indexOf("image/") !== -1)
-                    pageStack.push(Qt.resolvedUrl("../ui/ImagePreview.qml"), props)
-                else {
+                if(model.mimeType.indexOf("image/") !== -1) {
+                    let props = {
+                        filesModel: folderModel.model,
+                        initialMedia: model
+                    }
+                    pageStack.push(Qt.resolvedUrl("../ui/MediaViewer.qml"), props)
+                } else {
                     Qt.openUrlExternally("video://" + filePath)
                 }
             })
