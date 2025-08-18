@@ -8,24 +8,22 @@ msgstr ""
 "Project-Id-Version: ubuntu-filemanager-app\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-06-25 07:41+0000\n"
-"PO-Revision-Date: 2020-11-26 11:33+0000\n"
-"Last-Translator: Zmicer <nashtlumach@gmail.com>\n"
-"Language-Team: Belarusian <https://translate.ubports.com/projects/ubports/"
-"filemanager-app/be/>\n"
+"PO-Revision-Date: 2025-08-23 19:02+0000\n"
+"Last-Translator: Valery Levanchuk <levanchuk@gmail.com>\n"
+"Language-Team: Belarusian <https://hosted.weblate.org/projects/lomiri/"
+"lomiri-filemanager-app/be/>\n"
 "Language: be\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
-"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
-"X-Generator: Weblate 3.11.3\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"X-Generator: Weblate 5.13\n"
 "X-Launchpad-Export-Date: 2017-04-08 06:04+0000\n"
 
 #: lomiri-filemanager-app.desktop.in:7
-#, fuzzy
-#| msgid "File Manager"
 msgid "filemanager.svg"
-msgstr "Кіраўнік файлаў"
+msgstr "filemanager.svg"
 
 #: lomiri-filemanager-app.desktop.in:8
 msgid "File Manager"
@@ -103,10 +101,8 @@ msgid "New Item"
 msgstr "Новы элемент"
 
 #: src/app/qml/actions/OpenAdvanced.qml:6
-#, fuzzy
-#| msgid "Open with"
 msgid "Open with..."
-msgstr "Адкрыць у"
+msgstr "Адкрыць у..."
 
 #: src/app/qml/actions/PlacesBookmarks.qml:6 src/app/qml/ui/PlacesPage.qml:16
 msgid "Places"
@@ -124,21 +120,17 @@ msgstr "Змяніць назву"
 
 #: src/app/qml/actions/Search.qml:7
 msgid "Search"
-msgstr ""
+msgstr "Пошук"
 
 #: src/app/qml/actions/Select.qml:6
 msgid "Select"
 msgstr "Абраць"
 
 #: src/app/qml/actions/SelectUnselectAll.qml:6
-#, fuzzy
-#| msgid "Select All"
 msgid "Deselect all"
-msgstr "Абраць усе"
+msgstr "Зняць выбар з усіх"
 
 #: src/app/qml/actions/SelectUnselectAll.qml:6
-#, fuzzy
-#| msgid "Select All"
 msgid "Select all"
 msgstr "Абраць усе"
 
@@ -164,7 +156,7 @@ msgstr "Адкрыць у новай укладцы"
 
 #: src/app/qml/actions/Terminal.qml:5
 msgid "Open Terminal Here"
-msgstr ""
+msgstr "Адчыніць тэрмінал тут"
 
 #: src/app/qml/actions/UnlockFullAccess.qml:6
 msgid "Unlock"
@@ -228,13 +220,12 @@ msgstr "Аўтэнтыфікацыя"
 
 #: src/app/qml/backend/FolderListModel.qml:137 src/app/qml/filemanager.qml:200
 #: src/app/qml/filemanager.qml:203
-#, fuzzy, qt-format
-#| msgid "%1 file"
+#, qt-format
 msgid "%1 file"
 msgid_plural "%1 files"
 msgstr[0] "%1 файл"
-msgstr[1] "%1 файл"
-msgstr[2] "%1 файл"
+msgstr[1] "%1 файлы"
+msgstr[2] "%1 файлаў"
 
 #: src/app/qml/backend/FolderListModel.qml:148
 msgid "Folder"
@@ -242,7 +233,7 @@ msgstr "Каталог"
 
 #: src/app/qml/components/SingleMediaViewer.qml:317
 msgid "An error has occurred attempting to load media"
-msgstr ""
+msgstr "Пры спробе загрузкі медыяфайла адбылася памылка"
 
 #: src/app/qml/components/TextualButtonStyle.qml:48
 #: src/app/qml/components/TextualButtonStyle.qml:56
@@ -299,20 +290,18 @@ msgid "Create file"
 msgstr "Стварыць файл"
 
 #: src/app/qml/dialogs/CreateItemDialog.qml:36
-#, fuzzy, qt-format
-#| msgid "Create file"
+#, qt-format
 msgid "Created file '%1'"
-msgstr "Стварыць файл"
+msgstr "Створаны файл '%1'"
 
 #: src/app/qml/dialogs/CreateItemDialog.qml:48
 msgid "Create Folder"
 msgstr "Стварыць каталог"
 
 #: src/app/qml/dialogs/CreateItemDialog.qml:56
-#, fuzzy, qt-format
-#| msgid "Create Folder"
+#, qt-format
 msgid "Created folder '%1'"
-msgstr "Стварыць каталог"
+msgstr "Створаны каталог '%1'"
 
 #: src/app/qml/dialogs/ExtractingDialog.qml:23
 #, qt-format
@@ -399,27 +388,28 @@ msgstr "Прагляд"
 
 #: src/app/qml/filemanager.qml:200
 msgid "successfully saved: "
-msgstr ""
+msgstr "паспяхова захавана: "
 
 #: src/app/qml/filemanager.qml:203
 msgid "failed to save: "
-msgstr ""
+msgstr "памылка захавання: "
 
 #: src/app/qml/filemanager.qml:205
-#, fuzzy, qt-format
-#| msgid "Saved to: %1"
+#, qt-format
 msgid "into: %1"
-msgstr "Захавана ў: %1"
+msgstr "у: %1"
 
 #: src/app/qml/filemanager.qml:209
 msgid ""
 "Warning: Content-Hub does not overwrite existing files. The following were "
 "detected:"
 msgstr ""
+"Папярэджанне: Content-Hub не перазапісвае існуючыя файлы. Былі выяўлены "
+"наступныя:"
 
 #: src/app/qml/filemanager.qml:219
 msgid "Import Results"
-msgstr ""
+msgstr "Імпарт вынікаў"
 
 #: src/app/qml/ui/FileDetailsPopover.qml:34
 msgid "Readable"
@@ -455,7 +445,7 @@ msgstr "Правы доступу:"
 
 #: src/app/qml/ui/FileDetailsPopover.qml:184
 msgid "Close"
-msgstr ""
+msgstr "Зачыніць"
 
 #: src/app/qml/ui/FolderListPage.qml:268 src/app/qml/ui/FolderListPage.qml:324
 msgid "Restricted access"
@@ -493,7 +483,7 @@ msgstr[2] "Абрана %1 элементаў"
 
 #: src/app/qml/ui/FolderListPageDefaultHeader.qml:76
 msgid "Search Results"
-msgstr ""
+msgstr "Вынікі пошуку"
 
 #: src/app/qml/ui/FolderListPageDefaultHeader.qml:90
 msgid "Save here"
@@ -502,7 +492,7 @@ msgstr "Захаваць тут"
 #: src/app/qml/ui/FolderListPageDefaultHeader.qml:92
 #, qt-format
 msgid "Select files (%1 selected)"
-msgstr ""
+msgstr "Выберыце файлы (%1 абрана)"
 
 #: src/app/qml/ui/FolderListPageDefaultHeader.qml:95
 #, qt-format
@@ -514,51 +504,47 @@ msgstr[2] "%1 элемэнтаў"
 
 #: src/app/qml/ui/FolderListPageDefaultHeader.qml:121
 msgid "Search..."
-msgstr ""
+msgstr "Пошук..."
 
 #: src/app/qml/ui/FolderListPageDefaultHeader.qml:195
-#, fuzzy
-#| msgid "Contents:"
 msgid "File Contents"
-msgstr "Змесціва:"
+msgstr "Змест файла"
 
 #: src/app/qml/ui/FolderListPageDefaultHeader.qml:211
 msgid "Recursive"
-msgstr ""
+msgstr "Рэкурсіўна"
 
 #: src/app/qml/ui/FolderListPageDefaultHeader.qml:212
 msgid "Note: Slow in large directories"
-msgstr ""
+msgstr "Заўвага: Павольна ў вялікіх каталогах"
 
 #: src/app/qml/ui/MediaViewer.qml:70
 msgid "No media"
-msgstr ""
+msgstr "Няма носьбіта"
 
 #: src/app/qml/ui/MediaViewer.qml:76
 msgid "Play"
-msgstr ""
+msgstr "Прайграць"
 
 #: src/app/qml/ui/MediaViewer.qml:76
 msgid "Pause"
-msgstr ""
+msgstr "Паўза"
 
 #: src/app/qml/ui/MediaViewer.qml:101
 msgid "Media Info"
-msgstr ""
+msgstr "Інфармацыя аб носьбіце"
 
 #: src/app/qml/ui/MediaViewer.qml:211
 msgid "No media files in current folder"
-msgstr ""
+msgstr "У бягучай папцы няма медыяфайлаў"
 
 #: src/app/qml/ui/ViewPopover.qml:24
 msgid "Show Hidden Files"
 msgstr "Паказваць схаваныя файлы"
 
 #: src/app/qml/ui/ViewPopover.qml:42
-#, fuzzy
-#| msgid "File operation"
 msgid "Default open action"
-msgstr "Файлавая аперацыя"
+msgstr "Дзеянне па ўмаўчанні калі адчыняецца"
 
 #: src/app/qml/ui/ViewPopover.qml:55
 msgid "View As"
@@ -622,7 +608,7 @@ msgstr "Тэма"
 
 #: src/app/qml/ui/ViewPopover.qml:94
 msgid "System"
-msgstr ""
+msgstr "Сістэма"
 
 #: src/app/qml/ui/ViewPopover.qml:94
 msgid "Light"
@@ -633,10 +619,8 @@ msgid "Dark"
 msgstr "Цёмная"
 
 #: src/app/qml/ui/ViewPopover.qml:104
-#, fuzzy
-#| msgid " it needs Authentication"
 msgid "Full access authentication"
-msgstr " патрабуецца аўтэнтыфікацыя"
+msgstr "Поўная аўтэнтыфікацыя доступу"
 
 #: src/app/qml/views/FolderDelegateActions.qml:41
 msgid "Folder not accessible"
