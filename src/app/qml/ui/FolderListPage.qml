@@ -173,6 +173,20 @@ SidebarPageLayout {
             onEnterSearch: defaultHeader.enterSearch()
         }
 
+        // Immediately initiate search when the user types
+        Keys.onPressed: {
+            if (actionsCollection.searchAction.enabled
+                    && event.text.trim() !== ""
+                    && event.key !== Qt.Key_Escape // For some reason escape key returns a character that can't be trimmed
+                    && (!event.modifiers || (event.modifiers & Qt.ShiftModifier))) {
+                defaultHeader.startSearch(event.text);
+
+                event.accepted = true;
+            }
+
+            event.accepted = false;
+        }
+
         Loader {
             id: viewLoader
             anchors.fill: parent
