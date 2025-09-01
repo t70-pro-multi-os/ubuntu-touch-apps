@@ -43,6 +43,18 @@ PageHeader {
             searchField.__closePopover()
     }
 
+    function startSearch(_initialText) {
+        let _searchText = folderModel.model.searchString;
+        _searchText += (_initialText ? _initialText : "");
+        folderModel.model.setSearchString(_searchText);
+
+        if (showSearchBar) {
+            searchField.forceActiveFocus()
+        } else {
+            enterSearch()
+        }
+    }
+
     onShowSearchBarChanged: if (!showSearchBar) folderModel.model.setSearchString("");
 
     contents: RowLayout {
