@@ -61,7 +61,7 @@ Item {
 
     readonly property var extensionTrailingActions: narrowAspect ? [ settingsAction ]
     : [
-        settingsAction, viewTypeAction
+        settingsAction, sortOrderAction, viewTypeAction
     ]
 
     readonly property var selectionLeadingActions: [
@@ -263,7 +263,6 @@ Item {
                     }
 
                     return StandardKey.SelectAll
-                        
                 }
                 onTriggered: {
                     if (selectionManager.selectedAll) {
@@ -273,6 +272,17 @@ Item {
                             rootItem.enterSelectionMode()
                         }
                         selectionManager.selectAll()
+                    }
+                }
+            },
+            FMActions.SortOrder {
+                id: sortOrderAction
+                isAsc: globalSettings.sortOrder == 0
+                onTriggered: {
+                    if (isAsc) {
+                        globalSettings.sortOrder = 1
+                    } else {
+                        globalSettings.sortOrder = 0
                     }
                 }
             }
