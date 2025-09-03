@@ -21,6 +21,10 @@ import Lomiri.FileManager.folderlistmodel 1.0
 
 ListItem {
     id: del
+
+    readonly property bool isImage: model.mimeType.indexOf("image/") > -1
+    readonly property bool isVideo: model.mimeType.indexOf("video/") > -1
+
     height: layout.height
 
     function getTextSize (subtitle) {
@@ -76,9 +80,20 @@ ListItem {
                 sourceSize: Qt.size(image.width, image.height)
                 visible: status == Image.Ready
 
-                source: model.mimeType.indexOf("image/") > -1 ? "image://thumbnailer/file://" + delegate.path : ""
+                source: del.isImage || del.isVideo ? "image://thumbnailer/file://" + delegate.path : ""
                 fillMode: Image.PreserveAspectFit
                 asynchronous: true
+            }
+
+            Icon {
+                anchors {
+                    bottom: parent.bottom
+                    left: parent.left
+                }
+                width: parent.width * 0.3
+                height: width
+                visible: image.visible && del.isVideo
+                name: visible ? delegate.iconName : ""
             }
         }
 
