@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: lomiri-filemanager-app\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-06-25 07:41+0000\n"
-"PO-Revision-Date: 2025-09-09 18:02+0000\n"
+"PO-Revision-Date: 2025-09-21 16:02+0000\n"
 "Last-Translator: Milo Ivir <mail@milotype.de>\n"
 "Language-Team: Croatian <https://hosted.weblate.org/projects/lomiri/"
 "lomiri-filemanager-app/hr/>\n"
@@ -61,7 +61,7 @@ msgstr "Odustani"
 #: src/app/qml/dialogs/ConfirmMultipleDeleteDialog.qml:17
 #: src/app/qml/dialogs/ConfirmSingleDeleteDialog.qml:17
 msgid "Delete"
-msgstr "Obriši"
+msgstr "Izbriši"
 
 #: src/app/qml/actions/FileClearSelection.qml:8
 msgid "Clear clipboard"
@@ -194,19 +194,19 @@ msgstr "Autentifikacija neuspjela"
 
 #: src/app/qml/authentication/PasswordDialog.qml:45
 msgid "Your passphrase is required to access restricted content"
-msgstr ""
+msgstr "Za pristup ograničenom sadržaju potrebna je vaša sigurnosna fraza"
 
 #: src/app/qml/authentication/PasswordDialog.qml:46
 msgid "Your passcode is required to access restricted content"
-msgstr ""
+msgstr "Za pristup ograničenom sadržaju potreban je vaš sigurnosni kod"
 
 #: src/app/qml/authentication/PasswordDialog.qml:57
 msgid "passphrase (default is 0000 if unset)"
-msgstr ""
+msgstr "sigurnosna fraza (zadano je 0000, ako nije postavljeno)"
 
 #: src/app/qml/authentication/PasswordDialog.qml:57
 msgid "passcode (default is 0000 if unset)"
-msgstr ""
+msgstr "sigurnosni kod (zadano je 0000, ako nije postavljeno)"
 
 #: src/app/qml/authentication/PasswordDialog.qml:69
 msgid "Authentication failed. Please retry"
@@ -231,7 +231,7 @@ msgstr "Mapa"
 
 #: src/app/qml/components/SingleMediaViewer.qml:317
 msgid "An error has occurred attempting to load media"
-msgstr ""
+msgstr "Dogodila se greška prilikom pokušaja učitavanja medija"
 
 #: src/app/qml/components/TextualButtonStyle.qml:48
 #: src/app/qml/components/TextualButtonStyle.qml:56
@@ -250,13 +250,13 @@ msgstr "Raspakiraj arhivu"
 #: src/app/qml/dialogs/ConfirmExtractDialog.qml:16
 #, qt-format
 msgid "Are you sure you want to extract '%1' here?"
-msgstr ""
+msgstr "Stvarno želite ovdje raspakirati '%1'?"
 
 #: src/app/qml/dialogs/ConfirmMultipleDeleteDialog.qml:18
 #: src/app/qml/dialogs/ConfirmSingleDeleteDialog.qml:18
 #, qt-format
 msgid "Are you sure you want to permanently delete '%1'?"
-msgstr ""
+msgstr "Stvarno želite trajno izbirsati '%1'?"
 
 #: src/app/qml/dialogs/ConfirmMultipleDeleteDialog.qml:18
 msgid "these files"
@@ -273,15 +273,15 @@ msgstr "Upiši novo ime"
 
 #: src/app/qml/dialogs/CreateItemDialog.qml:15
 msgid "Create Item"
-msgstr ""
+msgstr "Stvori stavku"
 
 #: src/app/qml/dialogs/CreateItemDialog.qml:16
 msgid "Enter name for new item"
-msgstr ""
+msgstr "Upišite ime za novu stavku"
 
 #: src/app/qml/dialogs/CreateItemDialog.qml:20
 msgid "Item name"
-msgstr ""
+msgstr "Ime stavke"
 
 #: src/app/qml/dialogs/CreateItemDialog.qml:26
 msgid "Create file"
@@ -337,11 +337,11 @@ msgstr "Otvori"
 
 #: src/app/qml/dialogs/FileOperationProgressDialog.qml:27
 msgid "Operation in progress"
-msgstr "Operacija u tijeku"
+msgstr "Radnja u tijeku"
 
 #: src/app/qml/dialogs/FileOperationProgressDialog.qml:29
 msgid "File operation"
-msgstr ""
+msgstr "Radnja datoteke"
 
 #: src/app/qml/dialogs/NetAuthenticationDialog.qml:45
 msgid "User"
@@ -365,7 +365,7 @@ msgstr "Datoteka arhive"
 
 #: src/app/qml/dialogs/OpenArchiveDialog.qml:9
 msgid "Do you want to extract the archive here?"
-msgstr ""
+msgstr "Želite li ovdje raspakirati arhivu?"
 
 #: src/app/qml/dialogs/OpenArchiveDialog.qml:28
 #: src/app/qml/dialogs/OpenWithDialog.qml:44 src/app/qml/ui/MediaViewer.qml:87
@@ -378,7 +378,7 @@ msgstr "Otvori datoteku"
 
 #: src/app/qml/dialogs/OpenWithDialog.qml:9
 msgid "What do you want to do with the clicked file?"
-msgstr ""
+msgstr "Što želite učiniti s datotekom na koju ste kliknuli?"
 
 #: src/app/qml/dialogs/OpenWithDialog.qml:22
 msgid "Preview"
@@ -402,6 +402,8 @@ msgid ""
 "Warning: Content-Hub does not overwrite existing files. The following were "
 "detected:"
 msgstr ""
+"Upozorenje: Content-Hub ne prepisuje postojeće datoteke. Otkrivene su "
+"sljedeće:"
 
 #: src/app/qml/filemanager.qml:219
 msgid "Import Results"
@@ -466,7 +468,7 @@ msgstr "Za prikaz sadržaja ove mape potrebna je autentifikacija."
 
 #: src/app/qml/ui/FolderListPage.qml:340
 msgid "File operation error"
-msgstr ""
+msgstr "Greška u radnji datoteke"
 
 #: src/app/qml/ui/FolderListPageDefaultHeader.qml:64
 #, qt-format
@@ -515,23 +517,23 @@ msgstr "Napomena: sporo u velikim direktorijima"
 
 #: src/app/qml/ui/MediaViewer.qml:70
 msgid "No media"
-msgstr ""
+msgstr "Nema medija"
 
 #: src/app/qml/ui/MediaViewer.qml:76
 msgid "Play"
-msgstr ""
+msgstr "Reproduciraj"
 
 #: src/app/qml/ui/MediaViewer.qml:76
 msgid "Pause"
-msgstr ""
+msgstr "Pauza"
 
 #: src/app/qml/ui/MediaViewer.qml:101
 msgid "Media Info"
-msgstr ""
+msgstr "Podaci medija"
 
 #: src/app/qml/ui/MediaViewer.qml:211
 msgid "No media files in current folder"
-msgstr ""
+msgstr "Nema medijskih datoteka u trenutačnoj mapi"
 
 #: src/app/qml/ui/ViewPopover.qml:24
 msgid "Show Hidden Files"
@@ -539,7 +541,7 @@ msgstr "Prikaži skrivene datoteke"
 
 #: src/app/qml/ui/ViewPopover.qml:42
 msgid "Default open action"
-msgstr ""
+msgstr "Zadana radnja otvaranja"
 
 #: src/app/qml/ui/ViewPopover.qml:55
 msgid "View As"
@@ -579,7 +581,7 @@ msgstr "Veličina popisa"
 
 #: src/app/qml/ui/ViewPopover.qml:78
 msgid "Sort By"
-msgstr "Razvrstaj prema"
+msgstr "Razvrstaj po"
 
 #: src/app/qml/ui/ViewPopover.qml:80
 msgid "Name"
@@ -615,31 +617,32 @@ msgstr "Tamna"
 
 #: src/app/qml/ui/ViewPopover.qml:104
 msgid "Full access authentication"
-msgstr ""
+msgstr "Autentifikacija za potpuni pristup"
 
 #: src/app/qml/views/FolderDelegateActions.qml:41
 msgid "Folder not accessible"
-msgstr ""
+msgstr "Mapa nije dostupna"
 
 #. TRANSLATORS: this refers to a folder name
 #: src/app/qml/views/FolderDelegateActions.qml:43
 #, qt-format
 msgid "Can not access %1"
-msgstr ""
+msgstr "Nije moguće pristupiti mapi %1"
 
 #: src/app/qml/views/FolderDelegateActions.qml:187
 msgid "Could not rename"
-msgstr ""
+msgstr "Nije bilo moguće preimenovati"
 
 #: src/app/qml/views/FolderDelegateActions.qml:188
 msgid ""
 "Insufficient permissions, name contains special chars (e.g. '/'), or already "
 "exists"
 msgstr ""
+"Nedovoljne dozvole, ime sadrži posebne znakove (npr. '/') ili već postoji"
 
 #: src/app/qml/views/FolderListView.qml:87
 msgid "Directories"
-msgstr ""
+msgstr "Direktoriji"
 
 #: src/app/qml/views/FolderListView.qml:87
 msgid "Files"
@@ -655,129 +658,129 @@ msgstr "staza ili URL možda ne postoje ili se ne mogu pročitati"
 
 #: src/plugin/folderlistmodel/dirmodel.cpp:778
 msgid "Rename error"
-msgstr ""
+msgstr "Greška u preimenovanju"
 
 #: src/plugin/folderlistmodel/dirmodel.cpp:801
 msgid "Error creating new folder"
-msgstr ""
+msgstr "Greška u stvaranju nove mape"
 
 #: src/plugin/folderlistmodel/dirmodel.cpp:828
 msgid "Touch file error"
-msgstr ""
+msgstr "Greška pri dodiru datoteke"
 
 #: src/plugin/folderlistmodel/dirmodel.cpp:1451
 msgid "items"
-msgstr ""
+msgstr "stavke"
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:320
 msgid "File or Directory does not exist"
-msgstr ""
+msgstr "Datoteka ili direktorij ne postoji"
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:321
 msgid " does not exist"
-msgstr ""
+msgstr " ne postoji"
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:326
 msgid "Cannot access File or Directory"
-msgstr ""
+msgstr "Nije moguće pristupiti dateteci ili direktoriju"
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:327
 msgid " it needs Authentication"
-msgstr ""
+msgstr " treba autentifikaciju"
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:361
 msgid "Cannot copy/move items"
-msgstr ""
+msgstr "Nije moguće kopirati/premjestiti stavke"
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:362
 #: src/plugin/folderlistmodel/filesystemaction.cpp:1487
 msgid "no write permission on folder "
-msgstr ""
+msgstr "bez dozvole za pisanje u mapu "
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:642
 msgid "Could not remove the item "
-msgstr ""
+msgstr "Nije bilo moguće ukloniti stavku "
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:680
 msgid "Could not find a suitable name to backup"
-msgstr ""
+msgstr "Nije bilo moguće pronaći prikladno ime za sigurnosnu kopiju"
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:733
 msgid "Could not create the directory"
-msgstr ""
+msgstr "Nije bilo moguće stvoriti direktorij"
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:738
 msgid "Could not create link to"
-msgstr ""
+msgstr "Nije bilo moguće stvoriti poveznicu na"
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:746
 msgid "Could not set permissions to dir"
-msgstr ""
+msgstr "Nije bilo moguće postaviti dozvole za direktorij"
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:756
 msgid "Could not open file"
-msgstr ""
+msgstr "Nije bilo moguće otvoriti datoteku"
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:772
 msgid "There is no space to copy"
-msgstr ""
+msgstr "Nema memorije za kopiranje"
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:780
 msgid "Could not create file"
-msgstr ""
+msgstr "Nije bilo moguće stvoriti datoteku"
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:837
 msgid "Could not remove the directory/file "
-msgstr ""
+msgstr "Nije bilo moguće ukloniti direktorij/datoteku "
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:850
 msgid "Could not move the directory/file "
-msgstr ""
+msgstr "Nije bilo moguće premjestiti direktorij/datoteku "
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:1089
 msgid "Write error in "
-msgstr ""
+msgstr "Greška pisanja u "
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:1101
 msgid "Read error in "
-msgstr ""
+msgstr "Greška čitanja u "
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:1318
 msgid " Copy"
-msgstr ""
+msgstr " Kopiraj"
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:1371
 msgid "Set permissions error in "
-msgstr ""
+msgstr "Greška u postavljanju dozvola u "
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:1437
 msgid "Could not create trash info file"
-msgstr ""
+msgstr "Nije bilo moguće stvoriti datoteku s informacijama smeća"
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:1449
 msgid "Could not remove the trash info file"
-msgstr ""
+msgstr "Nije bilo moguće ukloniti datoteku s informacijama smeća"
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:1479
 #: src/plugin/folderlistmodel/filesystemaction.cpp:1486
 msgid "Cannot move items"
-msgstr ""
+msgstr "Stavke se ne mogu premjestiti"
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:1481
 msgid "origin and destination folders are the same"
-msgstr ""
+msgstr "izvorne i odredišne mape su iste"
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:1524
 msgid "There is no space to download"
-msgstr ""
+msgstr "Nema memorije za preuzimanje"
 
 #: src/plugin/folderlistmodel/smb/qsambaclient/src/smbusershare.cpp:72
 msgid "net tool not found, check samba installation"
-msgstr ""
+msgstr "mrežni alat nije pronađen, provjerite Samba instalaciju"
 
 #: src/plugin/folderlistmodel/smb/qsambaclient/src/smbusershare.cpp:80
 msgid "cannot write in "
-msgstr ""
+msgstr "nije moguće pisati u "
 
 #~ msgid "Cleared clipboard"
 #~ msgstr "Sadržaj međuspremnika izbrisan"
