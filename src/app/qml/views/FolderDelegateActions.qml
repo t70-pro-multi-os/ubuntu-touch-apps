@@ -62,7 +62,8 @@ QtObject {
                     if (model.mimeType.indexOf("image/") != -1) {
                         Qt.openUrlExternally("photo://" + path)
                     } else if (model.mimeType.indexOf("audio/") != -1) {
-                        Qt.openUrlExternally("music://" + path)
+                        if(path.startsWith(folderModel.places.locationMusic))Qt.openUrlExternally("music://" + path);
+                        else Qt.openUrlExternally("video://" + path)
                     } else if (model.mimeType.indexOf("video/") != -1) {
                         Qt.openUrlExternally("video://" + path)
                     } else if (model.mimeType.indexOf("pdf") != -1 || model.mimeType.indexOf("vnd") != -1) {
@@ -109,7 +110,11 @@ QtObject {
                     }
                     pageStack.push(Qt.resolvedUrl("../ui/MediaViewer.qml"), props)
                 } else {
-                    Qt.openUrlExternally("video://" + filePath)
+                    if(model.mimeType.indexOf("audio/") !== -1 && filePath.startsWith(folderModel.places.locationMusic))
+                    {
+                        Qt.openUrlExternally("music://" + filePath)
+                    }
+                    else Qt.openUrlExternally("video://" + filePath)
                 }
             })
 
