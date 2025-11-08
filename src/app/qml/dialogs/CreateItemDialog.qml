@@ -28,6 +28,12 @@ Dialog {
         visible: !dialog.folderOnly
         onClicked: {
             inputText.focus = false
+            if(inputText.text.includes("/")||inputText.text.includes("\\")){
+                console.warn("Invalid characters in file name!")
+                folderPage.tooltipMsg = i18n.tr("Invalid characters in '%1'").arg(inputText.text)
+                PopupUtils.close(dialog)
+                //return;
+            }
             console.log("Create file accepted", inputText.text)
 
             if (inputText.text !== '') {
@@ -50,6 +56,20 @@ Dialog {
         onClicked: {
             inputText.focus = false
             console.log("Create folder accepted", inputText.text)
+            if(inputText.text.includes("/")||inputText.text.includes("\\")){
+                let parts = inputText.text.replace(/\\/g,"/").split("/")
+                let cd = ""
+                for(let part of parts){
+                    if(!part || part.trim() === "")
+                        continue;
+                    cd = cd === "" ? part : cd +"/" + part
+                        folderModel.mkdir(cd)
+                        console.log("creating "+cd)
+                        folderPage.tooltipMsg = i18n.tr("Created folder '%1'").arg(cd)
+                }
+                folderPage.tooltipMsg = i18n.tr("Created multiple folders")
+                PopupUtils.close(dialog)
+            }
             if (inputText.text !== '') {
                 var folderName = inputText.text.trim()
                 if (folderModel.mkdir(folderName)) {
