@@ -39,6 +39,12 @@ ScrollView {
         model: folderModel.model
         boundsBehavior: Flickable.DragOverBounds
 
+        Component.onCompleted: {
+            var scaleFactor = units.gridUnit / 8;
+            maximumFlickVelocity = maximumFlickVelocity * scaleFactor;
+            flickDeceleration = flickDeceleration * scaleFactor;
+        }
+
         PullToRefresh {
             onRefresh: {
                 refreshing = true
