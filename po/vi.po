@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: lomiri-filemanager-app\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-06-25 07:41+0000\n"
-"PO-Revision-Date: 2025-07-25 16:05+0000\n"
+"PO-Revision-Date: 2025-12-03 05:00+0000\n"
 "Last-Translator: phmqXPD <phmq.xpd@gmail.com>\n"
 "Language-Team: Vietnamese <https://hosted.weblate.org/projects/lomiri/lomiri-"
 "filemanager-app/vi/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 5.13-dev\n"
+"X-Generator: Weblate 5.15-dev\n"
 
 #: lomiri-filemanager-app.desktop.in:7
 msgid "filemanager.svg"
@@ -33,13 +33,13 @@ msgstr "thư mục;trình quản lý;khám phá;ổ cứng;tệp hệ thống;"
 
 #: src/app/qml/actions/AddBookmark.qml:6
 msgid "Add bookmark"
-msgstr ""
+msgstr "Thêm dấu trang"
 
 #: src/app/qml/actions/ArchiveExtract.qml:6
 #: src/app/qml/dialogs/OpenArchiveDialog.qml:18
 #: src/app/qml/dialogs/OpenWithDialog.qml:33
 msgid "Extract archive"
-msgstr ""
+msgstr "Giải nén tệp"
 
 #: src/app/qml/actions/Cancel.qml:6
 #: src/app/qml/authentication/FingerprintDialog.qml:68
@@ -54,44 +54,43 @@ msgstr ""
 #: src/app/qml/dialogs/templates/ConfirmDialog.qml:45
 #: src/app/qml/dialogs/templates/ConfirmDialogWithInput.qml:60
 msgid "Cancel"
-msgstr ""
+msgstr "Hủy bỏ"
 
 #: src/app/qml/actions/Delete.qml:5
 #: src/app/qml/dialogs/ConfirmMultipleDeleteDialog.qml:17
 #: src/app/qml/dialogs/ConfirmSingleDeleteDialog.qml:17
 msgid "Delete"
-msgstr ""
+msgstr "Xóa bỏ"
 
 #: src/app/qml/actions/FileClearSelection.qml:8
 msgid "Clear clipboard"
-msgstr ""
+msgstr "Xóa bảng nhớ tạm"
 
 #: src/app/qml/actions/FileCopy.qml:5
 msgid "Copy"
-msgstr ""
+msgstr "Sao chép"
 
 #: src/app/qml/actions/FileCut.qml:5
 msgid "Cut"
-msgstr ""
+msgstr "Cắt"
 
 #: src/app/qml/actions/FilePaste.qml:30
 #, qt-format
 msgid "Paste %1 file"
 msgid_plural "Paste %1 files"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Dán %1 tệp"
 
 #: src/app/qml/actions/GoBack.qml:5
 msgid "Go back"
-msgstr ""
+msgstr "Quay lại"
 
 #: src/app/qml/actions/GoNext.qml:5
 msgid "Go next"
-msgstr ""
+msgstr "Tiếp theo"
 
 #: src/app/qml/actions/GoTo.qml:6
 msgid "Go To"
-msgstr ""
+msgstr "Đi đến"
 
 #: src/app/qml/actions/NewItem.qml:6
 msgid "New Item"
@@ -117,220 +116,219 @@ msgstr ""
 
 #: src/app/qml/actions/Search.qml:7
 msgid "Search"
-msgstr ""
+msgstr "mới"
 
 #: src/app/qml/actions/Select.qml:6
 msgid "Select"
-msgstr ""
+msgstr "Chọn"
 
 #: src/app/qml/actions/SelectUnselectAll.qml:6
 msgid "Deselect all"
-msgstr ""
+msgstr "Bỏ chọn tất cả"
 
 #: src/app/qml/actions/SelectUnselectAll.qml:6
 msgid "Select all"
-msgstr ""
+msgstr "Chọn tất cả"
 
 #: src/app/qml/actions/Settings.qml:6
 msgid "Settings"
-msgstr ""
+msgstr "Cài đặt"
 
 #: src/app/qml/actions/Share.qml:5 src/app/qml/ui/MediaViewer.qml:94
 msgid "Share"
-msgstr ""
+msgstr "Chia sẻ"
 
 #: src/app/qml/actions/TabsAdd.qml:5
 msgid "Add tab"
-msgstr ""
+msgstr "Thêm tab"
 
 #: src/app/qml/actions/TabsCloseThis.qml:5
 msgid "Close this tab"
-msgstr ""
+msgstr "Đóng thẻ này"
 
 #: src/app/qml/actions/TabsOpenInNewTab.qml:5
 msgid "Open in a new tab"
-msgstr ""
+msgstr "Mở với thẻ mới"
 
 #: src/app/qml/actions/Terminal.qml:5
 msgid "Open Terminal Here"
-msgstr ""
+msgstr "Mở Bảng điều khiển ở đây"
 
 #: src/app/qml/actions/UnlockFullAccess.qml:6
 msgid "Unlock"
-msgstr ""
+msgstr "Mở khóa"
 
 #: src/app/qml/authentication/FingerprintDialog.qml:26
 #: src/app/qml/authentication/PasswordDialog.qml:43
 #: src/app/qml/dialogs/NetAuthenticationDialog.qml:28
 msgid "Authentication required"
-msgstr ""
+msgstr "Yêu cầu xác minh"
 
 #: src/app/qml/authentication/FingerprintDialog.qml:27
 msgid "Use your fingerprint to access restricted content"
-msgstr ""
+msgstr "Sử dụng xác thực vân tay để truy cập nội dung bị hạn chế"
 
 #. TRANSLATORS: "Touch" here is a verb
 #: src/app/qml/authentication/FingerprintDialog.qml:55
 msgid "Touch sensor"
-msgstr ""
+msgstr "Chạm vào cảm biến"
 
 #: src/app/qml/authentication/FingerprintDialog.qml:60
 msgid "Use password"
-msgstr ""
+msgstr "Sử dụng mật khẩu"
 
 #: src/app/qml/authentication/FingerprintDialog.qml:124
 msgid "Authentication failed!"
-msgstr ""
+msgstr "Xác thực thất bại!"
 
 #: src/app/qml/authentication/FingerprintDialog.qml:135
 msgid "Please retry"
-msgstr ""
+msgstr "Vui lòng thử lại"
 
 #: src/app/qml/authentication/PasswordDialog.qml:35
 msgid "Authentication failed"
-msgstr ""
+msgstr "Xác thực thất bại"
 
 #: src/app/qml/authentication/PasswordDialog.qml:45
 msgid "Your passphrase is required to access restricted content"
-msgstr ""
+msgstr "Cần mật mã của bạn để truy cập nội dung bị hạn chế"
 
 #: src/app/qml/authentication/PasswordDialog.qml:46
 msgid "Your passcode is required to access restricted content"
-msgstr ""
+msgstr "Cần mật mã số của bạn để truy cập nội dung bị hạn chế"
 
 #: src/app/qml/authentication/PasswordDialog.qml:57
 msgid "passphrase (default is 0000 if unset)"
-msgstr ""
+msgstr "mật mã (mặc định là 0000 nếu không để gì)"
 
 #: src/app/qml/authentication/PasswordDialog.qml:57
 msgid "passcode (default is 0000 if unset)"
-msgstr ""
+msgstr "mật mã số (mặc định là 0000 nếu không để gì)"
 
 #: src/app/qml/authentication/PasswordDialog.qml:69
 msgid "Authentication failed. Please retry"
-msgstr ""
+msgstr "Xác thực thất bại. Vui lòng thử lại"
 
 #: src/app/qml/authentication/PasswordDialog.qml:74
 msgid "Authenticate"
-msgstr ""
+msgstr "Xác thực"
 
 #: src/app/qml/backend/FolderListModel.qml:137 src/app/qml/filemanager.qml:200
 #: src/app/qml/filemanager.qml:203
 #, qt-format
 msgid "%1 file"
 msgid_plural "%1 files"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%1 tệp"
 
 #: src/app/qml/backend/FolderListModel.qml:148
 msgid "Folder"
-msgstr ""
+msgstr "Thư mục"
 
 #: src/app/qml/components/SingleMediaViewer.qml:317
 msgid "An error has occurred attempting to load media"
-msgstr ""
+msgstr "Một lỗi đã xảy ra khi thử chạy phương tiện"
 
 #: src/app/qml/components/TextualButtonStyle.qml:48
 #: src/app/qml/components/TextualButtonStyle.qml:56
 #: src/app/qml/components/TextualButtonStyle.qml:63
 msgid "Pick"
-msgstr ""
+msgstr "Chọn"
 
 #: src/app/qml/content-hub/FileOpener.qml:27
 msgid "Open with"
-msgstr ""
+msgstr "Mở với"
 
 #: src/app/qml/dialogs/ConfirmExtractDialog.qml:15
 msgid "Extract Archive"
-msgstr ""
+msgstr "Giải nén"
 
 #: src/app/qml/dialogs/ConfirmExtractDialog.qml:16
 #, qt-format
 msgid "Are you sure you want to extract '%1' here?"
-msgstr ""
+msgstr "Bạn có chắc muốn giải nén tệp '%1' tại đây?"
 
 #: src/app/qml/dialogs/ConfirmMultipleDeleteDialog.qml:18
 #: src/app/qml/dialogs/ConfirmSingleDeleteDialog.qml:18
 #, qt-format
 msgid "Are you sure you want to permanently delete '%1'?"
-msgstr ""
+msgstr "Bạn có muốn xóa vĩnh viễn '%1'?"
 
 #: src/app/qml/dialogs/ConfirmMultipleDeleteDialog.qml:18
 msgid "these files"
-msgstr ""
+msgstr "các tệp này"
 
 #: src/app/qml/dialogs/ConfirmMultipleDeleteDialog.qml:21
 #: src/app/qml/dialogs/ConfirmSingleDeleteDialog.qml:23
 msgid "Deleting files"
-msgstr ""
+msgstr "Đang xóa các tệp"
 
 #: src/app/qml/dialogs/ConfirmRenameDialog.qml:21
 msgid "Enter a new name"
-msgstr ""
+msgstr "Nhập một tên mới"
 
 #: src/app/qml/dialogs/CreateItemDialog.qml:15
 msgid "Create Item"
-msgstr ""
+msgstr "Tạo mục"
 
 #: src/app/qml/dialogs/CreateItemDialog.qml:16
 msgid "Enter name for new item"
-msgstr ""
+msgstr "Nhập tên mới cho mục mới"
 
 #: src/app/qml/dialogs/CreateItemDialog.qml:20
 msgid "Item name"
-msgstr ""
+msgstr "Tên mục"
 
 #: src/app/qml/dialogs/CreateItemDialog.qml:26
 msgid "Create file"
-msgstr ""
+msgstr "Tạo tệp"
 
 #: src/app/qml/dialogs/CreateItemDialog.qml:36
 #, qt-format
 msgid "Created file '%1'"
-msgstr ""
+msgstr "Đã tạo tệp '%1'"
 
 #: src/app/qml/dialogs/CreateItemDialog.qml:48
 msgid "Create Folder"
-msgstr ""
+msgstr "Tạo thư mục"
 
 #: src/app/qml/dialogs/CreateItemDialog.qml:56
 #, qt-format
 msgid "Created folder '%1'"
-msgstr ""
+msgstr "Đã tạo thư mục '%1'"
 
 #: src/app/qml/dialogs/ExtractingDialog.qml:23
 #, qt-format
 msgid "Extracting archive '%1'"
-msgstr ""
+msgstr "Đang giải nén tệp '%1'"
 
 #: src/app/qml/dialogs/ExtractingDialog.qml:35
 #: src/app/qml/dialogs/NotifyDialog.qml:30
 #: src/app/qml/dialogs/templates/ConfirmDialog.qml:33
 #: src/app/qml/dialogs/templates/ConfirmDialogWithInput.qml:49
 msgid "OK"
-msgstr ""
+msgstr "OK"
 
 #: src/app/qml/dialogs/ExtractingDialog.qml:59
 msgid "Extracting failed"
-msgstr ""
+msgstr "Giải nén thất bại"
 
 #: src/app/qml/dialogs/ExtractingDialog.qml:60
 #, qt-format
 msgid "Extracting the archive '%1' failed."
-msgstr ""
+msgstr "Giải nén tệp '%1' thất bại."
 
 #: src/app/qml/dialogs/FileActionDialog.qml:30
 msgid "Choose action"
-msgstr ""
+msgstr "Chọn hành động"
 
 #: src/app/qml/dialogs/FileActionDialog.qml:31
 #, qt-format
 msgid "For file: %1"
-msgstr ""
+msgstr "Đối với tệp: %1"
 
 #: src/app/qml/dialogs/FileActionDialog.qml:36
 msgid "Open"
-msgstr ""
+msgstr "Mở"
 
 #: src/app/qml/dialogs/FileOperationProgressDialog.qml:27
 msgid "Operation in progress"
@@ -410,11 +408,11 @@ msgstr ""
 
 #: src/app/qml/ui/FileDetailsPopover.qml:37
 msgid "Writable"
-msgstr ""
+msgstr "Có thể viết"
 
 #: src/app/qml/ui/FileDetailsPopover.qml:40
 msgid "Executable"
-msgstr ""
+msgstr "Có thể thực thi"
 
 #: src/app/qml/ui/FileDetailsPopover.qml:100
 msgid "Where:"
