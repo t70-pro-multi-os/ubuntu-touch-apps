@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: lomiri-filemanager-app\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-06-25 07:41+0000\n"
-"PO-Revision-Date: 2025-12-03 05:00+0000\n"
+"PO-Revision-Date: 2025-12-09 17:53+0000\n"
 "Last-Translator: phmqXPD <phmq.xpd@gmail.com>\n"
 "Language-Team: Vietnamese <https://hosted.weblate.org/projects/lomiri/lomiri-"
 "filemanager-app/vi/>\n"
@@ -94,25 +94,25 @@ msgstr "Đi đến"
 
 #: src/app/qml/actions/NewItem.qml:6
 msgid "New Item"
-msgstr ""
+msgstr "Mục mới"
 
 #: src/app/qml/actions/OpenAdvanced.qml:6
 msgid "Open with..."
-msgstr ""
+msgstr "Mở với..."
 
 #: src/app/qml/actions/PlacesBookmarks.qml:6 src/app/qml/ui/PlacesPage.qml:16
 msgid "Places"
-msgstr ""
+msgstr "Địa điểm"
 
 #: src/app/qml/actions/Properties.qml:6
 #: src/app/qml/dialogs/OpenWithDialog.qml:58
 msgid "Properties"
-msgstr ""
+msgstr "Thuộc tính"
 
 #: src/app/qml/actions/Rename.qml:5
 #: src/app/qml/dialogs/ConfirmRenameDialog.qml:20
 msgid "Rename"
-msgstr ""
+msgstr "Đổi tên"
 
 #: src/app/qml/actions/Search.qml:7
 msgid "Search"
@@ -331,80 +331,84 @@ msgid "Open"
 msgstr "Mở"
 
 #: src/app/qml/dialogs/FileOperationProgressDialog.qml:27
+#, fuzzy
 msgid "Operation in progress"
-msgstr ""
+msgstr "Tiến trình đang hoạt động"
 
 #: src/app/qml/dialogs/FileOperationProgressDialog.qml:29
+#, fuzzy
 msgid "File operation"
-msgstr ""
+msgstr "Thao tác tập tin"
 
 #: src/app/qml/dialogs/NetAuthenticationDialog.qml:45
 msgid "User"
-msgstr ""
+msgstr "Người dùng"
 
 #: src/app/qml/dialogs/NetAuthenticationDialog.qml:58
 msgid "Password"
-msgstr ""
+msgstr "Mật khẩu"
 
 #: src/app/qml/dialogs/NetAuthenticationDialog.qml:72
 msgid "Save password"
-msgstr ""
+msgstr "Lưu mật khẩu"
 
 #: src/app/qml/dialogs/NetAuthenticationDialog.qml:108
 msgid "Ok"
-msgstr ""
+msgstr "Ok"
 
 #: src/app/qml/dialogs/OpenArchiveDialog.qml:8
 msgid "Archive file"
-msgstr ""
+msgstr "Nén tệp"
 
 #: src/app/qml/dialogs/OpenArchiveDialog.qml:9
 msgid "Do you want to extract the archive here?"
-msgstr ""
+msgstr "Bạn có muốn giải nén tệp tại đây?"
 
 #: src/app/qml/dialogs/OpenArchiveDialog.qml:28
 #: src/app/qml/dialogs/OpenWithDialog.qml:44 src/app/qml/ui/MediaViewer.qml:87
 msgid "Open with another app"
-msgstr ""
+msgstr "Mở với ứng dụng khác"
 
 #: src/app/qml/dialogs/OpenWithDialog.qml:8
 msgid "Open file"
-msgstr ""
+msgstr "Mật khẩu"
 
 #: src/app/qml/dialogs/OpenWithDialog.qml:9
 msgid "What do you want to do with the clicked file?"
-msgstr ""
+msgstr "Bạn muốn làm gì với tệp được nhấn?"
 
 #: src/app/qml/dialogs/OpenWithDialog.qml:22
 msgid "Preview"
-msgstr ""
+msgstr "Xem trước"
 
 #: src/app/qml/filemanager.qml:200
 msgid "successfully saved: "
-msgstr ""
+msgstr "đã lưu thành công "
 
 #: src/app/qml/filemanager.qml:203
 msgid "failed to save: "
-msgstr ""
+msgstr "lưu thất bại "
 
 #: src/app/qml/filemanager.qml:205
 #, qt-format
 msgid "into: %1"
-msgstr ""
+msgstr "đến: %1"
 
 #: src/app/qml/filemanager.qml:209
 msgid ""
 "Warning: Content-Hub does not overwrite existing files. The following were "
 "detected:"
 msgstr ""
+"Cảnh báo: Content-Hub (Trung tâm Nội dung) không ghi đè lên các tệp hiện có. "
+"Các tệp sau đây đã được phát hiện:"
 
 #: src/app/qml/filemanager.qml:219
 msgid "Import Results"
-msgstr ""
+msgstr "Nhập kết quả"
 
 #: src/app/qml/ui/FileDetailsPopover.qml:34
 msgid "Readable"
-msgstr ""
+msgstr "Có thể đọc"
 
 #: src/app/qml/ui/FileDetailsPopover.qml:37
 msgid "Writable"
@@ -416,48 +420,48 @@ msgstr "Có thể thực thi"
 
 #: src/app/qml/ui/FileDetailsPopover.qml:100
 msgid "Where:"
-msgstr ""
+msgstr "Nơi:"
 
 #: src/app/qml/ui/FileDetailsPopover.qml:127
 msgid "Created:"
-msgstr ""
+msgstr "Đã tạo:"
 
 #: src/app/qml/ui/FileDetailsPopover.qml:141
 msgid "Modified:"
-msgstr ""
+msgstr "Đã chỉnh sửa:"
 
 #: src/app/qml/ui/FileDetailsPopover.qml:155
 msgid "Accessed:"
-msgstr ""
+msgstr "Đã truy cập:"
 
 #: src/app/qml/ui/FileDetailsPopover.qml:176
 msgid "Permissions:"
-msgstr ""
+msgstr "Quyền:"
 
 #: src/app/qml/ui/FileDetailsPopover.qml:184
 msgid "Close"
-msgstr ""
+msgstr "Đóng"
 
 #: src/app/qml/ui/FolderListPage.qml:268 src/app/qml/ui/FolderListPage.qml:324
 msgid "Restricted access"
-msgstr ""
+msgstr "Truy cập bị hạn chế"
 
 #: src/app/qml/ui/FolderListPage.qml:272
 msgid ""
 "Authentication is required in order to see all the content of this folder."
-msgstr ""
+msgstr "Cần xác thực để hiển thị tất cả nội dung trong thư mục này."
 
 #: src/app/qml/ui/FolderListPage.qml:310
 msgid "No files"
-msgstr ""
+msgstr "Không có tệp"
 
 #: src/app/qml/ui/FolderListPage.qml:311
 msgid "This folder is empty."
-msgstr ""
+msgstr "Thư mục này trống."
 
 #: src/app/qml/ui/FolderListPage.qml:325
 msgid "Authentication is required in order to see the content of this folder."
-msgstr ""
+msgstr "Cần xác thực để nhìn thấy nội dung trong thư mục này."
 
 #: src/app/qml/ui/FolderListPage.qml:340
 msgid "File operation error"
