@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: lomiri-filemanager-app\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-06-25 07:41+0000\n"
-"PO-Revision-Date: 2025-12-09 17:53+0000\n"
+"PO-Revision-Date: 2025-12-27 15:19+0000\n"
 "Last-Translator: phmqXPD <phmq.xpd@gmail.com>\n"
 "Language-Team: Vietnamese <https://hosted.weblate.org/projects/lomiri/lomiri-"
 "filemanager-app/vi/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 5.15-dev\n"
+"X-Generator: Weblate 5.15.1\n"
 
 #: lomiri-filemanager-app.desktop.in:7
 msgid "filemanager.svg"
@@ -465,70 +465,69 @@ msgstr "Cần xác thực để nhìn thấy nội dung trong thư mục này."
 
 #: src/app/qml/ui/FolderListPage.qml:340
 msgid "File operation error"
-msgstr ""
+msgstr "Lỗi thao tác tập tin"
 
 #: src/app/qml/ui/FolderListPageDefaultHeader.qml:64
 #, qt-format
 msgid "%1 item selected"
 msgid_plural "%1 items selected"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%1 mục được chọn"
 
 #: src/app/qml/ui/FolderListPageDefaultHeader.qml:76
 msgid "Search Results"
-msgstr ""
+msgstr "Kết quả tìm kiếm"
 
 #: src/app/qml/ui/FolderListPageDefaultHeader.qml:90
 msgid "Save here"
-msgstr ""
+msgstr "Lưu ở đây"
 
 #: src/app/qml/ui/FolderListPageDefaultHeader.qml:92
 #, qt-format
 msgid "Select files (%1 selected)"
-msgstr ""
+msgstr "Chọn tệp (đã chọn %1)"
 
 #: src/app/qml/ui/FolderListPageDefaultHeader.qml:95
 #, qt-format
 msgid "%1 item"
 msgid_plural "%1 items"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%1 mục"
 
 #: src/app/qml/ui/FolderListPageDefaultHeader.qml:121
 msgid "Search..."
-msgstr ""
+msgstr "Tìm kiếm..."
 
 #: src/app/qml/ui/FolderListPageDefaultHeader.qml:195
 msgid "File Contents"
-msgstr ""
+msgstr "Nội dung tệp"
 
 #: src/app/qml/ui/FolderListPageDefaultHeader.qml:211
+#, fuzzy
 msgid "Recursive"
-msgstr ""
+msgstr "Recursive (Đệ quy)"
 
 #: src/app/qml/ui/FolderListPageDefaultHeader.qml:212
 msgid "Note: Slow in large directories"
-msgstr ""
+msgstr "Ghi chú: Sẽ chậm khi ở trong các thư mục lớn"
 
 #: src/app/qml/ui/MediaViewer.qml:70
 msgid "No media"
-msgstr ""
+msgstr "Không có phương tiện"
 
 #: src/app/qml/ui/MediaViewer.qml:76
 msgid "Play"
-msgstr ""
+msgstr "Phát"
 
 #: src/app/qml/ui/MediaViewer.qml:76
 msgid "Pause"
-msgstr ""
+msgstr "Dừng"
 
 #: src/app/qml/ui/MediaViewer.qml:101
 msgid "Media Info"
-msgstr ""
+msgstr "Thông tin phương tiện"
 
 #: src/app/qml/ui/MediaViewer.qml:211
 msgid "No media files in current folder"
-msgstr ""
+msgstr "Không có tệp phương tiện nào tại thư mục hiện tại"
 
 #: src/app/qml/ui/ViewPopover.qml:24
 msgid "Show Hidden Files"
