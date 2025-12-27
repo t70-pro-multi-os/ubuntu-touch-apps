@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: lomiri-filemanager-app\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-06-25 07:41+0000\n"
-"PO-Revision-Date: 2025-12-27 15:19+0000\n"
+"PO-Revision-Date: 2026-01-03 16:02+0000\n"
 "Last-Translator: phmqXPD <phmq.xpd@gmail.com>\n"
 "Language-Team: Vietnamese <https://hosted.weblate.org/projects/lomiri/lomiri-"
 "filemanager-app/vi/>\n"
@@ -331,12 +331,10 @@ msgid "Open"
 msgstr "Mở"
 
 #: src/app/qml/dialogs/FileOperationProgressDialog.qml:27
-#, fuzzy
 msgid "Operation in progress"
-msgstr "Tiến trình đang hoạt động"
+msgstr "Đang thực hiện thao tác"
 
 #: src/app/qml/dialogs/FileOperationProgressDialog.qml:29
-#, fuzzy
 msgid "File operation"
 msgstr "Thao tác tập tin"
 
@@ -531,101 +529,102 @@ msgstr "Không có tệp phương tiện nào tại thư mục hiện tại"
 
 #: src/app/qml/ui/ViewPopover.qml:24
 msgid "Show Hidden Files"
-msgstr ""
+msgstr "Hiển thị tệp ẩn"
 
 #: src/app/qml/ui/ViewPopover.qml:42
 msgid "Default open action"
-msgstr ""
+msgstr "Mở với hành động mặc định"
 
 #: src/app/qml/ui/ViewPopover.qml:55
+#, fuzzy
 msgid "View As"
-msgstr ""
+msgstr "Hiển thị như"
 
 #: src/app/qml/ui/ViewPopover.qml:57
 msgid "List"
-msgstr ""
+msgstr "Danh sách"
 
 #: src/app/qml/ui/ViewPopover.qml:57
 msgid "Icons"
-msgstr ""
+msgstr "Biểu tượng"
 
 #: src/app/qml/ui/ViewPopover.qml:62
 msgid "Grid size"
-msgstr ""
+msgstr "Kích cỡ lưới"
 
 #: src/app/qml/ui/ViewPopover.qml:65 src/app/qml/ui/ViewPopover.qml:73
 msgid "S"
-msgstr ""
+msgstr "S"
 
 #: src/app/qml/ui/ViewPopover.qml:65 src/app/qml/ui/ViewPopover.qml:73
 msgid "M"
-msgstr ""
+msgstr "M"
 
 #: src/app/qml/ui/ViewPopover.qml:65 src/app/qml/ui/ViewPopover.qml:73
 msgid "L"
-msgstr ""
+msgstr "L"
 
 #: src/app/qml/ui/ViewPopover.qml:65 src/app/qml/ui/ViewPopover.qml:73
 msgid "XL"
-msgstr ""
+msgstr "XL"
 
 #: src/app/qml/ui/ViewPopover.qml:70
 msgid "List size"
-msgstr ""
+msgstr "Danh sách kích cỡ"
 
 #: src/app/qml/ui/ViewPopover.qml:78
 msgid "Sort By"
-msgstr ""
+msgstr "Sắp xếp theo"
 
 #: src/app/qml/ui/ViewPopover.qml:80
 msgid "Name"
-msgstr ""
+msgstr "Tên"
 
 #: src/app/qml/ui/ViewPopover.qml:80
 msgid "Date"
-msgstr ""
+msgstr "Ngày"
 
 #: src/app/qml/ui/ViewPopover.qml:80
 msgid "Size"
-msgstr ""
+msgstr "Kích cỡ"
 
 #: src/app/qml/ui/ViewPopover.qml:85
 msgid "Sort Order"
-msgstr ""
+msgstr "Sắp xếp thứ tự"
 
 #: src/app/qml/ui/ViewPopover.qml:92
 msgid "Theme"
-msgstr ""
+msgstr "Chủ đề giao diện"
 
 #: src/app/qml/ui/ViewPopover.qml:94
 msgid "System"
-msgstr ""
+msgstr "Hệ thống"
 
 #: src/app/qml/ui/ViewPopover.qml:94
 msgid "Light"
-msgstr ""
+msgstr "Sáng"
 
 #: src/app/qml/ui/ViewPopover.qml:94
 msgid "Dark"
-msgstr ""
+msgstr "Tối"
 
 #: src/app/qml/ui/ViewPopover.qml:104
 msgid "Full access authentication"
-msgstr ""
+msgstr "Xác thực truy cập đầy đủ"
 
 #: src/app/qml/views/FolderDelegateActions.qml:41
 msgid "Folder not accessible"
-msgstr ""
+msgstr "Thư mục không thể truy cập"
 
 #. TRANSLATORS: this refers to a folder name
 #: src/app/qml/views/FolderDelegateActions.qml:43
 #, qt-format
 msgid "Can not access %1"
-msgstr ""
+msgstr "Không thể truy cập thư mục %1"
 
 #: src/app/qml/views/FolderDelegateActions.qml:187
 msgid "Could not rename"
-msgstr ""
+msgstr "Không thể đổi tên"
 
 #: src/app/qml/views/FolderDelegateActions.qml:188
 msgid ""
