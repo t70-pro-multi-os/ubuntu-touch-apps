@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: ubuntu-filemanager-app\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-06-25 07:41+0000\n"
-"PO-Revision-Date: 2024-07-29 13:09+0000\n"
+"PO-Revision-Date: 2026-01-25 16:48+0000\n"
 "Last-Translator: Jiri Grönroos <jiri.gronroos@iki.fi>\n"
 "Language-Team: Finnish <https://hosted.weblate.org/projects/lomiri/lomiri-"
 "filemanager-app/fi/>\n"
@@ -17,14 +17,12 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.7-dev\n"
+"X-Generator: Weblate 5.16-dev\n"
 "X-Launchpad-Export-Date: 2017-04-08 06:04+0000\n"
 
 #: lomiri-filemanager-app.desktop.in:7
-#, fuzzy
-#| msgid "File Manager"
 msgid "filemanager.svg"
-msgstr "Tiedostoselain"
+msgstr "filemanager.svg"
 
 #: lomiri-filemanager-app.desktop.in:8
 msgid "File Manager"
@@ -129,14 +127,10 @@ msgid "Select"
 msgstr "Valitse"
 
 #: src/app/qml/actions/SelectUnselectAll.qml:6
-#, fuzzy
-#| msgid "Select All"
 msgid "Deselect all"
-msgstr "Valitse kaikki"
+msgstr "Poista kaikkien valinta"
 
 #: src/app/qml/actions/SelectUnselectAll.qml:6
-#, fuzzy
-#| msgid "Select All"
 msgid "Select all"
 msgstr "Valitse kaikki"
 
@@ -237,7 +231,7 @@ msgstr "Kansio"
 
 #: src/app/qml/components/SingleMediaViewer.qml:317
 msgid "An error has occurred attempting to load media"
-msgstr ""
+msgstr "Median lataamisen yhteydessä tapahtui virhe"
 
 #: src/app/qml/components/TextualButtonStyle.qml:48
 #: src/app/qml/components/TextualButtonStyle.qml:56
@@ -520,23 +514,23 @@ msgstr "Huomio: hidas suurissa kansioissa"
 
 #: src/app/qml/ui/MediaViewer.qml:70
 msgid "No media"
-msgstr ""
+msgstr "Ei mediaa"
 
 #: src/app/qml/ui/MediaViewer.qml:76
 msgid "Play"
-msgstr ""
+msgstr "Toista"
 
 #: src/app/qml/ui/MediaViewer.qml:76
 msgid "Pause"
-msgstr ""
+msgstr "Keskeytä"
 
 #: src/app/qml/ui/MediaViewer.qml:101
 msgid "Media Info"
-msgstr ""
+msgstr "Median tiedot"
 
 #: src/app/qml/ui/MediaViewer.qml:211
 msgid "No media files in current folder"
-msgstr ""
+msgstr "Nykyisessä kansiossa ei ole mediatiedostoja"
 
 #: src/app/qml/ui/ViewPopover.qml:24
 msgid "Show Hidden Files"
