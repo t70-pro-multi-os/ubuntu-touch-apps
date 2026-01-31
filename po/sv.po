@@ -8,16 +8,16 @@ msgstr ""
 "Project-Id-Version: ubuntu-filemanager-app\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-06-25 07:41+0000\n"
-"PO-Revision-Date: 2025-08-23 19:02+0000\n"
-"Last-Translator: Kristoffer Grundström <swedishsailfishosuser@tutanota.com>\n"
-"Language-Team: Swedish <https://hosted.weblate.org/projects/lomiri/"
-"lomiri-filemanager-app/sv/>\n"
+"PO-Revision-Date: 2026-02-01 06:04+0000\n"
+"Last-Translator: Daniel Wiik <d.wiik@outlook.com>\n"
+"Language-Team: Swedish <https://hosted.weblate.org/projects/lomiri/lomiri-"
+"filemanager-app/sv/>\n"
 "Language: sv\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.13\n"
+"X-Generator: Weblate 5.16-dev\n"
 "X-Launchpad-Export-Date: 2017-04-08 06:04+0000\n"
 
 #: lomiri-filemanager-app.desktop.in:7
@@ -209,7 +209,7 @@ msgstr "Lösenord (0000 om ej inställt)"
 
 #: src/app/qml/authentication/PasswordDialog.qml:69
 msgid "Authentication failed. Please retry"
-msgstr "Autentiseringen misslyckades, försök igen."
+msgstr "Autentiseringen misslyckades, försök igen"
 
 #: src/app/qml/authentication/PasswordDialog.qml:74
 msgid "Authenticate"
@@ -229,7 +229,7 @@ msgstr "Mapp"
 
 #: src/app/qml/components/SingleMediaViewer.qml:317
 msgid "An error has occurred attempting to load media"
-msgstr ""
+msgstr "Ett fel har inträffat vid försök att ladda media"
 
 #: src/app/qml/components/TextualButtonStyle.qml:48
 #: src/app/qml/components/TextualButtonStyle.qml:56
