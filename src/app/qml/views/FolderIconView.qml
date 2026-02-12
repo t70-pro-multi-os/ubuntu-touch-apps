@@ -46,6 +46,12 @@ ScrollView {
         return folderListPage.width / ((folderListPage.width / units.gu(s)).toFixed(0))
     }
 
+    Component.onCompleted: {
+        var scaleFactor = units.gridUnit / 8;
+        flickableItem.maximumFlickVelocity = flickableItem.maximumFlickVelocity * scaleFactor;
+        flickableItem.flickDeceleration = flickableItem.flickDeceleration * scaleFactor;
+    }
+
     GridView {
         id: view
         anchors.fill: parent
