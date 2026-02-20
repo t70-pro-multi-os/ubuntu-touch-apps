@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: lomiri-filemanager-app\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-06-25 07:41+0000\n"
-"PO-Revision-Date: 2026-01-03 16:02+0000\n"
+"PO-Revision-Date: 2026-02-20 16:28+0000\n"
 "Last-Translator: phmqXPD <phmq.xpd@gmail.com>\n"
 "Language-Team: Vietnamese <https://hosted.weblate.org/projects/lomiri/lomiri-"
 "filemanager-app/vi/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 5.15.1\n"
+"X-Generator: Weblate 5.16.1-dev\n"
 
 #: lomiri-filemanager-app.desktop.in:7
 msgid "filemanager.svg"
@@ -499,9 +499,8 @@ msgid "File Contents"
 msgstr "Nội dung tệp"
 
 #: src/app/qml/ui/FolderListPageDefaultHeader.qml:211
-#, fuzzy
 msgid "Recursive"
-msgstr "Recursive (Đệ quy)"
+msgstr "Đệ quy"
 
 #: src/app/qml/ui/FolderListPageDefaultHeader.qml:212
 msgid "Note: Slow in large directories"
@@ -536,9 +535,8 @@ msgid "Default open action"
 msgstr "Mở với hành động mặc định"
 
 #: src/app/qml/ui/ViewPopover.qml:55
-#, fuzzy
 msgid "View As"
-msgstr "Hiển thị như"
+msgstr "Hiển thị theo"
 
 #: src/app/qml/ui/ViewPopover.qml:57
 msgid "List"
@@ -630,146 +628,146 @@ msgstr "Không thể đổi tên"
 msgid ""
 "Insufficient permissions, name contains special chars (e.g. '/'), or already "
 "exists"
-msgstr ""
+msgstr "Quyền hạn không đủ, tên chứa ký tự đặc biệt (VD: '/') hoặc đã tồn tại"
 
 #: src/app/qml/views/FolderListView.qml:87
 msgid "Directories"
-msgstr ""
+msgstr "Thư mục"
 
 #: src/app/qml/views/FolderListView.qml:87
 msgid "Files"
-msgstr ""
+msgstr "Tệp"
 
 #: src/plugin/folderlistmodel/dirmodel.cpp:385
 msgid "Unknown"
-msgstr ""
+msgstr "Không xác định"
 
 #: src/plugin/folderlistmodel/dirmodel.cpp:511
 msgid "path or url may not exist or cannot be read"
-msgstr ""
+msgstr "đường dẫn hoặc url có thể không tồn tại hoặc không thể đọc được"
 
 #: src/plugin/folderlistmodel/dirmodel.cpp:778
 msgid "Rename error"
-msgstr ""
+msgstr "Lỗi đổi tên"
 
 #: src/plugin/folderlistmodel/dirmodel.cpp:801
 msgid "Error creating new folder"
-msgstr ""
+msgstr "Lỗi tạo thư mục mới"
 
 #: src/plugin/folderlistmodel/dirmodel.cpp:828
 msgid "Touch file error"
-msgstr ""
+msgstr "Lỗi tạo tệp bằng lệnh touch"
 
 #: src/plugin/folderlistmodel/dirmodel.cpp:1451
 msgid "items"
-msgstr ""
+msgstr "mục"
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:320
 msgid "File or Directory does not exist"
-msgstr ""
+msgstr "Tệp hoặc Thư mục không tồn tại"
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:321
 msgid " does not exist"
-msgstr ""
+msgstr " \" không tồn tại\""
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:326
 msgid "Cannot access File or Directory"
-msgstr ""
+msgstr "\"Không thể truy cập Tệp hoặc Thư mục"
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:327
 msgid " it needs Authentication"
-msgstr ""
+msgstr " cần Xác thực"
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:361
 msgid "Cannot copy/move items"
-msgstr ""
+msgstr "Không thể sao chép/di chuyển các mục"
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:362
 #: src/plugin/folderlistmodel/filesystemaction.cpp:1487
 msgid "no write permission on folder "
-msgstr ""
+msgstr "không có quyền ghi vào thư mục "
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:642
 msgid "Could not remove the item "
-msgstr ""
+msgstr "Không thể xóa mục "
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:680
 msgid "Could not find a suitable name to backup"
-msgstr ""
+msgstr "Không thể tìm thấy tên phù hợp để sao lưu"
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:733
 msgid "Could not create the directory"
-msgstr ""
+msgstr "Không thể tạo thư mục"
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:738
 msgid "Could not create link to"
-msgstr ""
+msgstr "Không thể tạo liên kết đến"
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:746
 msgid "Could not set permissions to dir"
-msgstr ""
+msgstr "Không thể thiết lập quyền cho thư mục"
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:756
 msgid "Could not open file"
-msgstr ""
+msgstr "Không thể mở tệp"
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:772
 msgid "There is no space to copy"
-msgstr ""
+msgstr "Không còn chỗ trống để sao chép"
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:780
 msgid "Could not create file"
-msgstr ""
+msgstr "Không thể tạo tệp"
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:837
 msgid "Could not remove the directory/file "
-msgstr ""
+msgstr "Không thể xóa thư mục/tệp "
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:850
 msgid "Could not move the directory/file "
-msgstr ""
+msgstr "Không thể di chuyển thư mục/tệp "
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:1089
 msgid "Write error in "
-msgstr ""
+msgstr "Lỗi ghi vào "
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:1101
 msgid "Read error in "
-msgstr ""
+msgstr "Lỗi đọc vào "
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:1318
 msgid " Copy"
-msgstr ""
+msgstr " Sao chép"
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:1371
 msgid "Set permissions error in "
-msgstr ""
+msgstr "Lỗi thiết lập quyền hạn trong "
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:1437
 msgid "Could not create trash info file"
-msgstr ""
+msgstr "Không thể tạo tệp thông tin thùng rác"
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:1449
 msgid "Could not remove the trash info file"
-msgstr ""
+msgstr "Không thể xóa tệp thông tin thùng rác"
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:1479
 #: src/plugin/folderlistmodel/filesystemaction.cpp:1486
 msgid "Cannot move items"
-msgstr ""
+msgstr "Không thể di chuyển các mục"
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:1481
 msgid "origin and destination folders are the same"
-msgstr ""
+msgstr "thư mục nguồn và thư mục đích giống nhau"
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:1524
 msgid "There is no space to download"
-msgstr ""
+msgstr "Không còn đủ chỗ trống để tải xuống"
 
 #: src/plugin/folderlistmodel/smb/qsambaclient/src/smbusershare.cpp:72
 msgid "net tool not found, check samba installation"
-msgstr ""
+msgstr "không tìm thấy công cụ net, hãy kiểm tra lại cài đặt samba"
 
 #: src/plugin/folderlistmodel/smb/qsambaclient/src/smbusershare.cpp:80
 msgid "cannot write in "
-msgstr ""
+msgstr "không thể viết vào "
