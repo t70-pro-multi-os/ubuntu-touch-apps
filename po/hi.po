@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: lomiri-filemanager-app\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-06-25 07:41+0000\n"
-"PO-Revision-Date: 2026-02-20 16:28+0000\n"
+"PO-Revision-Date: 2026-03-01 03:09+0000\n"
 "Last-Translator: Satyaakam Goswami <satyaakam@gmail.com>\n"
 "Language-Team: Hindi <https://hosted.weblate.org/projects/lomiri/lomiri-"
 "filemanager-app/hi/>\n"
@@ -99,7 +99,7 @@ msgstr "नया सामान"
 
 #: src/app/qml/actions/OpenAdvanced.qml:6
 msgid "Open with..."
-msgstr "\"पहुंचाने के लिए\""
+msgstr "के साथ खोलें..।"
 
 #: src/app/qml/actions/PlacesBookmarks.qml:6 src/app/qml/ui/PlacesPage.qml:16
 msgid "Places"
@@ -141,7 +141,7 @@ msgstr "बांट"
 
 #: src/app/qml/actions/TabsAdd.qml:5
 msgid "Add tab"
-msgstr "Thanda pane ka joda karein."
+msgstr "टैब जोड़ें"
 
 #: src/app/qml/actions/TabsCloseThis.qml:5
 msgid "Close this tab"
@@ -149,7 +149,7 @@ msgstr "बंद करें इस टैबलेट"
 
 #: src/app/qml/actions/TabsOpenInNewTab.qml:5
 msgid "Open in a new tab"
-msgstr "नया टैब में खोलें।"
+msgstr "नए टैब में खोलें"
 
 #: src/app/qml/actions/Terminal.qml:5
 msgid "Open Terminal Here"
