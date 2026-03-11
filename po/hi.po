@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: lomiri-filemanager-app\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-06-25 07:41+0000\n"
-"PO-Revision-Date: 2026-03-01 03:09+0000\n"
+"PO-Revision-Date: 2026-03-11 04:18+0000\n"
 "Last-Translator: Satyaakam Goswami <satyaakam@gmail.com>\n"
 "Language-Team: Hindi <https://hosted.weblate.org/projects/lomiri/lomiri-"
 "filemanager-app/hi/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 5.16.1-dev\n"
+"X-Generator: Weblate 5.17-dev\n"
 
 #: lomiri-filemanager-app.desktop.in:7
 msgid "filemanager.svg"
@@ -180,7 +180,7 @@ msgstr "पासवर्ड का उपयोग करें"
 
 #: src/app/qml/authentication/FingerprintDialog.qml:124
 msgid "Authentication failed!"
-msgstr "पुनरावृत्ति के लिए प्रयास करें"
+msgstr "प्रमाणीकरण विफल होना !"
 
 #: src/app/qml/authentication/FingerprintDialog.qml:135
 msgid "Please retry"
@@ -192,12 +192,11 @@ msgstr "पुनरावृत्ति की आवश्यकता है
 
 #: src/app/qml/authentication/PasswordDialog.qml:45
 msgid "Your passphrase is required to access restricted content"
-msgstr ""
-"आपका परस्क्रिप्ट कोड युक्त पासवर्ड आवश्यक है रिस्ट्रिक्शन के सामग्री तक पहुंच."
+msgstr "प्रतिबंधित सामग्री तक पहुँचने के लिए आपके पासफ़्रेज़ की आवश्यकता है"
 
 #: src/app/qml/authentication/PasswordDialog.qml:46
 msgid "Your passcode is required to access restricted content"
-msgstr "आपका पासकोड आवश्यक है रिस्ट्रिक्तेड कंटेंट तक पहुंच के लिए।"
+msgstr "प्रतिबंधित सामग्री तक पहुँचने के लिए आपके पासकोड की आवश्यकता है"
 
 #: src/app/qml/authentication/PasswordDialog.qml:57
 msgid "passphrase (default is 0000 if unset)"
@@ -229,13 +228,7 @@ msgstr "पुर्जा (Purjā)"
 
 #: src/app/qml/components/SingleMediaViewer.qml:317
 msgid "An error has occurred attempting to load media"
-msgstr ""
-"अपेक्षाकृत भाषा के हिसाब से, यह अनुवाद है:\n"
-"\n"
-"मीडिया लोड करने में विफलता हुई है।\n"
-"\n"
-"यह अनुवाद प्राकृतिक हिंदी (देवनागरी) में है, और यदि आवश्यक हो तो अंग्रेजी शब्दों का उपयोग "
-"किया गया है स्पष्टता के लिए।"
+msgstr "मीडिया लोड करने का प्रयास करते समय एक त्रुटि उत्पन्न हुई है।"
 
 #: src/app/qml/components/TextualButtonStyle.qml:48
 #: src/app/qml/components/TextualButtonStyle.qml:56
@@ -300,12 +293,12 @@ msgstr "नया फ़ाइल '%1' बनाया गया।"
 
 #: src/app/qml/dialogs/CreateItemDialog.qml:48
 msgid "Create Folder"
-msgstr "गोल्डन बग्स के साथ एक फ़ोल्डर बनाएं।"
+msgstr "फ़ोल्डर बनाएँ"
 
 #: src/app/qml/dialogs/CreateItemDialog.qml:56
 #, qt-format
 msgid "Created folder '%1'"
-msgstr "फोल्डर '%1' बनाया गया है।"
+msgstr "फ़ोल्डर '%1' बनाया गया"
 
 #: src/app/qml/dialogs/ExtractingDialog.qml:23
 #, qt-format
@@ -321,7 +314,7 @@ msgstr "ठीक"
 
 #: src/app/qml/dialogs/ExtractingDialog.qml:59
 msgid "Extracting failed"
-msgstr "विफल प्राप्त करने की कोशिश कर रहा हूँ।"
+msgstr "निष्कर्ष विफल"
 
 #: src/app/qml/dialogs/ExtractingDialog.qml:60
 #, qt-format
@@ -415,7 +408,7 @@ msgstr "विफल होना: "
 #: src/app/qml/filemanager.qml:205
 #, qt-format
 msgid "into: %1"
-msgstr "%१"
+msgstr "में:%1"
 
 #: src/app/qml/filemanager.qml:209
 msgid ""
@@ -430,7 +423,7 @@ msgstr "निष्कर्ष प्राप्त करना"
 
 #: src/app/qml/ui/FileDetailsPopover.qml:34
 msgid "Readable"
-msgstr "Readable"
+msgstr "पठनीय"
 
 #: src/app/qml/ui/FileDetailsPopover.qml:37
 msgid "Writable"
@@ -648,7 +641,7 @@ msgstr "पुर्जा पहुँच नहीं मिल रहा ह�
 #: src/app/qml/views/FolderDelegateActions.qml:43
 #, qt-format
 msgid "Can not access %1"
-msgstr "नहीं एक्सेस कर सकता है"
+msgstr "पहुँच नहीं सकते %1"
 
 #: src/app/qml/views/FolderDelegateActions.qml:187
 msgid "Could not rename"
