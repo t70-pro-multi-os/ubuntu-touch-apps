@@ -2,18 +2,25 @@ cmake_minimum_required(VERSION 3.10)
 project(lomiri-filemanager-app VERSION 1.1.4 LANGUAGES CXX)
 
 set(CMAKE_AUTOMOC ON)
-set(CMAKE_CXX_STANDARD 11)
+set(CMAKE_CXX_STANDARD 17)
+set(QT_MAJOR_VERSION 5 CACHE STRING "Qt major version")
+
 add_compile_options(-fno-permissive -pedantic -Wall -Wextra -fPIC)
+
+include(FeatureSummary)
 
 find_package(Gettext REQUIRED)
 
-find_package(Qt5Core REQUIRED)
-find_package(Qt5Gui REQUIRED)
-find_package(Qt5Qml REQUIRED)
-find_package(Qt5Quick REQUIRED)
-find_package(Qt5Widgets REQUIRED)
-
 find_package(PkgConfig)
+
+find_package(Qt${QT_MAJOR_VERSION} COMPONENTS Core Gui Qml Quick Widgets)
+set_package_properties(Qt${QT_MAJOR_VERSION}
+    PROPERTIES
+    TYPE REQUIRED
+    DESCRIPTION "Qt${QT_MAJOR_VERSION} libraries"
+    URL "https://www.qt.io"
+)
+
 if(${PkgConfig_FOUND})
     pkg_check_modules(SAMBA smbclient)
 endif(${PkgConfig_FOUND})

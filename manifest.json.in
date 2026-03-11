@@ -1,6 +1,6 @@
 {
     "description": "File Manager application",
-    "framework": "ubuntu-sdk-20.04",
+    "framework": "@CLICK_FRAMEWORK@",
     "architecture": "@CLICK_ARCH@",
     "hooks": {
         "filemanager": {
