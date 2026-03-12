@@ -191,6 +191,11 @@ struct ActionPaths {
 public:
     ActionPaths() {}
     ActionPaths(const QString &source) { setSource(source); }
+    ActionPaths(const ActionPaths &other)
+    {
+        setSource(other._source);
+        setTargetFullName(other._target);
+    }
 
     inline void setSource(const QString &source)
     {
@@ -198,11 +203,11 @@ public:
 
         if (pathLen != -1) {
             _source   = source;
-            _sFile    = QStringRef(&_source, pathLen + 1,  _source.size() - pathLen - 1);
-            _origPath = QStringRef(&_source, 0, pathLen);
+            _sFile    = QStringView{_source}.mid(pathLen + 1,  _source.size() - pathLen - 1);
+            _origPath = QStringView{_source}.left(pathLen);
 
         } else {
-            //avoids possible memory corruption using relative paths, QStringRef would be empty/null
+            //avoids possible memory corruption using relative paths, QStringView would be empty/null
             //relative paths currently are not supported
             setSource(QString(".") + QDir::separator() + source);
         }
@@ -212,7 +217,7 @@ public:
     {
         _targetPath = path;
         _target     = path +  QDir::separator();
-        _target    += _sFile;
+        _target    += _sFile.toString();
     }
 
     inline void setTargetFullName(const QString &fullPathname)
@@ -232,12 +237,12 @@ public:
     }
 
     inline bool areEquals() const { return _source == _target; }
-    inline bool arePathsEquals() const { return QStringRef::compare(_origPath, _targetPath) == 0; }
+    inline bool arePathsEquals() const { return _origPath.compare(_targetPath) == 0; }
 
     inline const QString &source() const { return _source; }
     inline const QString &target() const { return _target; }
     inline const QString &targetPath() const { return _targetPath; }
-    inline const QStringRef &file() const { return _sFile; }
+    inline const QStringView &file() const { return _sFile; }
     inline int baseOrigSize() const { return _origPath.size(); }
 
     inline void toggle()
@@ -251,8 +256,8 @@ private:
     QString _source;      //!<   source full pathname
     QString _target;      //!<   target full pathname
     QString _targetPath;  //!<   target path only
-    QStringRef _sFile;       //!<   source file name only
-    QStringRef _origPath;    //!<   source path only
+    QStringView _sFile;       //!<   source file name only
+    QStringView _origPath;    //!<   source path only
 };
 
 Q_DECLARE_METATYPE(ActionPaths)

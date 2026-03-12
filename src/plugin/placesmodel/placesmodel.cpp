@@ -244,7 +244,7 @@ QString PlacesModel::locationVideos() const
 
 QString PlacesModel::locationSamba() const
 {
-    return QLatin1Literal("smb://");
+    return QLatin1String("smb://");
 }
 
 QString PlacesModel::userMountLocation() const

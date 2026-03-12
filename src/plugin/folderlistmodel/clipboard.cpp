@@ -113,7 +113,7 @@ QList<QUrl> DirModelMimeData::gnomeUrls(const QMimeData *mime, ClipboardOperatio
 
     if (mime->hasFormat(GNOME_COPIED_MIME_TYPE)) {
         QByteArray  bytes = mime->data(GNOME_COPIED_MIME_TYPE);
-        QList<QString>  d = QString(bytes).split(QLatin1String("\n"), QString::SkipEmptyParts);
+        QStringList d = QString(bytes).split(QLatin1String("\n"), QString::SkipEmptyParts);
         operation = ClipboardCopy;
 
         if (d.count() > 0) {
@@ -232,7 +232,7 @@ bool DirModelMimeData::fillClipboard(const QStringList &files, const QString &pa
 
     m_urls.clear();
     m_gnomeData.clear();
-    m_gnomeData += operation == ClipboardCut ? QLatin1String("cut") : QLatin1String("copy");
+    m_gnomeData += operation == ClipboardCut ? QByteArrayLiteral("cut") : QByteArrayLiteral("copy");
 
     QStringList fullPaths = makeFullPath(files, path);
     for (int counter = 0; counter < fullPaths.count(); counter++) {
@@ -244,7 +244,7 @@ bool DirModelMimeData::fillClipboard(const QStringList &files, const QString &pa
 
         if (LocationUrl::isSupportedUrl(item)) {
             m_urls.append(item);
-            m_gnomeData += QLatin1Char('\n') + item.toEncoded() ;
+            m_gnomeData += QByteArrayLiteral("\n") + item.toEncoded() ;
         }
     }
 

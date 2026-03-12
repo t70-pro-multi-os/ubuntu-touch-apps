@@ -42,10 +42,10 @@
 #include "filecompare.h"
 #include "diritemabstractlistmodel.h"
 #include "diriteminfo.h"
+#include "dirselection.h"
 
 class FileSystemAction;
 class Clipboard;
-class DirSelection;
 class LocationsFactory;
 class Location;
 class ExternalFSWatcher;

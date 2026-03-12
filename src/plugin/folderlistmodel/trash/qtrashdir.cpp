@@ -26,6 +26,7 @@
 #include <QDir>
 #include <QDebug>
 #include <QStandardPaths>
+#include <algorithm>
 
 #if defined(Q_OS_UNIX)
 # include <sys/statvfs.h>
@@ -201,7 +202,7 @@ QStringList QTrashDir::mountedPoints() const
         }
 
         mtab.close();
-        ::qSort(mountPoints);
+        std::sort(mountPoints.begin(), mountPoints.end());
     }
 
 #if DEBUG_MESSAGES
@@ -258,7 +259,7 @@ QString QTrashDir::getSuitableTopTrashDir(const QString &mountPoint) const
 QString QTrashDir::getSharedTopTrashDir(const QString &mountPoint) const
 {
     QString trashDir;
-    QString userTrash(mountPoint + QDir::separator() + QLatin1Literal(".Trash"));
+    QString userTrash(mountPoint + QDir::separator() + QLatin1String(".Trash"));
 
     if (isMountPointSharedWithStickBit(mountPoint)) {
         QString userInsideSharedTrash(userTrash + QDir::separator() + QString::number(m_userId));
@@ -274,7 +275,7 @@ QString QTrashDir::getSharedTopTrashDir(const QString &mountPoint) const
 QString QTrashDir::getSingleTopTrashDir(const QString &mountPoint, bool create ) const
 {
     QString trashDir;
-    QString userTrash(mountPoint + QDir::separator() + QLatin1Literal(".Trash"));
+    QString userTrash(mountPoint + QDir::separator() + QLatin1String(".Trash"));
     userTrash += QLatin1Char('-') + QString::number(m_userId);
 
     if (validate(userTrash, create)) {

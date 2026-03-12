@@ -30,6 +30,9 @@ class QUrl;
 class SmbItemInfo : public UrlItemInfo, public SmbObject
 {
 public:
+    using UrlItemInfo::operator=;
+    SmbItemInfo &operator=(const SmbItemInfo &other) = default;
+
     /*!
      * \brief SmbItemInfo
      * \param urlPath  a url

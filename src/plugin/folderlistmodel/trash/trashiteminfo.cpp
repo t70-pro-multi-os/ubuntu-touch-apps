@@ -140,9 +140,9 @@ QString TrashItemInfo::getTrashDir() const
     QString norm(urlPath());
 
     if (norm.length() > LocationUrl::TrashRootURL.length() && norm.startsWith(LocationUrl::TrashRootURL)) {
-        QStringRef  trashItemRef(norm.midRef(LocationUrl::TrashRootURL.length()));
+        QStringView trashItemRef = QStringView{norm}.mid(LocationUrl::TrashRootURL.length());
         QString abs(absoluteFilePath());
-        int length = abs.lastIndexOf(trashItemRef);
+        int length = abs.lastIndexOf(trashItemRef.toString());
 
         if (length > 0) {
             trashDir = abs.left(length - 1);

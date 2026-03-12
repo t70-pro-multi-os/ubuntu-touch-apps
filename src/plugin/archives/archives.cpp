@@ -72,7 +72,7 @@ void Archives::extractArchive(const QString program, const QStringList arguments
             (&QProcess::finished), this, &Archives::_onFinished);
     connect(_process,
             static_cast<void(QProcess::*)(QProcess::ProcessError)>
-            (&QProcess::error), this, &Archives::_onError);
+            (&QProcess::errorOccurred), this, &Archives::_onError);
     connect(this, &Archives::killProcess,
             _process, &QProcess::kill);
 

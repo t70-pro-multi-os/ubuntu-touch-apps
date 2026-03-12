@@ -163,7 +163,7 @@ DirListWorker *DiskLocation::newListWorker(const QString &urlPath, QDir::Filters
 QString DiskLocation::urlBelongsToLocation(const QString &urlPath, int indexOfColonAndSlash)
 {
     QString ret;
-    if (urlPath.startsWith(LocationUrl::DiskRootURL.midRef(0, 5))) {
+    if (urlPath.startsWith(QStringView{LocationUrl::DiskRootURL}.left(5))) {
         ret  = QDir::rootPath() + DirItemInfo::removeExtraSlashes(urlPath, indexOfColonAndSlash + 1);
     }
     return ret;

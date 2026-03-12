@@ -22,6 +22,7 @@
 #include <QStandardPaths>
 #include <QDirIterator>
 #include <QDateTime>
+#include <QRegularExpression>
 #include <QtGui/QGuiApplication>
 
 #include <QDebug>
@@ -83,10 +84,10 @@ QString FMUtils::pathTitle(const QString &path)
     if (path == QDir::homePath())
         return QString(_("Home"));
 
-    if (path == QLatin1Literal("/"))
+    if (path == QLatin1String("/"))
         return QString(_("My Device"));
 
-    if (path == QLatin1Literal("smb://"))
+    if (path == QLatin1String("smb://"))
         return QString(_("Network"));
 
     return basename(path);
@@ -130,7 +131,7 @@ QString FMUtils::newFileUniqueName(const QString &dirPath, const QString &fileNa
 
         // Check if the file has already a "copy" suffix
         // If so, remove it since we will update it later.
-        QRegExp rx(" \\(" + reformattedSuffix.arg(QString("\\d+")) + "\\)");
+        QRegularExpression rx(" \\(" + reformattedSuffix.arg(QString("\\d+")) + "\\)");
         int reformattedSuffixPos = filenameWithoutSuffix.lastIndexOf(rx);
 
         if (reformattedSuffixPos != -1)

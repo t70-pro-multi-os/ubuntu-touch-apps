@@ -284,7 +284,7 @@ QString TrashLocation::urlBelongsToLocation(const QString &urlPath, int indexOfC
     QString ret;
 
 #if defined(Q_OS_UNIX)
-    if (urlPath.startsWith(LocationUrl::TrashRootURL.midRef(0, 6))) {
+    if (urlPath.startsWith(QStringView{LocationUrl::TrashRootURL}.left(6))) {
         ret  = LocationUrl::TrashRootURL + DirItemInfo::removeExtraSlashes(urlPath,
                                                                            indexOfColonAndSlashe + 1);
     }

@@ -39,15 +39,12 @@ Dialog {
         focus: true
         // Avoid need to press enter to make "Ok" button enabled.
         inputMethodHints: Qt.ImhNoPredictiveText | Qt.ImhNoAutoUppercase
-        validator: RegExpValidator {
-            regExp: /.+/
-        }
     }
 
     Button {
         objectName: "okButton"
         text: i18n.tr("OK")
-        enabled: input.acceptableInput
+        enabled: input.text.trim().length > 0
         color: theme.palette.normal.positive
         onClicked: {
             accepted(input.text)

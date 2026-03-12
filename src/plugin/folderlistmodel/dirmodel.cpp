@@ -67,6 +67,7 @@
 #include <QList>
 #include <QScopedPointer>
 #include <QRegularExpression>
+#include <QLocale>
 
 #include<iostream>
 #include<algorithm>
@@ -674,9 +675,11 @@ void DirModel::onItemsAdded(const DirItemInfoList &newFiles)
 
         bool doAdd = false;
         foreach (const QString &nameFilter, mNameFilters) {
-            // TODO: using QRegExp for wildcard matching is slow
-            QRegExp re(nameFilter, Qt::CaseInsensitive, QRegExp::Wildcard);
-            if (re.exactMatch(fi.fileName()) || (fi.isDir() && !mFilterDirectories)) {
+            // TODO: wildcard matching is slow
+            const QRegularExpression re(
+                QRegularExpression::wildcardToRegularExpression(nameFilter),
+                QRegularExpression::CaseInsensitiveOption);
+            if (re.match(fi.fileName()).hasMatch() || (fi.isDir() && !mFilterDirectories)) {
                 doAdd = true;
                 break;
             }
@@ -1193,8 +1196,8 @@ int DirModel::addItem(const DirItemInfo &fi)
         return -1;
     }
 
-    DirItemInfoList::Iterator it = qLowerBound(mDirectoryContents.begin(), mDirectoryContents.end(),
-                                               fi, mCompareFunction);
+    DirItemInfoList::Iterator it = std::lower_bound(mDirectoryContents.begin(), mDirectoryContents.end(),
+                                                    fi, mCompareFunction);
 
     int idx =  mDirectoryContents.count();
 
@@ -1266,11 +1269,11 @@ QString DirModel::fileSize(qint64 size) const
     while ( unit-- > 1 && size < m_unitBytes[unit].bytes );
 
     if (unit > 0 ) {
-        ret.sprintf("%0.1f %s", (float)size / m_unitBytes[unit].bytes,
-                    m_unitBytes[unit].name);
+        ret = QString::asprintf("%0.1f %s", (float)size / m_unitBytes[unit].bytes,
+                                m_unitBytes[unit].name);
 
     } else {
-        ret.sprintf("%ld %s", (long int)size, m_unitBytes[0].name);
+        ret = QString::asprintf("%ld %s", (long int)size, m_unitBytes[0].name);
     }
 
     return ret;
@@ -1384,12 +1387,13 @@ int DirModel::rowOfItem(const DirItemInfo &fi)
 {
     int row = -1;
 
-    //to use qBinaryFind() the array needs to be ordered ascending
+    //to use binary search the array needs to be ordered ascending
     if (mCompareFunction == fileCompareAscending) {
-        DirItemInfoList::Iterator it = qBinaryFind(mDirectoryContents.begin(), mDirectoryContents.end(),
-                                                   fi, fileCompareExists);
+        DirItemInfoList::Iterator it = std::lower_bound(mDirectoryContents.begin(), mDirectoryContents.end(),
+                                                        fi, fileCompareExists);
 
-        if (it != mDirectoryContents.end()) {
+        if (it != mDirectoryContents.end()
+                && QString::localeAwareCompare(it->absoluteFilePath(), fi.absoluteFilePath()) == 0) {
             row = it - mDirectoryContents.begin();
         }
 
@@ -1701,7 +1705,7 @@ QString DirModel::curPathCreatedDateLocaleShort() const
     QDateTime d(curPathCreatedDate());
 
     if (!d.isNull()) {
-        date = d.toString(Qt::SystemLocaleShortDate);
+        date = QLocale().toString(d, QLocale::ShortFormat);
     }
 
     return date;
@@ -1713,7 +1717,7 @@ QString DirModel::curPathModifiedDateLocaleShort() const
     QDateTime d(curPathModifiedDate());
 
     if (!d.isNull()) {
-        date = d.toString(Qt::SystemLocaleShortDate);
+        date = QLocale().toString(d, QLocale::ShortFormat);
     }
 
     return date;
@@ -1725,7 +1729,7 @@ QString DirModel::curPathAccessedDateLocaleShort() const
     QDateTime d(curPathAccessedDate());
 
     if (!d.isNull()) {
-        date = d.toString(Qt::SystemLocaleShortDate);
+        date = QLocale().toString(d, QLocale::ShortFormat);
     }
 
     return date;

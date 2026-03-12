@@ -24,6 +24,7 @@
 #include <QTimer>
 #include <QDateTime>
 #include <QDebug>
+#include <algorithm>
 
 #if DEBUG_EXT_FS_WATCHER
 # define DEBUG_FSWATCHER()    \
@@ -61,7 +62,7 @@ void ExternalFSWatcher::setCurrentPaths(const QStringList &paths)
 {
     if (paths.count() > 0) {
         QStringList myPaths(paths);
-        ::qSort(myPaths);
+        std::sort(myPaths.begin(), myPaths.end());
         m_setPaths = myPaths;
     } else {
         m_setPaths = paths;
