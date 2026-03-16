@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: lomiri-filemanager-app\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-06-25 07:41+0000\n"
-"PO-Revision-Date: 2026-03-11 21:29+0000\n"
+"PO-Revision-Date: 2026-03-22 12:09+0000\n"
 "Last-Translator: Satyaakam Goswami <satyaakam@gmail.com>\n"
 "Language-Team: Hindi <https://hosted.weblate.org/projects/lomiri/lomiri-"
 "filemanager-app/hi/>\n"
@@ -434,11 +434,11 @@ msgstr "संशोधित:"
 
 #: src/app/qml/ui/FileDetailsPopover.qml:155
 msgid "Accessed:"
-msgstr "पूरी तरह से"
+msgstr "Accessed:"
 
 #: src/app/qml/ui/FileDetailsPopover.qml:176
 msgid "Permissions:"
-msgstr "अनुमतियाँ"
+msgstr "अनुमतियाँ:"
 
 #: src/app/qml/ui/FileDetailsPopover.qml:184
 msgid "Close"
@@ -635,7 +635,7 @@ msgid ""
 "Insufficient permissions, name contains special chars (e.g. '/'), or already "
 "exists"
 msgstr ""
-"अनुमति नहीं है, नाम में विशेष चिह्न हैं (उदाहरण के लिए, '/') या पहले से ही मौजूद हैं।"
+"अपर्याप्त अनुमतियां, नाम में विशेष अक्षर (जैसे '/'), या पहले से मौजूद हैं"
 
 #: src/app/qml/views/FolderListView.qml:87
 msgid "Directories"
@@ -679,7 +679,7 @@ msgstr " नहीं है"
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:326
 msgid "Cannot access File or Directory"
-msgstr "फ़ाइल या निर्देशिका तक पहुँच नहीं हो सकती है।"
+msgstr "फ़ाइल या निर्देशिका का उपयोग नहीं कर सकते"
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:327
 msgid " it needs Authentication"
@@ -724,7 +724,7 @@ msgstr "कोई कॉपी करने का स्थान नहीं 
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:780
 msgid "Could not create file"
-msgstr "Could not create file: न हो सका फ़ाइल बनाना।"
+msgstr "फ़ाइल नहीं बना सकता"
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:837
 msgid "Could not remove the directory/file "
@@ -756,7 +756,7 @@ msgstr "कचरा जानकारी फ़ाइल नहीं बन�
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:1449
 msgid "Could not remove the trash info file"
-msgstr "कूड़ा ज़माना जानकारी फ़ाइल को हटाने में विफलता हुई।"
+msgstr "कचरा जानकारी फ़ाइल को हटा नहीं सकता"
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:1479
 #: src/plugin/folderlistmodel/filesystemaction.cpp:1486
@@ -769,11 +769,11 @@ msgstr "मुख्य और गंतव्य पत्रिकाएं �
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:1524
 msgid "There is no space to download"
-msgstr "कोई स्थान नहीं है डाउनलोड किया जा सकता है।"
+msgstr "डाउनलोड करने के लिए कोई स्थान नहीं है"
 
 #: src/plugin/folderlistmodel/smb/qsambaclient/src/smbusershare.cpp:72
 msgid "net tool not found, check samba installation"
-msgstr "नेट टूल न होने, सैम्बा इंस्टॉलेशन की जाँच करें।"
+msgstr "नेट टूल नहीं मिला, samba इंस्टॉलेशन की जांच करें"
 
 #: src/plugin/folderlistmodel/smb/qsambaclient/src/smbusershare.cpp:80
 msgid "cannot write in "
