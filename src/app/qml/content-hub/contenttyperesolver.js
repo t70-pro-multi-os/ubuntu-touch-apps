@@ -27,6 +27,7 @@
 function extToContentType(ext) {
     switch(ext) {
         case "art":
+        case "avif":
         case "bmp":
         case "cdr":
         case "cdt":
@@ -37,6 +38,8 @@ function extToContentType(ext) {
         case "djvu":
         case "erf":
         case "gif":
+        case "heic":
+        case "heif":
         case "ico":
         case "ief":
         case "jng":
@@ -65,6 +68,7 @@ function extToContentType(ext) {
         case "tif":
         case "tiff":
         case "wbmp":
+        case "webp":
         case "xbm":
         case "xpm":
         case "xwd":
@@ -160,6 +164,7 @@ function extToContentType(ext) {
         case "diff":
         case "doc":
         case "docx":
+        case "eps":
         case "etx":
         case "gcd":
         case "h":
@@ -173,11 +178,16 @@ function extToContentType(ext) {
         case "hxx":
         case "ics":
         case "icz":
+        case "ini":
         case "jad":
         case "java":
+        case "js":
+        case "json":
         case "lhs":
         case "ltx":
         case "ly":
+        case "markdown":
+        case "md":
         case "mml":
         case "moc":
         case "odp":
@@ -193,6 +203,7 @@ function extToContentType(ext) {
         case "ppt":
         case "pptx":
         case "py":
+        case "rst":
         case "rtx":
         case "scala":
         case "sct":
@@ -205,6 +216,7 @@ function extToContentType(ext) {
         case "tex":
         case "text":
         case "tk":
+        case "toml":
         case "tm":
         case "tsv":
         case "ttl":
@@ -216,6 +228,7 @@ function extToContentType(ext) {
         case "wsc":
         case "xls":
         case "xlsx":
+        case "yaml":
             return CH.ContentType.Documents;
         case "epub":
         case "mobi":
