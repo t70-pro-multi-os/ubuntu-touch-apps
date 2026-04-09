@@ -287,10 +287,10 @@ void Location::fetchItems(QDir::Filters dirFilter, bool recursive)
         emit needsAuthentication(currentAuthenticationUser(), m_info->absoluteFilePath());
     } else {
         DirListWorker *dlw  = newListWorker(m_info->absoluteFilePath(), dirFilter, recursive);
-        connect(dlw,  SIGNAL(itemsAdded(DirItemInfoList)),
-                this, SIGNAL(itemsAdded(DirItemInfoList)));
-        connect(dlw,  SIGNAL(workerFinished()),
-                this,     SIGNAL(itemsFetched()));
+        connect(dlw,  &DirListWorker::itemsAdded,
+                this, &Location::itemsAdded);
+        connect(dlw,  &DirListWorker::workerFinished,
+                this, &Location::itemsFetched);
         workerThread()->addRequest(dlw);
     }
 }

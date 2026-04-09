@@ -221,8 +221,8 @@ void LocationsFactory::addLocation(Location *location)
 
     // Qt::DirectConnection is used here
     // it allows lastUrlNeedsAuthencation() to have the right flag
-    connect(location,   SIGNAL(needsAuthentication(QString, QString)),
-            this,       SLOT(onUrlNeedsAuthentication(QString, QString)),
+    connect(location, &Location::needsAuthentication,
+            this, &LocationsFactory::onUrlNeedsAuthentication,
             Qt::DirectConnection);
 }
 

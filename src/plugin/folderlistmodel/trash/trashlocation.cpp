@@ -172,7 +172,7 @@ void TrashLocation::startExternalFsWatcher()
         m_extWatcher->setIntervalToNotifyChanges(EX_FS_WATCHER_TIMER_INTERVAL);
         m_extWatcher->setCurrentPaths(m_currentPaths);
 
-        connect(m_extWatcher, SIGNAL(pathModified(QString)), this, SIGNAL(extWatcherPathChanged(QString)));
+        connect(m_extWatcher, &ExternalFSWatcher::pathModified, this, &TrashLocation::extWatcherPathChanged);
     }
 }
 
@@ -202,8 +202,8 @@ void TrashLocation::fetchItems(QDir::Filters dirFilter, bool recursive)
 
 void TrashLocation::addTrashFetchRequest(TrashListWorker *workerObject)
 {
-    connect(workerObject, SIGNAL(itemsAdded(DirItemInfoList)), this, SIGNAL(itemsAdded(DirItemInfoList)));
-    connect(workerObject, SIGNAL(workerFinished()), this, SIGNAL(itemsFetched()));  //it differs from DiskLocation
+    connect(workerObject, &TrashListWorker::itemsAdded, this, &TrashLocation::itemsAdded);
+    connect(workerObject, &TrashListWorker::workerFinished, this, &TrashLocation::itemsFetched);  //it differs from DiskLocation
 
     workerThread()->addRequest(workerObject);
 }
@@ -284,7 +284,7 @@ QString TrashLocation::urlBelongsToLocation(const QString &urlPath, int indexOfC
     QString ret;
 
 #if defined(Q_OS_UNIX)
-    if (urlPath.startsWith(LocationUrl::TrashRootURL.midRef(0, 6))) {
+    if (urlPath.startsWith(QStringView{LocationUrl::TrashRootURL}.left(6))) {
         ret  = LocationUrl::TrashRootURL + DirItemInfo::removeExtraSlashes(urlPath,
                                                                            indexOfColonAndSlashe + 1);
     }

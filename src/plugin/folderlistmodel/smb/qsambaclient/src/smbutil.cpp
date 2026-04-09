@@ -28,7 +28,7 @@
 
 #include <QUrl>
 #include <QDebug>
-#include <QRegExp>
+#include <QRegularExpression>
 
 // set debug level at compilation time
 #ifndef SMB_DEBUG_LEVEL
@@ -700,8 +700,9 @@ bool SmbUtil::namesMatchFilter(const QString & str, const QStringList &filterNam
     int counter = filterNames.count();
     while (ret && counter--)
     {
-        QRegExp regExp(filterNames.at(counter), Qt::CaseSensitive, QRegExp::Wildcard);
-        ret = regExp.exactMatch(str);
+        const QRegularExpression regExp(
+            QRegularExpression::wildcardToRegularExpression(filterNames.at(counter)));
+        ret = regExp.match(str).hasMatch();
     }
     return ret;
 }

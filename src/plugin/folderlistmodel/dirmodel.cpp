@@ -67,6 +67,7 @@
 #include <QList>
 #include <QScopedPointer>
 #include <QRegularExpression>
+#include <QLocale>
 
 #include<iostream>
 #include<algorithm>
@@ -130,35 +131,35 @@ DirModel::DirModel(QObject *parent)
 
     mSelection = new DirSelection(this, &mDirectoryContents);
 
-    connect(m_fsAction, SIGNAL(progress(int, int, int)),
-            this,       SIGNAL(progress(int, int, int)));
+    connect(m_fsAction, &FileSystemAction::progress,
+            this,       &DirModel::progress);
 
-    connect(m_fsAction, SIGNAL(added(DirItemInfo)),
-            this,       SLOT(onItemAdded(DirItemInfo)));
+    connect(m_fsAction, &FileSystemAction::added,
+            this,       &DirModel::onItemAdded);
 
-    connect(m_fsAction, SIGNAL(removed(DirItemInfo)),
-            this,       SLOT(onItemRemoved(DirItemInfo)));
+    connect(m_fsAction, &FileSystemAction::removed,
+            this,       &DirModel::onItemRemoved);
 
-    connect(m_fsAction, SIGNAL(error(QString, QString)),
-            this,       SIGNAL(error(QString, QString)));
+    connect(m_fsAction, &FileSystemAction::error,
+            this,       &DirModel::error);
 
-    connect(this,       SIGNAL(pathChanged(QString)),
-            m_fsAction, SLOT(pathChanged(QString)));
+    connect(this,       &DirModel::pathChanged,
+            m_fsAction, &FileSystemAction::pathChanged);
 
-    connect(mClipboard, SIGNAL(clipboardChanged()),
-            this,       SIGNAL(clipboardChanged()));
+    connect(mClipboard, &Clipboard::clipboardChanged,
+            this,       &DirModel::clipboardChanged);
 
-    connect(m_fsAction,  SIGNAL(changed(DirItemInfo)),
-            this,        SLOT(onItemChanged(DirItemInfo)));
+    connect(m_fsAction,  &FileSystemAction::changed,
+            this,        &DirModel::onItemChanged);
 
-    connect(mClipboard, SIGNAL(clipboardChanged()),
-            m_fsAction, SLOT(onClipboardChanged()));
+    connect(mClipboard, &Clipboard::clipboardChanged,
+            m_fsAction, &FileSystemAction::onClipboardChanged);
 
-    connect(m_fsAction, SIGNAL(recopy(QStringList, QString)),
-            mClipboard, SLOT(copy(QStringList, QString)));
+    connect(m_fsAction, &FileSystemAction::recopy,
+            mClipboard, &Clipboard::copy);
 
-    connect(m_fsAction, SIGNAL(downloadTemporaryComplete(QString)),
-            this,       SIGNAL(downloadTemporaryComplete(QString)));
+    connect(m_fsAction, &FileSystemAction::downloadTemporaryComplete,
+            this,       &DirModel::downloadTemporaryComplete);
 
     // Connect signals for 'count' property
     connect(this, &DirModel::awaitingResultsChanged, this, &DirModel::countChanged);
@@ -172,32 +173,32 @@ DirModel::DirModel(QObject *parent)
     }
 
     foreach (const Location *l, mLocationFactory->availableLocations()) {
-        connect(l,     SIGNAL(itemsAdded(DirItemInfoList)),
-                this,  SLOT(onItemsAdded(DirItemInfoList)));
+        connect(l,    &Location::itemsAdded,
+                this, &DirModel::onItemsAdded);
 
-        connect(l,     SIGNAL(itemsFetched()),
-                this,  SLOT(onItemsFetched()));
+        connect(l,    &Location::itemsFetched,
+                this, &DirModel::onItemsFetched);
 
-        connect(l,     SIGNAL(extWatcherItemAdded(DirItemInfo)),
-                this,  SLOT(onItemAddedOutsideFm(DirItemInfo)));
+        connect(l,    &Location::extWatcherItemAdded,
+                this, &DirModel::onItemAddedOutsideFm);
 
-        connect(l,     SIGNAL(extWatcherItemRemoved(DirItemInfo)),
-                this,  SLOT(onItemRemovedOutSideFm(DirItemInfo)));
+        connect(l,    &Location::extWatcherItemRemoved,
+                this, &DirModel::onItemRemovedOutSideFm);
 
-        connect(l,     SIGNAL(extWatcherItemChanged(DirItemInfo)),
-                this,  SLOT(onItemChangedOutSideFm(DirItemInfo)));
+        connect(l,    &Location::extWatcherItemChanged,
+                this, &DirModel::onItemChangedOutSideFm);
 
-        connect(l,     SIGNAL(extWatcherChangesFetched(int)),
-                this,  SLOT(onExternalFsWorkerFinished(int)));
+        connect(l,    &Location::extWatcherChangesFetched,
+                this, &DirModel::onExternalFsWorkerFinished);
 
-        connect(l,     SIGNAL(extWatcherPathChanged(QString)),
-                this,  SLOT(onThereAreExternalChanges(QString)));
+        connect(l,    &Location::extWatcherPathChanged,
+                this, &DirModel::onThereAreExternalChanges);
 
-        connect(l,      SIGNAL(needsAuthentication(QString, QString)),
-                this,   SIGNAL(needsAuthentication(QString, QString)), Qt::QueuedConnection);
+        connect(l,    &Location::needsAuthentication,
+                this, &DirModel::needsAuthentication, Qt::QueuedConnection);
 
-        connect(this,  SIGNAL(enabledExternalFSWatcherChanged(bool)),
-                l,     SLOT(setUsingExternalWatcher(bool)));
+        connect(this, &DirModel::enabledExternalFSWatcherChanged,
+                l,    &Location::setUsingExternalWatcher);
     }
 }
 
@@ -674,9 +675,11 @@ void DirModel::onItemsAdded(const DirItemInfoList &newFiles)
 
         bool doAdd = false;
         foreach (const QString &nameFilter, mNameFilters) {
-            // TODO: using QRegExp for wildcard matching is slow
-            QRegExp re(nameFilter, Qt::CaseInsensitive, QRegExp::Wildcard);
-            if (re.exactMatch(fi.fileName()) || (fi.isDir() && !mFilterDirectories)) {
+            // TODO: wildcard matching is slow
+            const QRegularExpression re(
+                QRegularExpression::wildcardToRegularExpression(nameFilter),
+                QRegularExpression::CaseInsensitiveOption);
+            if (re.match(fi.fileName()).hasMatch() || (fi.isDir() && !mFilterDirectories)) {
                 doAdd = true;
                 break;
             }
@@ -717,7 +720,7 @@ void DirModel::onItemsAdded(const DirItemInfoList &newFiles)
         addItem(fi);
     }
 
-    Q_EMIT countChanged();
+    emit countChanged();
 }
 
 void DirModel::rm(const QStringList &paths)
@@ -1193,8 +1196,8 @@ int DirModel::addItem(const DirItemInfo &fi)
         return -1;
     }
 
-    DirItemInfoList::Iterator it = qLowerBound(mDirectoryContents.begin(), mDirectoryContents.end(),
-                                               fi, mCompareFunction);
+    DirItemInfoList::Iterator it = std::lower_bound(mDirectoryContents.begin(), mDirectoryContents.end(),
+                                                    fi, mCompareFunction);
 
     int idx =  mDirectoryContents.count();
 
@@ -1266,11 +1269,11 @@ QString DirModel::fileSize(qint64 size) const
     while ( unit-- > 1 && size < m_unitBytes[unit].bytes );
 
     if (unit > 0 ) {
-        ret.sprintf("%0.1f %s", (float)size / m_unitBytes[unit].bytes,
-                    m_unitBytes[unit].name);
+        ret = QString::asprintf("%0.1f %s", (float)size / m_unitBytes[unit].bytes,
+                                m_unitBytes[unit].name);
 
     } else {
-        ret.sprintf("%ld %s", (long int)size, m_unitBytes[0].name);
+        ret = QString::asprintf("%ld %s", (long int)size, m_unitBytes[0].name);
     }
 
     return ret;
@@ -1384,12 +1387,13 @@ int DirModel::rowOfItem(const DirItemInfo &fi)
 {
     int row = -1;
 
-    //to use qBinaryFind() the array needs to be ordered ascending
+    //to use binary search the array needs to be ordered ascending
     if (mCompareFunction == fileCompareAscending) {
-        DirItemInfoList::Iterator it = qBinaryFind(mDirectoryContents.begin(), mDirectoryContents.end(),
-                                                   fi, fileCompareExists);
+        DirItemInfoList::Iterator it = std::lower_bound(mDirectoryContents.begin(), mDirectoryContents.end(),
+                                                        fi, fileCompareExists);
 
-        if (it != mDirectoryContents.end()) {
+        if (it != mDirectoryContents.end()
+                && QString::localeAwareCompare(it->absoluteFilePath(), fi.absoluteFilePath()) == 0) {
             row = it - mDirectoryContents.begin();
         }
 
@@ -1645,6 +1649,7 @@ bool DirModel::getEnabledExternalFSWatcher() const
  */
 void DirModel::setEnabledExternalFSWatcher(bool enable)
 {
+    mExtFSWatcher = enable;
     emit enabledExternalFSWatcherChanged(enable);
 }
 
@@ -1701,7 +1706,7 @@ QString DirModel::curPathCreatedDateLocaleShort() const
     QDateTime d(curPathCreatedDate());
 
     if (!d.isNull()) {
-        date = d.toString(Qt::SystemLocaleShortDate);
+        date = QLocale().toString(d, QLocale::ShortFormat);
     }
 
     return date;
@@ -1713,7 +1718,7 @@ QString DirModel::curPathModifiedDateLocaleShort() const
     QDateTime d(curPathModifiedDate());
 
     if (!d.isNull()) {
-        date = d.toString(Qt::SystemLocaleShortDate);
+        date = QLocale().toString(d, QLocale::ShortFormat);
     }
 
     return date;
@@ -1725,7 +1730,7 @@ QString DirModel::curPathAccessedDateLocaleShort() const
     QDateTime d(curPathAccessedDate());
 
     if (!d.isNull()) {
-        date = d.toString(Qt::SystemLocaleShortDate);
+        date = QLocale().toString(d, QLocale::ShortFormat);
     }
 
     return date;

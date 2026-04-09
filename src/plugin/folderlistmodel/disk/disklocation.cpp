@@ -44,7 +44,7 @@
 
 DiskLocation::DiskLocation(int type, QObject *parent)
     : Location(type, parent)
-    , m_extWatcher(0)
+    , m_extWatcher(nullptr)
 {
 }
 
@@ -61,7 +61,7 @@ void DiskLocation::stopExternalFsWatcher()
     if (m_extWatcher) {
         DEBUG_WATCHER();
         delete m_extWatcher;
-        m_extWatcher = 0;
+        m_extWatcher = nullptr;
     }
 }
 
@@ -70,13 +70,13 @@ void DiskLocation::stopExternalFsWatcher()
  */
 void DiskLocation::startExternalFsWatcher()
 {
-    if (m_extWatcher == 0) {
+    if (m_extWatcher == nullptr) {
         DEBUG_WATCHER();
         m_extWatcher = new ExternalFSWatcher(this);
         m_extWatcher->setIntervalToNotifyChanges(EX_FS_WATCHER_TIMER_INTERVAL);
 
-        connect(m_extWatcher, SIGNAL(pathModified(QString)),
-                this,         SIGNAL(extWatcherPathChanged(QString)));
+        connect(m_extWatcher, &ExternalFSWatcher::pathModified,
+                this,         &Location::extWatcherPathChanged);
     }
 
     if (m_extWatcher && m_info) {
@@ -120,17 +120,17 @@ void DiskLocation::fetchExternalChanges(const QString &path, const DirItemInfoLi
 
 void DiskLocation::addExternalFsWorkerRequest(ExternalFileSystemChangesWorker *extFsWorker)
 {
-    connect(extFsWorker,    SIGNAL(added(DirItemInfo)),
-            this,           SIGNAL(extWatcherItemAdded(DirItemInfo)));
+    connect(extFsWorker,    &ExternalFileSystemChangesWorker::added,
+            this,           &Location::extWatcherItemAdded);
 
-    connect(extFsWorker,    SIGNAL(removed(DirItemInfo)),
-            this,           SIGNAL(extWatcherItemRemoved(DirItemInfo)));
+    connect(extFsWorker,    &ExternalFileSystemChangesWorker::removed,
+            this,           &Location::extWatcherItemRemoved);
 
-    connect(extFsWorker,    SIGNAL(changed(DirItemInfo)),
-            this,           SIGNAL(extWatcherItemChanged(DirItemInfo)));
+    connect(extFsWorker,    &ExternalFileSystemChangesWorker::changed,
+            this,           &Location::extWatcherItemChanged);
 
-    connect(extFsWorker,    SIGNAL(finished(int)),
-            this,           SIGNAL(extWatcherChangesFetched(int)));
+    connect(extFsWorker,    &ExternalFileSystemChangesWorker::finished,
+            this,           &Location::extWatcherChangesFetched);
 
     workerThread()->addRequest(extFsWorker);
 }
@@ -163,7 +163,7 @@ DirListWorker *DiskLocation::newListWorker(const QString &urlPath, QDir::Filters
 QString DiskLocation::urlBelongsToLocation(const QString &urlPath, int indexOfColonAndSlash)
 {
     QString ret;
-    if (urlPath.startsWith(LocationUrl::DiskRootURL.midRef(0, 5))) {
+    if (urlPath.startsWith(QStringView{LocationUrl::DiskRootURL}.left(5))) {
         ret  = QDir::rootPath() + DirItemInfo::removeExtraSlashes(urlPath, indexOfColonAndSlash + 1);
     }
     return ret;

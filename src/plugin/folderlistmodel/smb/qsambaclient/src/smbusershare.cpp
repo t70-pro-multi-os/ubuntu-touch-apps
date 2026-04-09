@@ -26,7 +26,6 @@
 #include <QFileInfo>
 #include <QFile>
 #include <QDir>
-#include <QRegExp>
 #include <QCoreApplication>
 #include <QDebug>
 #include <unistd.h>

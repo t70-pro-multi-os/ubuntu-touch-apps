@@ -47,7 +47,7 @@ DirItemInfoPrivate::DirItemInfoPrivate() :
     , _isWorkGroup(false)
     , _isNetworkShare(false)
     , _needsAuthentication(false)
-    , _permissions(0)
+    , _permissions()
     , _size(0)
 {
 
@@ -107,7 +107,7 @@ DirItemInfoPrivate::DirItemInfoPrivate(const QFileInfo &fi):
     , _isWorkGroup(false)
     , _isNetworkShare(false)
     , _needsAuthentication(false)
-    , _permissions(0)
+    , _permissions()
     , _size(0)
 {
     setFileInfo(fi);
@@ -133,7 +133,7 @@ void DirItemInfoPrivate::setFileInfo(const QFileInfo &fi)
         _isExecutable   = fi.isExecutable();
         _permissions    = fi.permissions();
         _size           = fi.size();
-        _created        = fi.created();
+        _created        = fi.birthTime();
         _lastRead       = fi.lastRead();
         _lastModified   = fi.lastModified();
     }
@@ -416,15 +416,15 @@ void DirItemInfo::fillFromStatBuf(const struct stat &statBuffer)
 
     //times
     d_ptr->_lastModified = statBuffer.st_mtime ?
-                           QDateTime::fromTime_t(statBuffer.st_mtime) :
+                          QDateTime::fromSecsSinceEpoch(statBuffer.st_mtime) :
                            QDateTime(QDate(), QTime());
 
     d_ptr->_created = statBuffer.st_ctime ?
-                      QDateTime::fromTime_t(statBuffer.st_ctime) :
+                      QDateTime::fromSecsSinceEpoch(statBuffer.st_ctime) :
                       d_ptr->_lastModified;
 
     d_ptr->_lastRead = statBuffer.st_atime ?
-                       QDateTime::fromTime_t(statBuffer.st_atime) :
+                       QDateTime::fromSecsSinceEpoch(statBuffer.st_atime) :
                        d_ptr->_lastModified;
 
     /*
@@ -441,9 +441,9 @@ void DirItemInfo::fillFromStatBuf(const struct stat &statBuffer)
      *   owner / belongs to group or / others
      */
     // quint32 userMatches     = 0;
-    QFile::Permissions readPermission  = 0;
-    QFile::Permissions writePermission = 0;
-    QFile::Permissions execPermission  = 0;
+    QFile::Permissions readPermission;
+    QFile::Permissions writePermission;
+    QFile::Permissions execPermission;
 
 
     //owner permissions

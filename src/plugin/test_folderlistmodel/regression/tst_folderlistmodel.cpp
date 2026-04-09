@@ -2535,7 +2535,7 @@ void TestDirModel::trashDiretories()
    QVERIFY(trashes.count() > 0);
 
    qDebug() << "QStandardPaths::CacheLocation"  << QStandardPaths::standardLocations(QStandardPaths::CacheLocation);
-   qDebug() << "QStandardPaths::DataLocation" << QStandardPaths::standardLocations(QStandardPaths::DataLocation);
+   qDebug() << "QStandardPaths::AppLocalDataLocation" << QStandardPaths::standardLocations(QStandardPaths::AppLocalDataLocation);
    qDebug() << "QStandardPaths::GenericCacheLocation" << QStandardPaths::standardLocations(QStandardPaths::GenericCacheLocation);
    qDebug() << "QStandardPaths::GenericDataLocation" << QStandardPaths::standardLocations(QStandardPaths::GenericDataLocation);
 }

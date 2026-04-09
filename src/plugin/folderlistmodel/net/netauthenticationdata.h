@@ -33,7 +33,7 @@ class QSettings;
  *  Just keeps data for Network authentication (protocol independent)
  */
 
-struct NetAuthenticationData {
+class NetAuthenticationData {
 public:
     NetAuthenticationData() {}
     NetAuthenticationData(const QString &u, const QString &p) : user(u), password(p) {}

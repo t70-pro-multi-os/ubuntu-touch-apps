@@ -140,10 +140,12 @@ bool QTrashUtilInfo::createTrashInfoFile(const QString &orignalPathname)
     bool ret = isValid();
 
     if (ret) {
-        QByteArray content("[Trash Info]\nPath=");
-        content += orignalPathname + QLatin1Char('\n');
-        content += "DeletionDate=";
-        content += QDateTime::currentDateTime().toString(Qt::ISODate) + QLatin1Char('\n');
+        QString contentStr("[Trash Info]\nPath=");
+        contentStr += orignalPathname + QLatin1Char('\n');
+        contentStr += "DeletionDate=";
+        contentStr += QDateTime::currentDateTime().toString(Qt::ISODate) + QLatin1Char('\n');
+
+        QByteArray content = contentStr.toUtf8();
 
         QFile f(absInfo);
         ret = f.open(QFile::WriteOnly | QFile::Truncate) && f.write(content) == content.size();

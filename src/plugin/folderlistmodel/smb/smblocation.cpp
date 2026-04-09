@@ -80,8 +80,8 @@ DirItemInfo *SmbLocation::newItemInfo(const QString &urlPath)
 QString SmbLocation::urlBelongsToLocation(const QString &urlPath, int indexOfColonAndSlash)
 {
     QString ret;
-    if (urlPath.startsWith(LocationUrl::SmbURL.midRef(0, 4)) ||
-            urlPath.startsWith(LocationUrl::CifsURL.midRef(0, 5))) {
+    if (urlPath.startsWith(QStringView{LocationUrl::SmbURL}.left(4)) ||
+            urlPath.startsWith(QStringView{LocationUrl::CifsURL}.left(5))) {
 
         ret  = LocationUrl::SmbURL + DirItemInfo::removeExtraSlashes(urlPath, indexOfColonAndSlash + 1);
     }

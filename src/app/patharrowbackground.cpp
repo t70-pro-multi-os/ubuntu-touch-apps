@@ -8,8 +8,10 @@ PathArrowBackground::PathArrowBackground(QQuickItem *parent)
     , m_color(Qt::white)
     , m_arrowWidth(16)
 {
-    connect(this, SIGNAL(colorChanged()), this, SLOT(update()));
-    connect(this, SIGNAL(arrowWidthChanged()), this, SLOT(update()));
+    connect(this, &PathArrowBackground::colorChanged,
+            this, [=](){ update(); });
+    connect(this, &PathArrowBackground::arrowWidthChanged,
+            this, [=](){ update(); });
 }
 
 void PathArrowBackground::paint(QPainter *painter)

@@ -144,7 +144,7 @@ int main(int argc, char *argv[])
 
     // load the qml file
     if (qmlfile.isEmpty()) {
-        QStringList paths = QStandardPaths::standardLocations(QStandardPaths::DataLocation);
+        QStringList paths = QStandardPaths::standardLocations(QStandardPaths::AppLocalDataLocation);
         paths.prepend(QDir::currentPath());
         paths.prepend(QCoreApplication::applicationDirPath());
 

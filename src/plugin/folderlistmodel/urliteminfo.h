@@ -36,6 +36,9 @@
 class UrlItemInfo : public DirItemInfo
 {
 public:
+    using DirItemInfo::operator=;
+    UrlItemInfo &operator=(const UrlItemInfo &other) = default;
+
     static QStringList separatePathFilename(const QString &urlPath);
 protected:
     UrlItemInfo(const QString &urlPath, const QString &urlRoot);

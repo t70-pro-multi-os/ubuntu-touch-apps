@@ -103,7 +103,12 @@ add_library(folderlistmodel MODULE
     ${folderlistmodel_SRCS}
 )
 
-target_link_libraries(folderlistmodel Qt5::Gui Qt5::Qml Qt5::Quick Qt5::Widgets)
+target_link_libraries(folderlistmodel
+    Qt${QT_MAJOR_VERSION}::Gui
+    Qt${QT_MAJOR_VERSION}::Qml
+    Qt${QT_MAJOR_VERSION}::Quick
+    Qt${QT_MAJOR_VERSION}::Widgets
+)
 
 target_include_directories(folderlistmodel PUBLIC ${SAMBA_INCLUDE_DIRS})
 target_link_libraries(folderlistmodel ${SAMBA_LIBRARIES})

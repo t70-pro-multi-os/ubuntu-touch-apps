@@ -35,7 +35,7 @@ SmbLocationItemFile::SmbLocationItemFile(QObject *parent, Const_SmbUtil_Ptr  smb
   , m_fd(0)
   , m_context(0)
   , m_curReadPosition(0)
-  , m_openMode(0)
+  , m_openMode()
 {
 
 }
@@ -46,7 +46,7 @@ SmbLocationItemFile::SmbLocationItemFile(const QString &name, QObject *parent,  
   , m_fd(0)
   , m_context(0)
   , m_curReadPosition(0)
-  , m_openMode(0)
+  , m_openMode()
 {
 
 }
