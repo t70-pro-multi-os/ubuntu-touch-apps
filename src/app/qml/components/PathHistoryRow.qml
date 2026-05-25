@@ -323,7 +323,7 @@ ListView {
         property bool leftFadeOutEffectActive: scrollLeftArea.enabled
         property bool rightFadeOutEffectActive: scrollRightArea.enabled
 
-        fragmentShader: "
+        fragmentShader: `
             varying highp vec2 qt_TexCoord0;
             uniform lowp sampler2D source;
 
@@ -345,6 +345,6 @@ ListView {
 
                 gl_FragColor = texture * alpha;
             }
-        "
+        `
     }
 }
