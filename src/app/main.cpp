@@ -159,6 +159,9 @@ int main(int argc, char *argv[])
     }
     qDebug() << "using main qml file from:" << qmlfile;
     view.setSource(QUrl::fromLocalFile(qmlfile));
+
+    // The QML file has activated the translations
+    a.setApplicationDisplayName(_("File Manager"));
     view.show();
 
     return a.exec();
