@@ -35,7 +35,6 @@ MainView {
     id: mainView
     // objectName for functional testing purposes (autopilot-qt5)
     objectName: "filemanager"
-    applicationName: "filemanager.ubports"
 
     width: phone ? units.gu(40) : units.gu(100)
     height: units.gu(75)
@@ -252,9 +251,6 @@ MainView {
     }
 
     Component.onCompleted:  {
-        i18n.domain = "lomiri-filemanager-app";
-        i18n.bindtextdomain("lomiri-filemanager-app", i18nDirectory)
-
         let path = ""
         if (Qt.application.arguments.length > 0) {
             const url = getUrl(Qt.application.arguments)

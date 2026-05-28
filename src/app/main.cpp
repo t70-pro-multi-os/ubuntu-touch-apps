@@ -37,11 +37,16 @@
 #include "config.h"
 #include "fmutils.h"
 
+#include <libintl.h>
+
 int main(int argc, char *argv[])
 {
     QGuiApplication a(argc, argv);
     QQuickView view;
     view.setResizeMode(QQuickView::SizeRootObjectToView);
+
+    setupI18nAndPaths();
+    a.setApplicationDisplayName(_("File Manager"));
 
     qmlRegisterType<PathArrowBackground>("filemanager.ubports", 1, 0, "PathArrowBackground");
 
@@ -138,8 +143,6 @@ int main(int argc, char *argv[])
         view.engine()->rootContext()->setContextProperty("tablet", QVariant(true));
     }
 
-    view.engine()->rootContext()->setContextProperty("i18nDirectory", I18nDirectory());
-
     view.engine()->setImportPathList(importPathList);
 
     // load the qml file
@@ -159,9 +162,6 @@ int main(int argc, char *argv[])
     }
     qDebug() << "using main qml file from:" << qmlfile;
     view.setSource(QUrl::fromLocalFile(qmlfile));
-
-    // The QML file has activated the translations
-    a.setApplicationDisplayName(_("File Manager"));
     view.show();
 
     return a.exec();

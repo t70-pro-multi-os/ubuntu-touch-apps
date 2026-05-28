@@ -18,10 +18,38 @@
 #define CONFIG_H
 
 #include <QString>
+#include <QDir>
+#include <QCoreApplication>
 
-inline QString I18nDirectory()
+#include <libintl.h>
+
+#cmakedefine CLICK_MODE
+#cmakedefine PROJECT_NAME "@PROJECT_NAME@"
+
+inline void setupI18nAndPaths()
 {
-    return QStringLiteral("@CMAKE_INSTALL_FULL_LOCALEDIR@");
+    QString appDir = qEnvironmentVariable("APP_DIR");
+    bool isInstalled = QCoreApplication::applicationDirPath() == QDir("@CMAKE_INSTALL_FULL_BINDIR@").canonicalPath();
+    QString i18nDir = QDir::cleanPath("@CMAKE_INSTALL_FULL_LOCALEDIR@");
+
+    if (!appDir.isEmpty()) {
+        i18nDir = QDir::cleanPath(QString("%1/%2").arg(appDir).arg(i18nDir));
+    } else if (!isInstalled) {
+        i18nDir = QDir::currentPath();
+    }
+
+    QByteArray domainDir = i18nDir.toLocal8Bit();
+
+    textdomain(PROJECT_NAME);
+    bindtextdomain(PROJECT_NAME, domainDir.data());
+    bind_textdomain_codeset(PROJECT_NAME, "UTF-8");
+
+#ifdef CLICK_MODE
+    QCoreApplication::setApplicationName("filemanager.ubports");
+#endif
+    // QCoreApplication::applicationName defaults to the executable name which is what
+    // we want for non-click builds.
+    QCoreApplication::setOrganizationDomain(QCoreApplication::applicationName());
 }
 
 #endif // CONFIG_H
