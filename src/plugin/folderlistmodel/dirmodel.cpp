@@ -814,6 +814,40 @@ bool DirModel::mkdir(const QString &newDir)
     return retval;
 }
 
+
+bool DirModel::mkpath(const QString &newDir)
+{
+    QScopedPointer<LocationItemDir> dir(mCurLocation->newDir(mCurrentDir));
+    bool retval = dir->mkpath(newDir);
+
+    if (!retval) {
+        const char *errorStr = strerror(errno);
+        qDebug() << Q_FUNC_INFO << this << "Error creating new directory: " << errno << " (" << errorStr <<
+                 ")";
+        emit error(QObject::tr("Error creating new folder"), errorStr);
+
+    } else {
+        QString relative(newDir);
+        QScopedPointer<DirItemInfo> probe(mCurLocation->newItemInfo(newDir));
+        if (!probe->isRelative()) {
+            QString base(mCurrentDir);
+            if (!base.endsWith(QDir::separator())) base += QDir::separator();
+            relative = newDir.startsWith(base) ? newDir.mid(base.length()) : QString();
+        }
+        QStringList components = relative.split(QDir::separator(), QString::SkipEmptyParts);
+        if (!components.isEmpty()) {
+            QScopedPointer<DirItemInfo> subItem(mCurLocation->newItemInfo(components.first()));
+            if (subItem->isRelative()) subItem->setFile(mCurrentDir, components.first());
+            
+            if (rowOfItem(*subItem) < 0) { // do not insert a duplicated row
+                onItemAdded(*subItem);
+            }
+        }
+    }
+
+    return retval;
+}
+
 bool DirModel::touch(const QString &newfile)
 {
     if (!allowCurrentPathAccess()) {

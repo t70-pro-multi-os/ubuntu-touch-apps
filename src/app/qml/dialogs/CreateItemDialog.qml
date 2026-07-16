@@ -73,7 +73,7 @@ Dialog {
             inputText.focus = false
             console.log("Create folder accepted", inputText.text)
 
-            if (folderModel.mkdir(dialog.itemName)) {
+            if (folderModel.mkpath(dialog.itemName)) {
                 folderPage.tooltipMsg = i18n.tr("Created folder '%1'").arg(inputText.text)
             }
             
