@@ -36,6 +36,10 @@ PlacesModel::PlacesModel(QObject *parent) :
     , m_going_to_rescanMtab(false)
 {
     m_userMountLocation = "/media/" + qgetenv("USER");
+    if (!QDir(m_userMountLocation).exists()) {
+        // new location for UT 26.04
+        m_userMountLocation = "/run" + m_userMountLocation;
+    }
 
     // For example /run/user/1000
     m_runtimeLocations = QStandardPaths::standardLocations(QStandardPaths::RuntimeLocation);
