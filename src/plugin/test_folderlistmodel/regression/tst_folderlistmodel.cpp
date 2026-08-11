@@ -2062,7 +2062,7 @@ void TestDirModel::extFsWatcherChangePathManyTimesModifyManyTimes()
         TempFiles  file;
         file.addSubDirLevel(dirName);
         file.create(20);
-        QTest::qWait(watcher.getIntervalToNotifyChanges() + 20);
+        QTRY_COMPARE(m_extFSWatcherPathModifiedCounter, counter + 1);
         deepDirs.append(d);
     }
     QTest::qWait(TIME_TO_PROCESS);
@@ -2086,9 +2086,15 @@ void TestDirModel::extFsWatcherModifySamePathManyTimesWithInInterval()
     QString dirName("extFsWatcher_expects_just_one_signal");
     m_deepDir_01 = new DeepDir(dirName,0);
     watcher.setCurrentPath(m_deepDir_01->path());
+
     int  loop = 10;
-    int   waitTime  = watcher.getIntervalToNotifyChanges() / loop  - 10;
-    while (loop--)
+    int notifyInterval = watcher.getIntervalToNotifyChanges();
+    int waitTime  = notifyInterval / (loop * 2);
+    int timeLimit = notifyInterval - (notifyInterval / 5);
+
+    QElapsedTimer elapsed;
+    elapsed.start();
+    while (loop-- && elapsed.elapsed() < timeLimit)
     {
         TempFiles file;
         file.addSubDirLevel(dirName);
