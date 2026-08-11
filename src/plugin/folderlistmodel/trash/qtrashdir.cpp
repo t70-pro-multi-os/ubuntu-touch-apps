@@ -295,7 +295,10 @@ QString QTrashDir::suitableTrash(const QString &fullPathName) const
         //first case file/dir is under other directory than Home
         if (!fi.canonicalPath().startsWith(QDir::homePath())) {
             QString topDir = getMountPoint(fi.canonicalFilePath());
-            trashDir  = getSuitableTopTrashDir(topDir);
+
+            if (mountedPoints().contains(topDir)) {
+                trashDir  = getSuitableTopTrashDir(topDir);
+            }
 
             //check if the file/dir intended to be moved into Trash does belong to Trash Dir itself
             if (!trashDir.isEmpty() && fi.canonicalFilePath().startsWith(trashDir)) {
