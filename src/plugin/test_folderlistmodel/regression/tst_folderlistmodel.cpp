@@ -67,6 +67,7 @@
 #define  CHECK_IF_CAN_CREATE_SHARES()   if (!SmbUserShare::canCreateShares()) \
                                            {  qWarning() << Q_FUNC_INFO << "cannot be performed, it requires a Samba Server to create user shares"; return;}
 
+#define  WAIT_MODEL_IDLE(model)         QTRY_VERIFY(!(model)->awaitingResults())
 
 class FakeDirItemInfoBigSize:  public DirItemInfo
 {
@@ -603,7 +604,7 @@ void TestDirModel::modelRemoveRecursiveDirByIndex()
     QCOMPARE( QFileInfo(m_deepDir_01->path()).exists(),  true);
 
     m_dirModel_01->setPath(m_deepDir_01->path());
-    QTest::qWait(TIME_TO_REFRESH_DIR);
+    WAIT_MODEL_IDLE(m_dirModel_01);
 
     QCOMPARE(m_dirModel_01->rowCount(), 1);
     m_dirModel_01->removeIndex(0);
@@ -635,7 +636,7 @@ void TestDirModel::modelRemoveMultiItemsByFullPathname()
     connect(m_dirModel_01, SIGNAL(progress(int,int,int)),
             this,          SLOT(progress(int,int,int)));
     m_dirModel_01->setPath(m_deepDir_01->path());
-    QTest::qWait(TIME_TO_REFRESH_DIR);
+    WAIT_MODEL_IDLE(m_dirModel_01);
     QCOMPARE(m_dirModel_01->rowCount(), itemsToCreate);
 
     m_dirModel_01->rm(items);
@@ -660,7 +661,7 @@ void TestDirModel::modelRemoveMultiItemsByName()
      QCOMPARE(files.howManyExist(), filesToCreate);
 
      m_dirModel_01->setPath(files.lastPath());
-     QTest::qWait(TIME_TO_REFRESH_DIR);
+     WAIT_MODEL_IDLE(m_dirModel_01);
 
      QStringList items(files.createdNames());
      m_dirModel_01->removePaths(items);
@@ -682,7 +683,7 @@ void TestDirModel::modelCopyDirPasteIntoAnotherModel()
     m_dirModel_01->setPath(m_deepDir_01->path());
     connect(m_dirModel_01,  SIGNAL(clipboardChanged()),
             this,           SLOT(slotclipboardChanged()));
-    QTest::qWait(TIME_TO_REFRESH_DIR);
+    WAIT_MODEL_IDLE(m_dirModel_01);
     QCOMPARE(m_dirModel_01->rowCount(),  1);
 
     QString target("modelCopyDirToAnotherModel_target");
@@ -691,7 +692,7 @@ void TestDirModel::modelCopyDirPasteIntoAnotherModel()
             this,          SLOT(progress(int,int,int)));
     m_dirModel_02->setPath(m_deepDir_02->path());    
 
-    QTest::qWait(TIME_TO_REFRESH_DIR);
+    WAIT_MODEL_IDLE(m_dirModel_02);
 
     QCOMPARE( QFileInfo(m_deepDir_02->path()).exists(),  true);
     QCOMPARE(m_dirModel_02->rowCount(),  0);
@@ -738,7 +739,7 @@ void TestDirModel::modelCopyManyItemsPasteIntoAnotherModel()
     tempFiles.addSubDirLevel(orig);
     tempFiles.create(filesCreated);
     m_dirModel_01->setPath(m_deepDir_01->path());
-    QTest::qWait(TIME_TO_REFRESH_DIR);
+    WAIT_MODEL_IDLE(m_dirModel_01);
     QCOMPARE(m_dirModel_01->rowCount(),  itemsCreated);
 
     QString target("modelCopyManyItemstoAnotherModel_target");
@@ -746,7 +747,7 @@ void TestDirModel::modelCopyManyItemsPasteIntoAnotherModel()
     m_dirModel_02->setPath(m_deepDir_02->path());
     connect(m_dirModel_02, SIGNAL(progress(int,int,int)),
             this,          SLOT(progress(int,int,int)));
-    QTest::qWait(TIME_TO_REFRESH_DIR);
+    WAIT_MODEL_IDLE(m_dirModel_02);
 
     QCOMPARE( QFileInfo(m_deepDir_02->path()).exists(),  true);
     QCOMPARE(m_dirModel_02->rowCount(),  0);
@@ -782,7 +783,7 @@ void TestDirModel::modelCopyTwoEmptyFiles()
     empty.touch(itemsCreated);
 
     m_dirModel_01->setPath(m_deepDir_01->path());
-    QTest::qWait(TIME_TO_REFRESH_DIR);
+    WAIT_MODEL_IDLE(m_dirModel_01);
     QCOMPARE(m_dirModel_01->rowCount(),  itemsCreated);
 
     QString target("modelCopyTwoEmptyFiles_target");
@@ -790,8 +791,7 @@ void TestDirModel::modelCopyTwoEmptyFiles()
     m_dirModel_02->setPath(m_deepDir_02->path());
     connect(m_dirModel_02, SIGNAL(progress(int,int,int)),
             this,          SLOT(progress(int,int,int)));
-    QTest::qWait(TIME_TO_REFRESH_DIR);
-
+    WAIT_MODEL_IDLE(m_dirModel_02);
 
     m_dirModel_01->copyPaths(empty.createdList());
     m_dirModel_02->paste();
@@ -819,7 +819,7 @@ void TestDirModel::modelCopyFileAndRemoveBeforePaste()
     tempFile.create();
 
     m_dirModel_01->setPath(m_deepDir_01->path());
-    QTest::qWait(TIME_TO_REFRESH_DIR);
+    WAIT_MODEL_IDLE(m_dirModel_01);
     QCOMPARE(m_dirModel_01->rowCount(),  1);
 
     QString target("modelCopyFileAndRemoveBeforePaste_target");
@@ -829,7 +829,7 @@ void TestDirModel::modelCopyFileAndRemoveBeforePaste()
             this,          SLOT(progress(int,int,int)));
     connect(m_dirModel_02, SIGNAL(error(QString,QString)),
             this,          SLOT(slotError(QString,QString)));
-    QTest::qWait(TIME_TO_REFRESH_DIR);
+    WAIT_MODEL_IDLE(m_dirModel_02);
 
     m_dirModel_01->copyPaths(tempFile.createdList());
     tempFile.removeAll();
@@ -856,7 +856,7 @@ void TestDirModel::modelCopyPasteFileAndRemoveWhenFirstProgressSignalArrives()
     tempFile.create();
 
     m_dirModel_01->setPath(m_deepDir_01->path());
-    QTest::qWait(TIME_TO_REFRESH_DIR);
+    WAIT_MODEL_IDLE(m_dirModel_01);
     QCOMPARE(m_dirModel_01->rowCount(),  1);
 
     QString target("modelCopyPasteFileAndRemoveWhenFirstProgressSignalArrives_target");
@@ -866,7 +866,7 @@ void TestDirModel::modelCopyPasteFileAndRemoveWhenFirstProgressSignalArrives()
             this,          SLOT(slotRemoveFileWhenProgressArrive(int,int,int)));
     connect(m_dirModel_02, SIGNAL(error(QString,QString)),
             this,          SLOT(slotError(QString,QString)));
-    QTest::qWait(TIME_TO_REFRESH_DIR);
+    WAIT_MODEL_IDLE(m_dirModel_02);
 
     m_fileToRemoveInProgressSignal = tempFile.lastFileCreated();
     m_dirModel_01->copyPaths(tempFile.createdList());
@@ -894,7 +894,7 @@ void TestDirModel::modelCutManyItemsPasteIntoAnotherModel()
     tempFiles.addSubDirLevel(orig);
     tempFiles.create(filesCreated);
     m_dirModel_01->setPath(m_deepDir_01->path());
-    QTest::qWait(TIME_TO_REFRESH_DIR);
+    WAIT_MODEL_IDLE(m_dirModel_01);
     QCOMPARE(m_dirModel_01->rowCount(),  itemsCreated);
 
     QString target("modelCutManyItemsPasteIntoAnotherModel_target");
@@ -904,7 +904,7 @@ void TestDirModel::modelCutManyItemsPasteIntoAnotherModel()
     connect(m_dirModel_02, SIGNAL(error(QString,QString)),
             this,          SLOT(slotError(QString,QString)));
     m_dirModel_02->setPath(m_deepDir_02->path());
-    QTest::qWait(TIME_TO_REFRESH_DIR);
+    WAIT_MODEL_IDLE(m_dirModel_02);
 
     QCOMPARE( QFileInfo(m_deepDir_02->path()).exists(),  true);
     QCOMPARE(m_dirModel_02->rowCount(),  0);
@@ -937,14 +937,14 @@ void  TestDirModel::fsActionMoveItemsForcingCopyAndThenRemove()
      tempFiles.addSubDirLevel(orig);
      tempFiles.create(filesCreated);
      m_dirModel_01->setPath(m_deepDir_01->path());
-     QTest::qWait(TIME_TO_REFRESH_DIR);
+     WAIT_MODEL_IDLE(m_dirModel_01);
      QCOMPARE(m_dirModel_01->rowCount(),  itemsCreated);
 
      QString target("fsActionMoveItemsForcingCopyAndThenRemove_target");
      m_deepDir_02 = new DeepDir(target, 0);
 
      m_dirModel_02->setPath(m_deepDir_02->path());
-     QTest::qWait(TIME_TO_REFRESH_DIR);
+     WAIT_MODEL_IDLE(m_dirModel_02);
 
      connect(m_dirModel_02, SIGNAL(progress(int,int,int)),
              this,          SLOT(progress(int,int,int)));
@@ -976,7 +976,7 @@ void TestDirModel::modelCancelRemoveAction()
      QCOMPARE( QFileInfo(m_deepDir_01->path()).exists(),  true);
 
      m_dirModel_01->setPath(m_deepDir_01->path());
-     QTest::qWait(TIME_TO_REFRESH_DIR);
+     WAIT_MODEL_IDLE(m_dirModel_01);
 
      QCOMPARE(m_dirModel_01->rowCount(), 1);
      connect(m_dirModel_01, SIGNAL(progress(int,int,int)),
@@ -1015,7 +1015,7 @@ void TestDirModel::modelRemoveDirWithHiddenFilesAndLinks()
 
      m_dirModel_01->setShowHiddenFiles(true);
      m_dirModel_01->setPath(m_deepDir_01->path());
-     QTest::qWait(TIME_TO_REFRESH_DIR);
+     WAIT_MODEL_IDLE(m_dirModel_01);
 
      QCOMPARE(m_dirModel_01->rowCount(), 1);
 
@@ -1073,7 +1073,7 @@ void TestDirModel::modelCancelCopyAction()
     big.close();
 
     m_dirModel_01->setPath(m_deepDir_01->path());
-    QTest::qWait(TIME_TO_REFRESH_DIR);
+    WAIT_MODEL_IDLE(m_dirModel_01);
     QCOMPARE(m_dirModel_01->rowCount(), 1);
 
     QString target("modelCancelCopyAction_target");
@@ -1084,7 +1084,7 @@ void TestDirModel::modelCancelCopyAction()
     connect(m_dirModel_02, SIGNAL(progress(int,int,int)),
             this,          SLOT(cancel(int,int,int)));
     m_dirModel_02->setPath(m_deepDir_02->path());
-    QTest::qWait(TIME_TO_REFRESH_DIR);
+    WAIT_MODEL_IDLE(m_dirModel_02);
 
     m_dirModel_01->copyIndex(0);
     m_dirModel_02->paste();
@@ -1111,7 +1111,7 @@ void TestDirModel::modelCopyFileAndDirectoryLinks()
     QCOMPARE(createLink(files.at(0).absoluteFilePath(), QLatin1String("link_to_file")),  true);
 
     m_dirModel_01->setPath(m_deepDir_01->path());
-    QTest::qWait(TIME_TO_REFRESH_DIR);
+    WAIT_MODEL_IDLE(m_dirModel_01);
     QCOMPARE(m_dirModel_01->rowCount(), 2);
 
 
@@ -1121,7 +1121,7 @@ void TestDirModel::modelCopyFileAndDirectoryLinks()
             this,           SLOT(progress(int,int,int)));
 
     m_dirModel_02->setPath(m_deepDir_02->path());
-    QTest::qWait(TIME_TO_REFRESH_DIR);
+    WAIT_MODEL_IDLE(m_dirModel_02);
 
     QStringList  items(firstDir);
     items.append(link_to_firstDir);
@@ -1163,14 +1163,14 @@ void TestDirModel::modelCutAndPasteInTheSamePlace()
     connect(m_dirModel_01, SIGNAL(error(QString,QString)),
             this,          SLOT(slotError(QString,QString)));
 
-    QTest::qWait(TIME_TO_REFRESH_DIR);
+    WAIT_MODEL_IDLE(m_dirModel_01);
     QCOMPARE(m_dirModel_01->rowCount(), files_to_create);
 
     m_dirModel_01->cutPaths(created_files);
     m_dirModel_01->paste();
     QTest::qWait(TIME_TO_PROCESS);
     m_dirModel_01->refresh();
-    QTest::qWait(TIME_TO_REFRESH_DIR);
+    WAIT_MODEL_IDLE(m_dirModel_01);
 
 
     QCOMPARE(m_dirModel_01->rowCount(), files_to_create);
@@ -1200,7 +1200,7 @@ void TestDirModel::modelCopyAndPasteToBackupFiles()
 
     m_dirModel_01->setPath(files.lastPath());
 
-    QTest::qWait(TIME_TO_REFRESH_DIR);
+    WAIT_MODEL_IDLE(m_dirModel_01);
     QCOMPARE(m_dirModel_01->rowCount(), files_to_create + 1);
     created_files.append(m_deepDir_01->firstLevel());
 
@@ -1209,7 +1209,7 @@ void TestDirModel::modelCopyAndPasteToBackupFiles()
             this,          SLOT(slotError(QString,QString)));
 
     m_dirModel_02->setPath(m_deepDir_01->path());
-    QTest::qWait(TIME_TO_REFRESH_DIR);
+    WAIT_MODEL_IDLE(m_dirModel_02);
     m_dirModel_02->paste();
     QTest::qWait(TIME_TO_PROCESS);
 
@@ -1246,13 +1246,13 @@ void TestDirModel::modelCopyAndPaste3Times()
     DeepDir t3(target3,0);
 
     m_dirModel_01->setPath(m_deepDir_01->path());
-    QTest::qWait(TIME_TO_REFRESH_DIR);
+    WAIT_MODEL_IDLE(m_dirModel_01);
     QCOMPARE(items.count(), m_dirModel_01->rowCount());
     m_dirModel_01->copyPaths(items);
 
     DirModel  model1;
     model1.setPath(t1.path());
-    QTest::qWait(TIME_TO_REFRESH_DIR);
+    WAIT_MODEL_IDLE(&model1);
     QCOMPARE(model1.rowCount() , 0);
     model1.paste();
     QTest::qWait(TIME_TO_PROCESS);
@@ -1261,7 +1261,7 @@ void TestDirModel::modelCopyAndPaste3Times()
 
     DirModel  model2;
     model2.setPath(t2.path());
-    QTest::qWait(TIME_TO_REFRESH_DIR);
+    WAIT_MODEL_IDLE(&model2);
     QCOMPARE(model2.rowCount() , 0);
     model2.paste();
     QTest::qWait(TIME_TO_PROCESS);
@@ -1270,7 +1270,7 @@ void TestDirModel::modelCopyAndPaste3Times()
 
     DirModel  model3;
     model3.setPath(t3.path());
-    QTest::qWait(TIME_TO_REFRESH_DIR);
+    WAIT_MODEL_IDLE(&model3);
     QCOMPARE(model3.rowCount() , 0);
     model3.paste();
     QTest::qWait(TIME_TO_PROCESS);
@@ -1300,13 +1300,13 @@ void TestDirModel::modelCutAndPaste3Times()
     DeepDir t3(target3,0);
 
     m_dirModel_01->setPath(m_deepDir_01->path());
-    QTest::qWait(TIME_TO_REFRESH_DIR);
+    WAIT_MODEL_IDLE(m_dirModel_01);
     QCOMPARE(items.count(), m_dirModel_01->rowCount());  
     m_dirModel_01->cutPaths(items);
 
     DirModel  model1;
     model1.setPath(t1.path());
-    QTest::qWait(TIME_TO_REFRESH_DIR);
+    WAIT_MODEL_IDLE(&model1);
     QCOMPARE(model1.rowCount() , 0);
     model1.paste();
     QTest::qWait(TIME_TO_PROCESS);
@@ -1315,7 +1315,7 @@ void TestDirModel::modelCutAndPaste3Times()
 
     DirModel  model2;
     model2.setPath(t2.path());
-    QTest::qWait(TIME_TO_REFRESH_DIR);
+    WAIT_MODEL_IDLE(&model2);
     QCOMPARE(model2.rowCount() , 0);
     model2.paste();
     QTest::qWait(TIME_TO_PROCESS);
@@ -1323,7 +1323,7 @@ void TestDirModel::modelCutAndPaste3Times()
 
     DirModel  model3;
     model3.setPath(t3.path());
-    QTest::qWait(TIME_TO_REFRESH_DIR);
+    WAIT_MODEL_IDLE(&model3);
     QCOMPARE(model3.rowCount() , 0);
     model3.paste();
     QTest::qWait(TIME_TO_PROCESS);
@@ -1339,7 +1339,7 @@ void TestDirModel::modelCopyPasteAndPasteAgain()
             this,           SLOT(slotError(QString,QString)));
 
     m_dirModel_01->setPath(m_deepDir_01->path());
-    QTest::qWait(TIME_TO_REFRESH_DIR);
+    WAIT_MODEL_IDLE(m_dirModel_01);
     QCOMPARE(m_dirModel_01->rowCount(), 1);
 
 
@@ -1349,7 +1349,7 @@ void TestDirModel::modelCopyPasteAndPasteAgain()
             this,           SLOT(slotError(QString,QString)));
 
     m_dirModel_02->setPath(m_deepDir_02->path());  
-    QTest::qWait(TIME_TO_REFRESH_DIR);
+    WAIT_MODEL_IDLE(m_dirModel_02);
     QCOMPARE(m_dirModel_02->rowCount(), 0);
 
     m_dirModel_01->copyIndex(0);
@@ -1393,7 +1393,7 @@ void TestDirModel::modelCutPasteIntoExistentItems()
     connect(m_dirModel_01,  SIGNAL(error(QString,QString)),
             this,           SLOT(slotError(QString,QString)));
     m_dirModel_01->setPath(tempFiles_01.lastPath());
-    QTest::qWait(TIME_TO_REFRESH_DIR);
+    WAIT_MODEL_IDLE(m_dirModel_01);
     QCOMPARE(m_dirModel_01->rowCount(), createCounterTopLevel+1); //those created top level plus the subfolder
 
     QString target("modelCutPasteIntoExistentItems_target");
@@ -1412,7 +1412,7 @@ void TestDirModel::modelCutPasteIntoExistentItems()
     connect(m_dirModel_02, SIGNAL(progress(int,int,int)),
             this,          SLOT(progress(int,int,int)));
     m_dirModel_02->setPath(tempFiles_02.lastPath());
-    QTest::qWait(TIME_TO_REFRESH_DIR);
+    WAIT_MODEL_IDLE(m_dirModel_02);
 
     QCOMPARE(m_dirModel_02->rowCount(), createCounterTopLevel+1); //those created top level plus the subfolder
 
@@ -1449,26 +1449,26 @@ void TestDirModel::openPathAbsouluteAndRelative()
 
     m_currentPath.clear();
     bool ret = m_dirModel_01->openPath(QLatin1String("_ItDoesNotExist_"));
-    QTest::qWait(TIME_TO_REFRESH_DIR);
+    WAIT_MODEL_IDLE(m_dirModel_01);
 
     QCOMPARE(ret,                        false);
     QCOMPARE(m_currentPath.isEmpty(),    true);
 
     ret = m_dirModel_01->openPath(m_deepDir_01->path());
-    QTest::qWait(TIME_TO_REFRESH_DIR);
+    WAIT_MODEL_IDLE(m_dirModel_01);
     QCOMPARE(ret,                        true);
     QCOMPARE(m_currentPath,              m_deepDir_01->path());
     QCOMPARE(m_dirModel_01->rowCount(), 1);
     QCOMPARE(m_receivedErrorSignal,      false);
 
     ret = m_dirModel_01->openPath(QLatin1String(".."));
-    QTest::qWait(TIME_TO_REFRESH_DIR);
+    WAIT_MODEL_IDLE(m_dirModel_01);
     QCOMPARE(ret,                        true);   
     QCOMPARE(m_currentPath,              QDir::tempPath());
     QCOMPARE(m_receivedErrorSignal,      false);
 
     ret = m_dirModel_01->openPath(orig);
-    QTest::qWait(TIME_TO_REFRESH_DIR);
+    WAIT_MODEL_IDLE(m_dirModel_01);
     QCOMPARE(ret,                        true);
     QCOMPARE(m_currentPath,              m_deepDir_01->path());
     QCOMPARE(m_receivedErrorSignal,      false);
@@ -1508,14 +1508,14 @@ void TestDirModel::openPathAbsouluteAndRelative()
 
     // using trash:///
     ret = m_dirModel_01->openPath(LocationUrl::TrashRootURL);
-    QTest::qWait(TIME_TO_REFRESH_DIR);
+    WAIT_MODEL_IDLE(m_dirModel_01);
     QCOMPARE(ret,                        true);
     QCOMPARE(m_currentPath,              LocationUrl::TrashRootURL);
     QCOMPARE(m_receivedErrorSignal,      false);
 
     // using relative "Level1"
     ret = m_dirModel_01->openPath(level1);
-    QTest::qWait(TIME_TO_REFRESH_DIR);
+    WAIT_MODEL_IDLE(m_dirModel_01);
     QCOMPARE(ret,                        true);
     QCOMPARE(m_currentPath,              QString(LocationUrl::TrashRootURL + level1) );
     QCOMPARE(m_receivedErrorSignal,      false);
@@ -1523,49 +1523,49 @@ void TestDirModel::openPathAbsouluteAndRelative()
    //using trash:///Level1/Level2/Level3
    QString deep(LocationUrl::TrashRootURL + level1 + QDir::separator() + level2 + QDir::separator() + level3);
    ret = m_dirModel_01->openPath(deep);
-   QTest::qWait(TIME_TO_REFRESH_DIR);
+   WAIT_MODEL_IDLE(m_dirModel_01);
    QCOMPARE(ret,                        true);
    QCOMPARE(m_receivedErrorSignal,      false);
 
    //using ../ to go up into Level2
    ret = m_dirModel_01->openPath("../");
-   QTest::qWait(TIME_TO_REFRESH_DIR);
+   WAIT_MODEL_IDLE(m_dirModel_01);
    QCOMPARE(ret,                        true);
    QCOMPARE(m_receivedErrorSignal,      false);
 
    //using .. to go up into Level1
    ret = m_dirModel_01->openPath("..");
-   QTest::qWait(TIME_TO_REFRESH_DIR);
+   WAIT_MODEL_IDLE(m_dirModel_01);
    QCOMPARE(ret,                        true);
    QCOMPARE(m_receivedErrorSignal,      false);
 
    //back to trash:///
    ret = m_dirModel_01->openPath("..");
-   QTest::qWait(TIME_TO_REFRESH_DIR);
+   WAIT_MODEL_IDLE(m_dirModel_01);
    QCOMPARE(ret,                        true);   
    QCOMPARE(m_currentPath,              LocationUrl::TrashRootURL);
    QCOMPARE(m_receivedErrorSignal,      false);
 
    //now it must fail
    ret = m_dirModel_01->openPath("..");
-   QTest::qWait(TIME_TO_REFRESH_DIR);
+   WAIT_MODEL_IDLE(m_dirModel_01);
    QCOMPARE(ret,                        false);
    QCOMPARE(m_receivedErrorSignal,      false);
 
    ret = m_dirModel_01->openPath("file:///");
-   QTest::qWait(TIME_TO_REFRESH_DIR);
+   WAIT_MODEL_IDLE(m_dirModel_01);
    QCOMPARE(ret,                        true);
    QCOMPARE(m_currentPath,              QDir::rootPath());
    QCOMPARE(m_receivedErrorSignal,      false);
 
    ret = m_dirModel_01->openPath("file://");
-   QTest::qWait(TIME_TO_REFRESH_DIR);
+   WAIT_MODEL_IDLE(m_dirModel_01);
    QCOMPARE(ret,                        true);
    QCOMPARE(m_currentPath,              QDir::rootPath());
    QCOMPARE(m_receivedErrorSignal,      false);
 
    ret = m_dirModel_01->openPath("file:/");
-   QTest::qWait(TIME_TO_REFRESH_DIR);
+   WAIT_MODEL_IDLE(m_dirModel_01);
    QCOMPARE(ret,                        true);
    QCOMPARE(m_currentPath,              QDir::rootPath());
    QCOMPARE(m_receivedErrorSignal,      false);
@@ -1585,7 +1585,7 @@ void TestDirModel::existsDirAnCanReadDir()
 
     m_currentPath.clear();
     m_dirModel_01->goHome();
-    QTest::qWait(TIME_TO_REFRESH_DIR);
+    WAIT_MODEL_IDLE(m_dirModel_01);
 
     //test absoulute path
     QCOMPARE(m_dirModel_01->existsDir(QDir::tempPath()),  true);
@@ -1598,7 +1598,7 @@ void TestDirModel::existsDirAnCanReadDir()
 
     //relative exists
     m_dirModel_01->setPath(QDir::tempPath());
-    QTest::qWait(TIME_TO_REFRESH_DIR);
+    WAIT_MODEL_IDLE(m_dirModel_01);
     QCOMPARE(m_dirModel_01->existsDir(orig),  true);
     QCOMPARE(m_dirModel_01->canReadDir(orig), true);
 
@@ -1623,7 +1623,7 @@ void TestDirModel::existsFileAndCanReadFile()
     m_deepDir_01  = new DeepDir(orig, 1);
 
     m_dirModel_01->setPath(m_deepDir_01->path());
-    QTest::qWait(TIME_TO_REFRESH_DIR);
+    WAIT_MODEL_IDLE(m_dirModel_01);
 
     QString fileName("myFile.txt");
     QCOMPARE(m_dirModel_01->rowCount(),   1) ;
@@ -1634,7 +1634,7 @@ void TestDirModel::existsFileAndCanReadFile()
     temp.addSubDirLevel(orig);
     temp.create(fileName,1);
     m_dirModel_01->refresh();
-    QTest::qWait(TIME_TO_REFRESH_DIR);
+    WAIT_MODEL_IDLE(m_dirModel_01);
     QCOMPARE(m_dirModel_01->rowCount(),   2) ;
 
     // it has a counter in the name like "myFile.txt_00
@@ -1679,7 +1679,7 @@ void TestDirModel::pathProperties()
     temp.create(1);
 
     m_dirModel_01->setPath(m_deepDir_01->path());
-    QTest::qWait(TIME_TO_REFRESH_DIR);
+    WAIT_MODEL_IDLE(m_dirModel_01);
 
     QCOMPARE(m_dirModel_01->curPathIsWritable(), true);
     bool ok =  QFile::setPermissions(m_deepDir_01->path(),
@@ -1729,13 +1729,13 @@ void TestDirModel::watchExternalChanges()
             this,          SLOT(slotError(QString,QString)));
     m_dirModel_01->setPath(m_deepDir_01->path());
 
-    QTest::qWait(TIME_TO_REFRESH_DIR);
+    WAIT_MODEL_IDLE(m_dirModel_01);
 
     connect(m_dirModel_02, SIGNAL(error(QString,QString)),
             this,          SLOT(slotError(QString,QString)));
     m_dirModel_02->setPath(m_deepDir_01->path());
 
-    QTest::qWait(TIME_TO_REFRESH_DIR);
+    WAIT_MODEL_IDLE(m_dirModel_02);
 
     QCOMPARE(thirdFM.rowCount(),  cut_items);
     QCOMPARE(m_dirModel_01->rowCount(), 1);
@@ -2160,7 +2160,7 @@ void TestDirModel::extFsWatcherNoticeChangesWithSameTimestamp()
     QString   secondPathName = tmp2.createdList().at(0);
 
     m_dirModel_01->setPath(m_deepDir_01->path());
-    QTest::qWait(TIME_TO_REFRESH_DIR);
+    WAIT_MODEL_IDLE(m_dirModel_01);
     //make sure model has 2 files
     QCOMPARE(m_dirModel_01->rowCount(),  2) ;
 
@@ -2237,7 +2237,7 @@ void TestDirModel::modelSingleSelection()
     QString   thirdFile  = tmp3.createdNames().at(0);
 
     m_dirModel_01->setPath(m_deepDir_01->path());
-    QTest::qWait(TIME_TO_REFRESH_DIR);
+    WAIT_MODEL_IDLE(m_dirModel_01);
     QCOMPARE(m_dirModel_01->rowCount(),  3) ;
 
     //relative path = name in the file manager
@@ -2246,11 +2246,9 @@ void TestDirModel::modelSingleSelection()
     QCOMPARE(QFileInfo(secondFile).isAbsolute(), true);
 
     selection->setMode(DirSelection::Multi);
-    QTest::qWait(TIME_TO_REFRESH_DIR);
-    QVERIFY(m_selectionMode != DirSelection::Single);
+    QTRY_COMPARE(m_selectionMode, (int)DirSelection::Multi);
     selection->setMode(DirSelection::Single);
-    QTest::qWait(TIME_TO_REFRESH_DIR);
-    QCOMPARE(m_selectionMode, (int)DirSelection::Single);
+    QTRY_COMPARE(m_selectionMode, (int)DirSelection::Single);
 
     QModelIndex firstIdx  = m_dirModel_01->index(0, DirModel::IsSelectedRole - DirModel::FileNameRole);
     QModelIndex secondIdx = m_dirModel_01->index(1, DirModel::IsSelectedRole - DirModel::FileNameRole);
@@ -2337,12 +2335,11 @@ void TestDirModel::modelMultiSelection()
     tmpFiles.create(createdFiles);
 
     m_dirModel_01->setPath(m_deepDir_01->path());
-    QTest::qWait(TIME_TO_REFRESH_DIR);
+    WAIT_MODEL_IDLE(m_dirModel_01);
     QCOMPARE(m_dirModel_01->rowCount(),  createdFiles) ;
 
     selection->setMode(DirSelection::Multi);
-    QTest::qWait(TIME_TO_REFRESH_DIR);
-    QCOMPARE(selection->mode(), DirSelection::Multi);
+    QTRY_COMPARE(selection->mode(), DirSelection::Multi);
 
     QStringList createdNames   = tmpFiles.createdNames();
     QList<int> handledIndexes;
@@ -2394,7 +2391,7 @@ void TestDirModel::modelSelectionItemsRange()
     tmpFiles.create(createdFiles);
 
     m_dirModel_01->setPath(m_deepDir_01->path());
-    QTest::qWait(TIME_TO_REFRESH_DIR);
+    WAIT_MODEL_IDLE(m_dirModel_01);
     QCOMPARE(m_dirModel_01->rowCount(),  createdFiles);
 
     DirSelection  *selection = m_dirModel_01->selectionObject();
@@ -2665,7 +2662,7 @@ void TestDirModel::moveOneFileToTrashAndRestore()
     tempfiles.create(createdFiles);
 
     m_dirModel_01->setPath(m_deepDir_01->path());
-    QTest::qWait(TIME_TO_REFRESH_DIR);
+    WAIT_MODEL_IDLE(m_dirModel_01);
     QCOMPARE(m_dirModel_01->rowCount(), createdFiles);
 
     QString tempTrash("tempTrashDir");
@@ -2679,7 +2676,7 @@ void TestDirModel::moveOneFileToTrashAndRestore()
 
     //use another DirModel instance and point it to Trash
     m_dirModel_02->goTrash();
-    QTest::qWait(TIME_TO_REFRESH_DIR);
+    WAIT_MODEL_IDLE(m_dirModel_02);
     QCOMPARE(m_dirModel_02->rowCount(), 1);
 
     // now restore from Trash
@@ -2692,7 +2689,7 @@ void TestDirModel::moveOneFileToTrashAndRestore()
     {
         qWarning("using refresh() external File System Watcher did not get it right");
         m_dirModel_01->refresh();
-        QTest::qWait(TIME_TO_REFRESH_DIR);
+        WAIT_MODEL_IDLE(m_dirModel_01);
     }
     QCOMPARE(m_dirModel_01->rowCount(), createdFiles);
 }
@@ -2722,7 +2719,7 @@ void TestDirModel::restoreTrashWithMultipleSources()
         files.create(name, 1);
         DirModel model;
         model.setPath(dirs[counter]->path());
-        QTest::qWait(TIME_TO_REFRESH_DIR);
+        WAIT_MODEL_IDLE(&model);
         QCOMPARE(model.rowCount(), 1);
         model.selectionObject()->selectAll();
         model.moveSelectionToTrash();
@@ -2734,7 +2731,7 @@ void TestDirModel::restoreTrashWithMultipleSources()
     connect(m_dirModel_02, SIGNAL(error(QString,QString)),
             this,          SLOT(slotError(QString,QString)));
     m_dirModel_02->goTrash();
-    QTest::qWait(TIME_TO_REFRESH_DIR);
+    WAIT_MODEL_IDLE(m_dirModel_02);
     QCOMPARE(m_dirModel_02->rowCount(), dirsCounter);
     m_dirModel_02->restoreTrash();
     QTest::qWait(TIME_TO_REFRESH_DIR);
@@ -2742,12 +2739,12 @@ void TestDirModel::restoreTrashWithMultipleSources()
 
     //now look into info directories from trash, check if it is empty
     m_dirModel_02->setPath(m_deepDir_02->path());
-    QTest::qWait(TIME_TO_REFRESH_DIR);
+    WAIT_MODEL_IDLE(m_dirModel_02);
     QCOMPARE(m_dirModel_02->rowCount(), 1);
     QCOMPARE(m_dirModel_02->openPath("Trash"),    true);
-    QTest::qWait(TIME_TO_REFRESH_DIR);
+    WAIT_MODEL_IDLE(m_dirModel_02);
     QCOMPARE(m_dirModel_02->openPath("info"),    true);
-    QTest::qWait(TIME_TO_REFRESH_DIR);
+    WAIT_MODEL_IDLE(m_dirModel_02);
     QCOMPARE(m_dirModel_02->rowCount(),  0);
 
     //test it items were moved back to their sources
@@ -2755,7 +2752,7 @@ void TestDirModel::restoreTrashWithMultipleSources()
     {
         DirModel model;
         model.setPath(dirs[counter]->path());
-        QTest::qWait(TIME_TO_REFRESH_DIR);
+        WAIT_MODEL_IDLE(&model);
         QCOMPARE(model.rowCount(), 1);
     }
 
@@ -2787,7 +2784,7 @@ void TestDirModel::emptyTrash()
         files.create(name, 1);
         DirModel model;
         model.setPath(dirs[counter]->path());
-        QTest::qWait(TIME_TO_REFRESH_DIR);
+        WAIT_MODEL_IDLE(&model);
         QCOMPARE(model.rowCount(), 1);
         model.selectionObject()->selectAll();
         model.moveSelectionToTrash();
@@ -2799,7 +2796,7 @@ void TestDirModel::emptyTrash()
     connect(m_dirModel_02, SIGNAL(error(QString,QString)),
             this,          SLOT(slotError(QString,QString)));
     m_dirModel_02->goTrash();
-    QTest::qWait(TIME_TO_REFRESH_DIR);
+    WAIT_MODEL_IDLE(m_dirModel_02);
     QCOMPARE(m_dirModel_02->rowCount(), dirsCounter);
     m_dirModel_02->emptyTrash();
     QTest::qWait(TIME_TO_REFRESH_DIR);
@@ -2807,12 +2804,12 @@ void TestDirModel::emptyTrash()
 
     //now look into info directories from trash, check if it is empty
     m_dirModel_02->setPath(m_deepDir_02->path());
-    QTest::qWait(TIME_TO_REFRESH_DIR);
+    WAIT_MODEL_IDLE(m_dirModel_02);
     QCOMPARE(m_dirModel_02->rowCount(), 1);
     QCOMPARE(m_dirModel_02->openPath("Trash"),    true);
-    QTest::qWait(TIME_TO_REFRESH_DIR);
+    WAIT_MODEL_IDLE(m_dirModel_02);
     QCOMPARE(m_dirModel_02->openPath("info"),    true);
-    QTest::qWait(TIME_TO_REFRESH_DIR);
+    WAIT_MODEL_IDLE(m_dirModel_02);
     QCOMPARE(m_dirModel_02->rowCount(),  0);
 
     //test if original items folder is still empty
@@ -2820,7 +2817,7 @@ void TestDirModel::emptyTrash()
     {
         DirModel model;
         model.setPath(dirs[counter]->path());
-        QTest::qWait(TIME_TO_REFRESH_DIR);
+        WAIT_MODEL_IDLE(&model);
         QCOMPARE(model.rowCount(), 0);
     }
 
@@ -2834,7 +2831,7 @@ void TestDirModel::diskCdIntoPathAbsolute()
     QString dirName("diskCdIntoPathAbsolute");
     m_deepDir_01 = new DeepDir(dirName,0);
     m_dirModel_01->setPath(m_deepDir_01->path());
-    QTest::qWait(TIME_TO_REFRESH_DIR);
+    WAIT_MODEL_IDLE(m_dirModel_01);
     bool ret = m_dirModel_01->cdIntoPath("/IT_MUST_NOT_EXIST/____IT_MUST_NOT_EXIST__");
     QCOMPARE(ret,  false);
     ret = m_dirModel_01->cdIntoPath(QDir::homePath());
@@ -2847,17 +2844,17 @@ void TestDirModel::diskCdIntoPathRelative()
     QString dirName("diskCdIntoPathRelative");
     m_deepDir_01 = new DeepDir(dirName,1);
     m_dirModel_01->setPath(m_deepDir_01->path());
-    QTest::qWait(TIME_TO_REFRESH_DIR);
+    WAIT_MODEL_IDLE(m_dirModel_01);
 
     QModelIndex firstIdx  = m_dirModel_01->index(0, 0);
     QString subdir = m_dirModel_01->data(firstIdx).toString();
     QString fullSubdir = m_deepDir_01->path() + QDir::separator() + subdir;
     bool ret = m_dirModel_01->cdIntoPath(subdir);
-    QTest::qWait(TIME_TO_REFRESH_DIR);
+    WAIT_MODEL_IDLE(m_dirModel_01);
     QCOMPARE(ret,  true);
     QCOMPARE(m_dirModel_01->path(),  fullSubdir);
     ret = m_dirModel_01->cdIntoPath("..");
-    QTest::qWait(TIME_TO_REFRESH_DIR);
+    WAIT_MODEL_IDLE(m_dirModel_01);
     QCOMPARE(ret,  true);
     QCOMPARE(m_dirModel_01->path(),  m_deepDir_01->path());
 }
@@ -2869,7 +2866,7 @@ void TestDirModel::trashCdIntoPathAbsolute()
     QString orig("trashCdIntoPathAbsolute");
     m_deepDir_01  = new DeepDir(orig, 1);
     m_dirModel_01->setPath(m_deepDir_01->path());
-    QTest::qWait(TIME_TO_REFRESH_DIR);
+    WAIT_MODEL_IDLE(m_dirModel_01);
     QCOMPARE(m_dirModel_01->rowCount() , 1);
 
     QString tempTrash("tempTrashDir");
@@ -2887,7 +2884,7 @@ void TestDirModel::trashCdIntoPathAbsolute()
 
 
     bool ret = m_dirModel_01->cdIntoPath(subdirInTrash);
-    QTest::qWait(TIME_TO_REFRESH_DIR);
+    WAIT_MODEL_IDLE(m_dirModel_01);
     QCOMPARE(ret, true);
     QCOMPARE(m_dirModel_01->path(),  subdirInTrash);
 }
@@ -2898,7 +2895,7 @@ void TestDirModel::trashCdIntoPathRelative()
     QString orig("trashCdIntoPathRelative");
     m_deepDir_01  = new DeepDir(orig, 1);
     m_dirModel_01->setPath(m_deepDir_01->path());
-    QTest::qWait(TIME_TO_REFRESH_DIR);
+    WAIT_MODEL_IDLE(m_dirModel_01);
     QCOMPARE(m_dirModel_01->rowCount() , 1);
 
     QString tempTrash("tempTrashDir");
@@ -2915,13 +2912,13 @@ void TestDirModel::trashCdIntoPathRelative()
     QTest::qWait(TIME_TO_REFRESH_DIR);
 
     bool ret = m_dirModel_01->cdIntoPath(LocationUrl::TrashRootURL);
-    QTest::qWait(TIME_TO_REFRESH_DIR);
+    WAIT_MODEL_IDLE(m_dirModel_01);
     QCOMPARE(ret, true);
     QCOMPARE(m_dirModel_01->path(),  LocationUrl::TrashRootURL);
 
     //cd relative
     ret = m_dirModel_01->cdIntoPath(subdir);
-    QTest::qWait(TIME_TO_REFRESH_DIR);
+    WAIT_MODEL_IDLE(m_dirModel_01);
     QCOMPARE(ret, true);
     QCOMPARE(m_dirModel_01->path(),  subdirInTrash);
 }
@@ -3029,7 +3026,7 @@ void TestDirModel::smbExistsDir()
     QCOMPARE(QFileInfo(folder.diskPathname).exists(), true);
     //set file mananer to browse the temp share
     m_dirModel_01->setPath(tmpShare.url);
-    QTest::qWait(TIME_TO_REFRESH_DIR);
+    WAIT_MODEL_IDLE(m_dirModel_01);
     QCOMPARE(m_dirModel_01->rowCount() , 2); //temp shares are created with a file in it
     // check if the folder exists using relative name only
     QCOMPARE(m_dirModel_01->existsDir(folderName), true);
@@ -3066,7 +3063,7 @@ void TestDirModel::smbCanReadDir()
     QCOMPARE(QFileInfo(folder.diskPathname).exists(), true);
     //set file mananer to browse the temp share
     m_dirModel_01->setPath(tmpShare.url);
-    QTest::qWait(TIME_TO_REFRESH_DIR);
+    WAIT_MODEL_IDLE(m_dirModel_01);
     QCOMPARE(m_dirModel_01->rowCount() , 2); //temp shares are created with a file in it
     QFile::Permissions folderOriginalPermissions = QFileInfo(folder.diskPathname).permissions();
     //first negative tests
@@ -3115,7 +3112,7 @@ void TestDirModel::smbExistsFile()
     QCOMPARE(QFileInfo(file.diskPathname).exists(), false);
     //set file mananer to browse the temp share
     m_dirModel_01->setPath(tmpShare.url);
-    QTest::qWait(TIME_TO_REFRESH_DIR);
+    WAIT_MODEL_IDLE(m_dirModel_01);
     QCOMPARE(m_dirModel_01->rowCount() , 1); //temp shares are created with a file in it
     //negative tests, file does not exist
     //using relative path
@@ -3124,14 +3121,14 @@ void TestDirModel::smbExistsFile()
     QCOMPARE(m_dirModel_01->existsFile(file.smbUrl), false);
     //positive tests, file exists
     m_dirModel_01->goHome();
-    QTest::qWait(TIME_TO_REFRESH_DIR);
+    WAIT_MODEL_IDLE(m_dirModel_01);
     //now create the file
     QFile f(file.diskPathname);
     QCOMPARE(f.open(QFile::WriteOnly),  true);
     f.close();
     //set file mananer to browse the temp share
     m_dirModel_01->setPath(tmpShare.url);
-    QTest::qWait(TIME_TO_REFRESH_DIR);
+    WAIT_MODEL_IDLE(m_dirModel_01);
     QCOMPARE(m_dirModel_01->rowCount() , 2); //temp shares are created with a file in it
     //using relative path
     QCOMPARE(m_dirModel_01->existsFile(fileName), true);
@@ -3162,7 +3159,7 @@ void TestDirModel::smbCanReadFile()
     QCOMPARE(QFileInfo(file.diskPathname).exists(), true);
     //set file mananer to browse the temp share
     m_dirModel_01->setPath(tmpShare.url);
-    QTest::qWait(TIME_TO_REFRESH_DIR);
+    WAIT_MODEL_IDLE(m_dirModel_01);
     QCOMPARE(m_dirModel_01->rowCount() , 2); //temp shares are created with a file in it
     QFile::Permissions fileOriginalPermissions = QFileInfo(file.diskPathname).permissions();   
     //first negative tests    
@@ -3211,7 +3208,7 @@ void TestDirModel::smbMkdir()
     QCOMPARE(tmpShare.status, true);
     //set file mananer to browse the temp share
     m_dirModel_01->setPath(tmpShare.url);
-    QTest::qWait(TIME_TO_REFRESH_DIR);
+    WAIT_MODEL_IDLE(m_dirModel_01);
     QCOMPARE(m_dirModel_01->rowCount() , 1);
 
     QString folder1Str("folder1");
@@ -3265,7 +3262,7 @@ void TestDirModel::smbMakeBackupNameForCurrentItem()
     QCOMPARE(tmpShare.status, true);
     //set file mananer to browse the temp share
     m_dirModel_01->setPath(tmpShare.url);
-    QTest::qWait(TIME_TO_REFRESH_DIR);
+    WAIT_MODEL_IDLE(m_dirModel_01);
     QCOMPARE(m_dirModel_01->rowCount() , 1);
     //copy existent file in the Samba share, index 0 refers to tmpShare.fileContent.smbUrl
     m_dirModel_01->copyIndex(0);
@@ -3394,7 +3391,7 @@ void TestDirModel::smbCopyFromSmb2LocalDisk()
     m_dirModel_01->copySelection();
     //change directory to the target folder in the local disk
     m_dirModel_01->setPath(targetLocalDisk.path());
-    QTest::qWait(TIME_TO_REFRESH_DIR);
+    WAIT_MODEL_IDLE(m_dirModel_01);
     QCOMPARE(m_dirModel_01->rowCount() , 0); // so far it is empty
     m_dirModel_01->paste();
     QTest::qWait(TIME_TO_REFRESH_REMOTE_DIR);
@@ -3428,7 +3425,7 @@ void TestDirModel::smbCopyFromLocalDisk2Smb()
      * set file mananer to browse the source in the /tmp
      */
     m_dirModel_01->setPath(diskDir.path());
-    QTest::qWait(TIME_TO_REFRESH_DIR);
+    WAIT_MODEL_IDLE(m_dirModel_01);
     QVERIFY(m_dirModel_01->rowCount() != 0);
     DirSelection  *selection = m_dirModel_01->selectionObject();
     QVERIFY(selection != 0);
@@ -3564,7 +3561,7 @@ void TestDirModel::smbCutFromSmb2LocalDisk()
     m_dirModel_01->cutSelection();
     //change directory to the target folder in the local disk
     m_dirModel_01->setPath(diskTarget.path());
-    QTest::qWait(TIME_TO_REFRESH_DIR);
+    WAIT_MODEL_IDLE(m_dirModel_01);
     QCOMPARE(m_dirModel_01->rowCount() , 0); // so far it is empty
     //paste
     m_dirModel_01->paste();
@@ -3602,7 +3599,7 @@ void TestDirModel::smbCutFromLocalDisk2Smb()
      * set file mananer to browse the source directory in the local disk
      */
     m_dirModel_01->setPath(sdir.path());
-    QTest::qWait(TIME_TO_REFRESH_DIR);
+    WAIT_MODEL_IDLE(m_dirModel_01);
     QVERIFY(m_dirModel_01->rowCount() != 0);
     DirSelection  *selection = m_dirModel_01->selectionObject();
     QVERIFY(selection != 0);
@@ -3621,7 +3618,7 @@ void TestDirModel::smbCutFromLocalDisk2Smb()
     QVERIFY(m_dirModel_01->rowCount() != 0); //no longer empty
     //go back to the source local disk make sure it is empty
     m_dirModel_01->setPath(sdir.path());
-    QTest::qWait(TIME_TO_REFRESH_DIR);
+    WAIT_MODEL_IDLE(m_dirModel_01);
     QCOMPARE(m_dirModel_01->rowCount(), 0);
 }
 
