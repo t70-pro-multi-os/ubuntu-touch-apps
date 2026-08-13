@@ -6,4 +6,9 @@ add_subdirectory(placesmodel)
 add_subdirectory(archives)
 
 add_subdirectory(test_placesmodel)
-add_subdirectory(test_folderlistmodel/regression)
+
+if(SAMBA_FOUND)
+    add_subdirectory(test_folderlistmodel/regression)
+else()
+    message(STATUS "folderlistmodel tests disabled: no libsmbclient installed")
+endif()
