@@ -67,7 +67,8 @@ test-amd64:
         - build-amd64
     script:
         - 'clickable build --all --arch $ARCH --accept-review-errors'
-        - 'env CTEST_OUTPUT_ON_FAILURE=1 make -C "build/$ARCH_TRIPLET/app" test'
+        - 'useradd -m tstusr && chown -R tstusr "build/$ARCH_TRIPLET/app"'
+        - 'runuser -u tstusr -- env HOME=/home/tstusr CTEST_OUTPUT_ON_FAILURE=1 make -C "build/$ARCH_TRIPLET/app" test'
 
 publish:
     stage: publish
