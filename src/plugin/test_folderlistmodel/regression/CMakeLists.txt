@@ -1,106 +1,18 @@
+include(../../folderlistmodel/folderlistmodel.cmake)
+
 add_executable(tst_folderlistmodel
     tst_folderlistmodel.cpp
     tempfiles.cpp
     ../../folderlistmodel/smb/qsambaclient/test/testqsambasuite.cpp
-
-    ../../folderlistmodel/clipboard.cpp
-    ../../folderlistmodel/clipboard.h
-    ../../folderlistmodel/diritemabstractlistmodel.h
-    ../../folderlistmodel/diriteminfo.cpp
-    ../../folderlistmodel/diriteminfo.h
-    ../../folderlistmodel/dirmodel.cpp
-    ../../folderlistmodel/dirmodel.h
-    ../../folderlistmodel/dirselection.cpp
-    ../../folderlistmodel/dirselection.h
-    ../../folderlistmodel/externalfswatcher.cpp
-    ../../folderlistmodel/externalfswatcher.h
-    ../../folderlistmodel/filecompare.cpp
-    ../../folderlistmodel/filecompare.h
-    ../../folderlistmodel/filesystemaction.cpp
-    ../../folderlistmodel/filesystemaction.h
-    ../../folderlistmodel/fmutil.cpp
-    ../../folderlistmodel/fmutil.h
-    ../../folderlistmodel/imageprovider.cpp
-    ../../folderlistmodel/imageprovider.h
-    ../../folderlistmodel/iorequest.cpp
-    ../../folderlistmodel/iorequest.h
-    ../../folderlistmodel/iorequestworker.cpp
-    ../../folderlistmodel/iorequestworker.h
-    ../../folderlistmodel/ioworkerthread.cpp
-    ../../folderlistmodel/ioworkerthread.h
-    ../../folderlistmodel/networklistworker.cpp
-    ../../folderlistmodel/networklistworker.h
-    ../../folderlistmodel/location.cpp
-    ../../folderlistmodel/location.h
-    ../../folderlistmodel/locationsfactory.cpp
-    ../../folderlistmodel/locationsfactory.h
-    ../../folderlistmodel/locationurl.cpp
-    ../../folderlistmodel/locationurl.h
-    ../../folderlistmodel/networklocation.cpp
-    ../../folderlistmodel/networklocation.h
-    ../../folderlistmodel/locationitemdir.cpp
-    ../../folderlistmodel/locationitemdir.h
-    ../../folderlistmodel/locationitemdiriterator.cpp
-    ../../folderlistmodel/locationitemdiriterator.h
-    ../../folderlistmodel/locationitemfile.cpp
-    ../../folderlistmodel/locationitemfile.h
-    ../../folderlistmodel/cleanurl.cpp
-    ../../folderlistmodel/cleanurl.h
-    ../../folderlistmodel/urliteminfo.cpp
-    ../../folderlistmodel/urliteminfo.h
-    ../../folderlistmodel/disk/disklocation.cpp
-    ../../folderlistmodel/disk/disklocation.h
-    ../../folderlistmodel/disk/disklocationitemdiriterator.cpp
-    ../../folderlistmodel/disk/disklocationitemdiriterator.h
-    ../../folderlistmodel/disk/disklocationitemfile.cpp
-    ../../folderlistmodel/disk/disklocationitemfile.h
-    ../../folderlistmodel/disk/disklocationitemdir.cpp
-    ../../folderlistmodel/disk/disklocationitemdir.h
-    ../../folderlistmodel/trash/qtrashdir.cpp
-    ../../folderlistmodel/trash/qtrashdir.h
-    ../../folderlistmodel/trash/qtrashutilinfo.cpp
-    ../../folderlistmodel/trash/qtrashutilinfo.h
-    ../../folderlistmodel/trash/trashiteminfo.cpp
-    ../../folderlistmodel/trash/trashiteminfo.h
-    ../../folderlistmodel/trash/trashlocation.cpp
-    ../../folderlistmodel/trash/trashlocation.h
-    ../../folderlistmodel/smb/qsambaclient/src/smbutil.cpp
-    ../../folderlistmodel/smb/qsambaclient/src/smbutil.h
-    ../../folderlistmodel/smb/qsambaclient/src/smbiteminfo.cpp
-    ../../folderlistmodel/smb/qsambaclient/src/smbiteminfo.h
-    ../../folderlistmodel/smb/qsambaclient/src/smblocationdiriterator.cpp
-    ../../folderlistmodel/smb/qsambaclient/src/smblocationdiriterator.h
-    ../../folderlistmodel/smb/qsambaclient/src/smblocationitemfile.cpp
-    ../../folderlistmodel/smb/qsambaclient/src/smblocationitemfile.h
-    ../../folderlistmodel/smb/qsambaclient/src/smblocationitemdir.cpp
-    ../../folderlistmodel/smb/qsambaclient/src/smblocationitemdir.h
-    ../../folderlistmodel/smb/qsambaclient/src/smbobject.cpp
-    ../../folderlistmodel/smb/qsambaclient/src/smbobject.h
-    ../../folderlistmodel/smb/smblocation.h
-    ../../folderlistmodel/smb/smblocation.cpp
-    ../../folderlistmodel/smb/smblocationauthentication.cpp
-    ../../folderlistmodel/smb/smblocationauthentication.h
-    ../../folderlistmodel/smb/qsambaclient/src/smbplaces.cpp
-    ../../folderlistmodel/smb/qsambaclient/src/smbplaces.h
-    ../../folderlistmodel/smb/qsambaclient/src/smbusershare.cpp
-    ../../folderlistmodel/smb/qsambaclient/src/smbusershare.h
-    ../../folderlistmodel/net/netauthenticationdata.cpp
-    ../../folderlistmodel/net/netauthenticationdata.h
-    ../../folderlistmodel/net/netutil.cpp
-    ../../folderlistmodel/net/netutil.h)
+    ${folderlistmodel_SRCS}
+)
 
 target_compile_definitions(tst_folderlistmodel PRIVATE REGRESSION_TEST_FOLDERLISTMODEL)
 
 target_include_directories(tst_folderlistmodel PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}
-    ../../folderlistmodel
-    ../../folderlistmodel/disk
-    ../../folderlistmodel/trash
-    ../../folderlistmodel/net
-    ../../folderlistmodel/smb
-    ../../folderlistmodel/smb/qsambaclient/src
+    ${folderlistmodel_INCLUDE_DIRS}
     ../../folderlistmodel/smb/qsambaclient/test
-    ${SAMBA_INCLUDE_DIRS}
 )
 
 target_link_libraries(tst_folderlistmodel

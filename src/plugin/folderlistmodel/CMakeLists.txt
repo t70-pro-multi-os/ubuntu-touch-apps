@@ -1,107 +1,14 @@
-include_directories(
-    ${CMAKE_CURRENT_SOURCE_DIR}
-    disk
-    trash   
-    net
-    smb 
-    smb/qsambaclient/src
-)
+include(folderlistmodel.cmake)
 
 set(PLUGIN_DIR Lomiri/FileManager/folderlistmodel)
 
-set(folderlistmodel_SRCS
-    clipboard.cpp
-    clipboard.h
-    diritemabstractlistmodel.h
-    diriteminfo.cpp
-    diriteminfo.h
-    dirmodel.cpp
-    dirmodel.h
-    dirselection.cpp
-    dirselection.h
-    externalfswatcher.cpp
-    externalfswatcher.h
-    filecompare.cpp
-    filecompare.h
-    filesystemaction.cpp
-    filesystemaction.h
-    fmutil.cpp
-    fmutil.h
-    imageprovider.cpp
-    imageprovider.h
-    iorequest.cpp
-    iorequest.h
-    iorequestworker.cpp
-    iorequestworker.h
-    ioworkerthread.cpp
-    ioworkerthread.h
-    networklistworker.cpp
-    networklistworker.h
-    plugin.cpp
-    plugin.h
-    location.cpp
-    location.h
-    locationsfactory.cpp
-    locationsfactory.h
-    locationurl.cpp
-    locationurl.h
-    networklocation.cpp
-    networklocation.h
-    locationitemdir.cpp
-    locationitemdir.h
-    locationitemdiriterator.cpp
-    locationitemdiriterator.h
-    locationitemfile.cpp
-    locationitemfile.h  
-    cleanurl.cpp
-    cleanurl.h
-    urliteminfo.cpp
-    urliteminfo.h
-    disk/disklocation.cpp
-    disk/disklocation.h
-    disk/disklocationitemdiriterator.cpp
-    disk/disklocationitemdiriterator.h
-    disk/disklocationitemfile.cpp
-    disk/disklocationitemfile.h
-    disk/disklocationitemdir.cpp
-    disk/disklocationitemdir.h
-    trash/qtrashdir.cpp
-    trash/qtrashdir.h   
-    trash/qtrashutilinfo.cpp
-    trash/qtrashutilinfo.h
-    trash/trashiteminfo.cpp
-    trash/trashiteminfo.h
-    trash/trashlocation.cpp
-    trash/trashlocation.h 
-    smb/qsambaclient/src/smbutil.cpp
-    smb/qsambaclient/src/smbutil.h
-    smb/qsambaclient/src/smbiteminfo.cpp
-    smb/qsambaclient/src/smbiteminfo.h
-    smb/qsambaclient/src/smblocationdiriterator.cpp
-    smb/qsambaclient/src/smblocationdiriterator.h
-    smb/qsambaclient/src/smblocationitemfile.cpp
-    smb/qsambaclient/src/smblocationitemfile.h
-    smb/qsambaclient/src/smblocationitemdir.cpp
-    smb/qsambaclient/src/smblocationitemdir.h
-    smb/qsambaclient/src/smbobject.cpp
-    smb/qsambaclient/src/smbobject.h
-    smb/smblocation.h
-    smb/smblocation.cpp
-    smb/smblocationauthentication.cpp
-    smb/smblocationauthentication.h
-    smb/qsambaclient/src/smbplaces.cpp
-    smb/qsambaclient/src/smbplaces.h
-    smb/qsambaclient/src/smbusershare.cpp
-    smb/qsambaclient/src/smbusershare.h
-    net/netauthenticationdata.cpp
-    net/netauthenticationdata.h  
-    net/netutil.cpp
-    net/netutil.h
-)
-
 add_library(folderlistmodel MODULE
     ${folderlistmodel_SRCS}
+    plugin.cpp
+    plugin.h
 )
+
+target_include_directories(folderlistmodel PRIVATE ${folderlistmodel_INCLUDE_DIRS})
 
 target_link_libraries(folderlistmodel
     Qt${QT_MAJOR_VERSION}::Gui
@@ -110,7 +17,6 @@ target_link_libraries(folderlistmodel
     Qt${QT_MAJOR_VERSION}::Widgets
 )
 
-target_include_directories(folderlistmodel PUBLIC ${SAMBA_INCLUDE_DIRS})
 target_link_libraries(folderlistmodel ${SAMBA_LIBRARIES})
 
 # Copy the plugin, the qmldir file and other assets to the build dir for running in QtCreator

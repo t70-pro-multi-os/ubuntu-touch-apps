@@ -13,7 +13,7 @@ find_package(Gettext REQUIRED)
 
 find_package(PkgConfig)
 
-find_package(Qt${QT_MAJOR_VERSION} COMPONENTS Core Gui Qml Quick Widgets Test)
+find_package(Qt${QT_MAJOR_VERSION} COMPONENTS Core Gui Network Qml Quick Widgets Test)
 set_package_properties(Qt${QT_MAJOR_VERSION}
     PROPERTIES
     TYPE REQUIRED
