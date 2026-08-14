@@ -171,6 +171,28 @@ QString QTrashDir::getMountPoint(const QString &fileOrDir) const
     return ret;
 }
 
+bool QTrashDir::isFsBoundary(const QString &mountPoint) const
+{
+    if (mountPoint == QDir::rootPath()) {
+        return true;
+    }
+
+    QFileInfo finfo(mountPoint);
+    if (!finfo.exists()) {
+        return false;
+    }
+
+    struct statvfs mountPointVfs;
+    struct statvfs parentVfs;
+
+    if (::statvfs(QFile::encodeName(finfo.canonicalFilePath()).constData(), &mountPointVfs) != 0 ||
+            ::statvfs(QFile::encodeName(finfo.canonicalPath()).constData(), &parentVfs) != 0) {
+        return false;
+    }
+
+    return mountPointVfs.f_fsid != parentVfs.f_fsid;
+}
+
 /*!
  * \brief QTrashDir::mountedPoints()
  * \return a list of mounted directories from /etc/mtab
@@ -192,7 +214,8 @@ QStringList QTrashDir::mountedPoints() const
                 if (items.first() != (QLatin1String("proc")) && items.first() != (QLatin1String("sysfs")) &&
                         items.first() != (QLatin1String("none")) && items.first() != (QLatin1String("udev")) &&
                         items.first() != (QLatin1String("devpts")) && items.first() != (QLatin1String("tmpfs")) &&
-                        items.first() != (QLatin1String("systemd"))) {
+                        items.first() != (QLatin1String("systemd")) &&
+                        isFsBoundary(items.at(1))) {
 
                     mountPoints.append(items.at(1));
                 }
@@ -295,7 +318,10 @@ QString QTrashDir::suitableTrash(const QString &fullPathName) const
         //first case file/dir is under other directory than Home
         if (!fi.canonicalPath().startsWith(QDir::homePath())) {
             QString topDir = getMountPoint(fi.canonicalFilePath());
-            trashDir  = getSuitableTopTrashDir(topDir);
+
+            if (mountedPoints().contains(topDir)) {
+                trashDir  = getSuitableTopTrashDir(topDir);
+            }
 
             //check if the file/dir intended to be moved into Trash does belong to Trash Dir itself
             if (!trashDir.isEmpty() && fi.canonicalFilePath().startsWith(trashDir)) {

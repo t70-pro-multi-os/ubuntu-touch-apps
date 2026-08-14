@@ -100,6 +100,7 @@ private:
     bool isMountPointSharedWithStickBit(const QString &mountPoint) const;
     bool checkUserDirPermissions(const QString &dir) const;
     bool createUserDir(const QString &dir) const;
+    bool isFsBoundary(const QString &mountPoint) const;
     QStringList mountedPoints() const;
     QString getMountPoint(const QString &fileOrDir) const;
     QString getSuitableTopTrashDir(const QString &mountPoint) const;

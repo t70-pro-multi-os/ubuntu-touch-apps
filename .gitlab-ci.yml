@@ -16,6 +16,7 @@ default:
 
 stages:
     - build
+    - test
     - publish
 
 variables:
@@ -57,6 +58,17 @@ build-arm64:
 build-amd64:
     <<: *amd64
     extends: .build
+
+test-amd64:
+    <<: *amd64
+    image: "clickable/ci-20.04-amd64"
+    stage: test
+    dependencies:
+        - build-amd64
+    script:
+        - 'clickable build --all --arch $ARCH --accept-review-errors'
+        - 'useradd -m tstusr && chown -R tstusr "build/$ARCH_TRIPLET/app"'
+        - 'runuser -u tstusr -- env HOME=/home/tstusr CTEST_OUTPUT_ON_FAILURE=1 make -C "build/$ARCH_TRIPLET/app" test'
 
 publish:
     stage: publish

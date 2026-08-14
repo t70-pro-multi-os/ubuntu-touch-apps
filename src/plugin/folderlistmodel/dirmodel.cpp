@@ -113,7 +113,11 @@ DirModel::DirModel(QObject *parent)
     , mIsRecursive(false)
     , mImporting(false)
     , mReadsMediaMetadata(false)
+#if defined(REGRESSION_TEST_FOLDERLISTMODEL)
+    , mQmlCompleted(true)
+#else
     , mQmlCompleted(false)
+#endif
     , mShowHiddenFiles(false)
     , mOnlyAllowedPaths(false)
     , mSortBy(SortByName)
