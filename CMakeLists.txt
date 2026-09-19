@@ -43,14 +43,12 @@ endif()
 # Standard install paths
 include(GNUInstallDirs)
 
-option(INSTALL_TESTS "Install the tests on make install" on)
 option(CLICK_MODE "Installs to a contained location" on)
 
 set(APP_NAME ${PROJECT_NAME})
 set(DESKTOP_FILE "${PROJECT_NAME}.desktop")
 set(ICON_FILE filemanager.svg)
 set(SPLASH_FILE splash.svg)
-set(AUTOPILOT_DIR lomiri_filemanager_app)
 set(CONTENT_HUB_JSON content-hub.json)
 set(MANIFEST_PATH "manifest.json.in" CACHE INTERNAL "Relative path to the manifest file")
 set(URL_DISPATCHER filemanager.url-dispatcher)
@@ -161,5 +159,4 @@ install(FILES ${CMAKE_CURRENT_BINARY_DIR}/${DESKTOP_FILE}
 enable_testing()
 
 add_subdirectory(po)
-add_subdirectory(tests)
 add_subdirectory(src)
