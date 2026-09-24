@@ -9,7 +9,6 @@ Build-Depends: cmake,
                qtdeclarative5-dev,
                qt5-default,
                pkg-kde-tools,
-               python3-all,
                libtag1-dev,
                libsmbclient-dev,
 Standards-Version: 3.9.5
@@ -34,16 +33,3 @@ Depends: ${misc:Depends},
 Description: File Manager application
  Lomiri File Manager App is a convergent file manager supporting both mobile
  devices and desktops.
-
-Package: lomiri-filemanager-app-autopilot
-Architecture: all
-Depends: ${misc:Depends},
-         libautopilot-qt (>= 1.4),
-         libqt5test5,
-         lomiri-filemanager-app (>= ${source:Version}),
-         lomiri-ui-toolkit-autopilot,
-         python3-autopilot,
-         python3-fixtures,
-         python3-lxml,
-Description: Autopilot tests for Lomiri File Manager
- This package contains the autopilot tests for Lomiri File Manager
