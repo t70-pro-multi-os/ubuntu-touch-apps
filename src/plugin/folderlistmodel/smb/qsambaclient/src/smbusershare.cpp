@@ -62,8 +62,8 @@ bool SmbUserShare::canCreateShares()
         QStringList paths = path_var.split(QLatin1Char(':'));
         for(int counter = 0; !ret && counter < paths.count(); ++counter)
         {
-            QFileInfo net(paths.at(counter));
-            ret = net.exists() && net.isExecutable();
+            QFileInfo net(paths.at(counter) + QLatin1String("/net"));
+            ret = net.isFile() && net.isExecutable();
         }
     } 
     if (!ret)

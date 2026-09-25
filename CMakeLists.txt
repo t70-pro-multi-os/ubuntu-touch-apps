@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.10)
+cmake_minimum_required(VERSION 3.12)
 project(lomiri-filemanager-app VERSION 1.1.4 LANGUAGES CXX)
 
 set(CMAKE_AUTOMOC ON)
@@ -13,7 +13,7 @@ find_package(Gettext REQUIRED)
 
 find_package(PkgConfig)
 
-find_package(Qt${QT_MAJOR_VERSION} COMPONENTS Core Gui Qml Quick Widgets Test)
+find_package(Qt${QT_MAJOR_VERSION} COMPONENTS Core Gui Network Qml Quick Widgets Test)
 set_package_properties(Qt${QT_MAJOR_VERSION}
     PROPERTIES
     TYPE REQUIRED
