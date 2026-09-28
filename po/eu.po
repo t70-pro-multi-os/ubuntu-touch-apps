@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: ubuntu-filemanager-app\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-06-25 07:41+0000\n"
-"PO-Revision-Date: 2025-12-25 03:38+0000\n"
-"Last-Translator: Joana R <git@joana.click>\n"
+"PO-Revision-Date: 2026-10-02 22:02+0000\n"
+"Last-Translator: aimar orbe <aimar.orbe@ehu.eus>\n"
 "Language-Team: Basque <https://hosted.weblate.org/projects/lomiri/lomiri-"
 "filemanager-app/eu/>\n"
 "Language: eu\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.15.1\n"
+"X-Generator: Weblate 2026.10\n"
 "X-Launchpad-Export-Date: 2017-04-08 06:04+0000\n"
 
 #: lomiri-filemanager-app.desktop.in:7
@@ -30,7 +30,7 @@ msgstr "Fitxategi-kudeatzailea"
 
 #: lomiri-filemanager-app.desktop.in:9
 msgid "folder;manager;explore;disk;filesystem;"
-msgstr "karpeta;kudeatxailea;esploratu;diska;fitxategi-sistema;"
+msgstr "karpeta;kudeatzailea;esploratu;diska;fitxategi-sistema;"
 
 #: src/app/qml/actions/AddBookmark.qml:6
 msgid "Add bookmark"
@@ -183,9 +183,8 @@ msgid "Use password"
 msgstr "Pasahitza gorde"
 
 #: src/app/qml/authentication/FingerprintDialog.qml:124
-#, fuzzy
 msgid "Authentication failed!"
-msgstr "Autentifikazioak huts egin du"
+msgstr "Autentifikazioak huts egin du!"
 
 #: src/app/qml/authentication/FingerprintDialog.qml:135
 msgid "Please retry"
@@ -299,10 +298,9 @@ msgid "Create file"
 msgstr "Sortu fitxategia"
 
 #: src/app/qml/dialogs/CreateItemDialog.qml:36
-#, fuzzy, qt-format
-#| msgid "Create file"
+#, qt-format
 msgid "Created file '%1'"
-msgstr "Sortu fitxategia"
+msgstr "'%1' fitxategia sortu da"
 
 #: src/app/qml/dialogs/CreateItemDialog.qml:48
 #, fuzzy
@@ -310,9 +308,9 @@ msgid "Create Folder"
 msgstr "Sortu karpeta"
 
 #: src/app/qml/dialogs/CreateItemDialog.qml:56
-#, fuzzy, qt-format
+#, qt-format
 msgid "Created folder '%1'"
-msgstr "Sortu karpeta"
+msgstr "'%1' karpeta sortu da"
 
 #: src/app/qml/dialogs/ExtractingDialog.qml:23
 #, qt-format
@@ -404,10 +402,8 @@ msgid "successfully saved: "
 msgstr ""
 
 #: src/app/qml/filemanager.qml:203
-#, fuzzy
-#| msgid "File saved"
 msgid "failed to save: "
-msgstr "Fitxategia gordea"
+msgstr "ezin izan da gorde: "
 
 #: src/app/qml/filemanager.qml:205
 #, fuzzy, qt-format
@@ -442,9 +438,8 @@ msgid "Where:"
 msgstr ""
 
 #: src/app/qml/ui/FileDetailsPopover.qml:127
-#, fuzzy
 msgid "Created:"
-msgstr "Sortu karpeta"
+msgstr "Sortua:"
 
 #: src/app/qml/ui/FileDetailsPopover.qml:141
 msgid "Modified:"
@@ -509,21 +504,19 @@ msgid "Select files (%1 selected)"
 msgstr ""
 
 #: src/app/qml/ui/FolderListPageDefaultHeader.qml:95
-#, fuzzy, qt-format
+#, qt-format
 msgid "%1 item"
 msgid_plural "%1 items"
-msgstr[0] "elementu"
-msgstr[1] "elementu"
+msgstr[0] "elementu %1"
+msgstr[1] "%1 elementu"
 
 #: src/app/qml/ui/FolderListPageDefaultHeader.qml:121
 msgid "Search..."
 msgstr ""
 
 #: src/app/qml/ui/FolderListPageDefaultHeader.qml:195
-#, fuzzy
-#| msgid "Contents:"
 msgid "File Contents"
-msgstr "Edukiak:"
+msgstr "Fitxategi-Edukiak"
 
 #: src/app/qml/ui/FolderListPageDefaultHeader.qml:211
 msgid "Recursive"
@@ -613,9 +606,8 @@ msgid "Date"
 msgstr "Data"
 
 #: src/app/qml/ui/ViewPopover.qml:80
-#, fuzzy
 msgid "Size"
-msgstr "Tamaina:"
+msgstr "Tamaina"
 
 #: src/app/qml/ui/ViewPopover.qml:85
 msgid "Sort Order"
@@ -638,10 +630,8 @@ msgid "Dark"
 msgstr ""
 
 #: src/app/qml/ui/ViewPopover.qml:104
-#, fuzzy
-#| msgid " it needs Authentication"
 msgid "Full access authentication"
-msgstr " autentifikazioa behar du"
+msgstr "Sarbide osoko autentifikazio"
 
 #: src/app/qml/views/FolderDelegateActions.qml:41
 msgid "Folder not accessible"
@@ -658,11 +648,12 @@ msgid "Could not rename"
 msgstr "Ezin izan da izena aldatu"
 
 #: src/app/qml/views/FolderDelegateActions.qml:188
-#, fuzzy
 msgid ""
 "Insufficient permissions, name contains special chars (e.g. '/'), or already "
 "exists"
-msgstr "Ez duzu baimenik edo izena dagoeneko existitzen da?"
+msgstr ""
+"Ez duzu baimenik, izenak karaktere bereziak ditu (adib. '/'), edo izena "
+"dagoeneko existitzen da"
 
 #: src/app/qml/views/FolderListView.qml:87
 msgid "Directories"
@@ -736,7 +727,7 @@ msgstr "Ezin izan da direktorioa sortu"
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:738
 msgid "Could not create link to"
-msgstr "Ezin izan da lotura sortu hona:"
+msgstr "Ezin izan da lotura sortu hona"
 
 #: src/plugin/folderlistmodel/filesystemaction.cpp:746
 msgid "Could not set permissions to dir"
