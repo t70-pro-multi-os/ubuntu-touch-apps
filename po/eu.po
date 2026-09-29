@@ -9,7 +9,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-06-25 07:41+0000\n"
 "PO-Revision-Date: 2026-10-02 22:02+0000\n"
-"Last-Translator: Joana R <git@joana.click>\n"
+"Last-Translator: aimar orbe <aimar.orbe@ehu.eus>\n"
 "Language-Team: Basque <https://hosted.weblate.org/projects/lomiri/lomiri-"
 "filemanager-app/eu/>\n"
 "Language: eu\n"
@@ -30,7 +30,7 @@ msgstr "Fitxategi-kudeatzailea"
 
 #: lomiri-filemanager-app.desktop.in:9
 msgid "folder;manager;explore;disk;filesystem;"
-msgstr "karpeta;kudeatxailea;esploratu;diska;f"
+msgstr "karpeta;kudeatzailea;esploratu;diskoa;fitxategi-sistema;"
 
 #: src/app/qml/actions/AddBookmark.qml:6
 msgid "Add bookmark"
@@ -224,11 +224,11 @@ msgstr "Autentifikazioak huts egin du"
 
 #: src/app/qml/backend/FolderListModel.qml:137 src/app/qml/filemanager.qml:200
 #: src/app/qml/filemanager.qml:203
-#, fuzzy, qt-format
+#, qt-format
 msgid "%1 file"
 msgid_plural "%1 files"
 msgstr[0] "fitxategi %1"
-msgstr[1] "fitxategi %1"
+msgstr[1] "%1 fitxategi"
 
 #: src/app/qml/backend/FolderListModel.qml:148
 #, fuzzy
