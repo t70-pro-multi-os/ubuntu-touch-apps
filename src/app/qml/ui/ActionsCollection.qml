@@ -116,13 +116,13 @@ Item {
             FMActions.GoBack {
                 id: goBackAction
                 shortcut: "Alt+Left"
-                enabled: folderModel.canGoBack
+                enabled: folderModel.canGoBack && pageStack.currentPage === folderPage
                 onTriggered: folderModel.goBack()
             },
             FMActions.GoForward {
                 id: goForwardAction
                 shortcut: "Alt+Right"
-                enabled: folderModel.canGoForward
+                enabled: folderModel.canGoForward && pageStack.currentPage === folderPage
                 onTriggered: folderModel.goForward()
             },
             FMActions.GoUp {
