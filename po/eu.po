@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: ubuntu-filemanager-app\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-06-25 07:41+0000\n"
-"PO-Revision-Date: 2026-10-02 22:02+0000\n"
-"Last-Translator: aimar orbe <aimar.orbe@ehu.eus>\n"
+"PO-Revision-Date: 2026-10-22 02:22+0000\n"
+"Last-Translator: aimar orbe <aimar@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Basque <https://hosted.weblate.org/projects/lomiri/lomiri-"
 "filemanager-app/eu/>\n"
 "Language: eu\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.10\n"
+"X-Generator: Weblate 2026.11.dev0\n"
 "X-Launchpad-Export-Date: 2017-04-08 06:04+0000\n"
 
 #: lomiri-filemanager-app.desktop.in:7
@@ -125,14 +125,12 @@ msgid "Select"
 msgstr "Hautatu"
 
 #: src/app/qml/actions/SelectUnselectAll.qml:6
-#, fuzzy
 msgid "Deselect all"
-msgstr "Hautatu"
+msgstr "Denak desautatu"
 
 #: src/app/qml/actions/SelectUnselectAll.qml:6
-#, fuzzy
 msgid "Select all"
-msgstr "Hautatu"
+msgstr "Dena hautatu"
 
 #: src/app/qml/actions/Settings.qml:6
 msgid "Settings"
@@ -144,7 +142,7 @@ msgstr "Partekatu"
 
 #: src/app/qml/actions/TabsAdd.qml:5
 msgid "Add tab"
-msgstr ""
+msgstr "Fitxa gehitu"
 
 #: src/app/qml/actions/TabsCloseThis.qml:5
 msgid "Close this tab"
@@ -156,11 +154,11 @@ msgstr "Ireki fitxa berrian"
 
 #: src/app/qml/actions/Terminal.qml:5
 msgid "Open Terminal Here"
-msgstr ""
+msgstr "Ireki Terminala hemen"
 
 #: src/app/qml/actions/UnlockFullAccess.qml:6
 msgid "Unlock"
-msgstr ""
+msgstr "Desblokeatu"
 
 #: src/app/qml/authentication/FingerprintDialog.qml:26
 #: src/app/qml/authentication/PasswordDialog.qml:43
@@ -170,17 +168,16 @@ msgstr "Autentifikazioa behar da"
 
 #: src/app/qml/authentication/FingerprintDialog.qml:27
 msgid "Use your fingerprint to access restricted content"
-msgstr ""
+msgstr "Erabili zure hatz-marka eduki mugatuetara sartzeko"
 
 #. TRANSLATORS: "Touch" here is a verb
 #: src/app/qml/authentication/FingerprintDialog.qml:55
 msgid "Touch sensor"
-msgstr ""
+msgstr "Sentsorea ukitu"
 
 #: src/app/qml/authentication/FingerprintDialog.qml:60
-#, fuzzy
 msgid "Use password"
-msgstr "Pasahitza gorde"
+msgstr "Pasahitza erabili"
 
 #: src/app/qml/authentication/FingerprintDialog.qml:124
 msgid "Authentication failed!"
@@ -188,39 +185,35 @@ msgstr "Autentifikazioak huts egin du!"
 
 #: src/app/qml/authentication/FingerprintDialog.qml:135
 msgid "Please retry"
-msgstr ""
+msgstr "Mesedez, saiatu berriro"
 
 #: src/app/qml/authentication/PasswordDialog.qml:35
 msgid "Authentication failed"
 msgstr "Autentifikazioak huts egin du"
 
 #: src/app/qml/authentication/PasswordDialog.qml:45
-#, fuzzy
 msgid "Your passphrase is required to access restricted content"
-msgstr "Pasahitza beharrezkoa da fitxategi guztietara sarbidea izateko"
+msgstr "Zure pasaesaldia beharrezkoa da eduki mugatura sartzeko"
 
 #: src/app/qml/authentication/PasswordDialog.qml:46
-#, fuzzy
 msgid "Your passcode is required to access restricted content"
-msgstr "Pasahitza beharrezkoa da fitxategi guztietara sarbidea izateko"
+msgstr "Zure pasakodea beharrezkoa da eduki mugatura sartzeko"
 
 #: src/app/qml/authentication/PasswordDialog.qml:57
 msgid "passphrase (default is 0000 if unset)"
-msgstr ""
+msgstr "pasaesaldia (ezartzen ez bada, lehenetsia 0000 da)"
 
 #: src/app/qml/authentication/PasswordDialog.qml:57
 msgid "passcode (default is 0000 if unset)"
-msgstr ""
+msgstr "pasakodea (ezartzen ez bada, lehenetsia 0000 da)"
 
 #: src/app/qml/authentication/PasswordDialog.qml:69
-#, fuzzy
 msgid "Authentication failed. Please retry"
-msgstr "Autentifikazioak huts egin du"
+msgstr "Autentifikazioak huts egin du. Mesedez, saiatu berriro"
 
 #: src/app/qml/authentication/PasswordDialog.qml:74
-#, fuzzy
 msgid "Authenticate"
-msgstr "Autentifikazioak huts egin du"
+msgstr "Autentifikatu"
 
 #: src/app/qml/backend/FolderListModel.qml:137 src/app/qml/filemanager.qml:200
 #: src/app/qml/filemanager.qml:203
@@ -231,13 +224,12 @@ msgstr[0] "fitxategi %1"
 msgstr[1] "%1 fitxategi"
 
 #: src/app/qml/backend/FolderListModel.qml:148
-#, fuzzy
 msgid "Folder"
-msgstr "Karpeta berria"
+msgstr "Karpeta"
 
 #: src/app/qml/components/SingleMediaViewer.qml:317
 msgid "An error has occurred attempting to load media"
-msgstr ""
+msgstr "Errorea gertatu da baliabideak kargatzen saiatzean"
 
 #: src/app/qml/components/TextualButtonStyle.qml:48
 #: src/app/qml/components/TextualButtonStyle.qml:56
@@ -265,9 +257,8 @@ msgid "Are you sure you want to permanently delete '%1'?"
 msgstr "Ziur '%1' behin betiko ezabatu nahi duzula?"
 
 #: src/app/qml/dialogs/ConfirmMultipleDeleteDialog.qml:18
-#, fuzzy
 msgid "these files"
-msgstr "Itsatsi fitxategiak"
+msgstr "fitxategi hauek"
 
 #: src/app/qml/dialogs/ConfirmMultipleDeleteDialog.qml:21
 #: src/app/qml/dialogs/ConfirmSingleDeleteDialog.qml:23
@@ -279,19 +270,16 @@ msgid "Enter a new name"
 msgstr "Idatzi izen berria"
 
 #: src/app/qml/dialogs/CreateItemDialog.qml:15
-#, fuzzy
 msgid "Create Item"
-msgstr "Sortu fitxategia"
+msgstr "Elementua sortu"
 
 #: src/app/qml/dialogs/CreateItemDialog.qml:16
-#, fuzzy
 msgid "Enter name for new item"
-msgstr "Idatzi fitxategi berriaren izena"
+msgstr "Idatzi elementu berriaren izena"
 
 #: src/app/qml/dialogs/CreateItemDialog.qml:20
-#, fuzzy
 msgid "Item name"
-msgstr "Aldatu izena"
+msgstr "Elementuaren izena"
 
 #: src/app/qml/dialogs/CreateItemDialog.qml:26
 msgid "Create file"
@@ -303,9 +291,8 @@ msgid "Created file '%1'"
 msgstr "'%1' fitxategia sortu da"
 
 #: src/app/qml/dialogs/CreateItemDialog.qml:48
-#, fuzzy
 msgid "Create Folder"
-msgstr "Sortu karpeta"
+msgstr "Karpeta sortu"
 
 #: src/app/qml/dialogs/CreateItemDialog.qml:56
 #, qt-format
@@ -384,42 +371,41 @@ msgid "Open with another app"
 msgstr "Ireki beste aplikazio batekin"
 
 #: src/app/qml/dialogs/OpenWithDialog.qml:8
-#, fuzzy
 msgid "Open file"
-msgstr "Ireki honekin"
+msgstr "Fitxategia ireki"
 
 #: src/app/qml/dialogs/OpenWithDialog.qml:9
-#, fuzzy
 msgid "What do you want to do with the clicked file?"
-msgstr "Artxiboa hemen erauzi nahi duzu?"
+msgstr "Zer egin nahi duzu hautatutako fitxategiarekin?"
 
 #: src/app/qml/dialogs/OpenWithDialog.qml:22
 msgid "Preview"
-msgstr ""
+msgstr "Aurreikusi"
 
 #: src/app/qml/filemanager.qml:200
 msgid "successfully saved: "
-msgstr ""
+msgstr "ongi gorde da: "
 
 #: src/app/qml/filemanager.qml:203
 msgid "failed to save: "
 msgstr "ezin izan da gorde: "
 
 #: src/app/qml/filemanager.qml:205
-#, fuzzy, qt-format
-#| msgid "Saved to: %1"
+#, qt-format
 msgid "into: %1"
-msgstr "Gordea:%1"
+msgstr "%1(e)n"
 
 #: src/app/qml/filemanager.qml:209
 msgid ""
 "Warning: Content-Hub does not overwrite existing files. The following were "
 "detected:"
 msgstr ""
+"Kontuz: Content-Hub-ek ez ditu existitzen diren fitxategiak gainidazten. "
+"Honako hauek atzeman dira:"
 
 #: src/app/qml/filemanager.qml:219
 msgid "Import Results"
-msgstr ""
+msgstr "Inportazio-emaitzak"
 
 #: src/app/qml/ui/FileDetailsPopover.qml:34
 msgid "Readable"
@@ -435,7 +421,7 @@ msgstr "Exekutagarria"
 
 #: src/app/qml/ui/FileDetailsPopover.qml:100
 msgid "Where:"
-msgstr ""
+msgstr "Non:"
 
 #: src/app/qml/ui/FileDetailsPopover.qml:127
 msgid "Created:"
@@ -455,16 +441,16 @@ msgstr "Baimenak:"
 
 #: src/app/qml/ui/FileDetailsPopover.qml:184
 msgid "Close"
-msgstr ""
+msgstr "Itxi"
 
 #: src/app/qml/ui/FolderListPage.qml:268 src/app/qml/ui/FolderListPage.qml:324
 msgid "Restricted access"
-msgstr ""
+msgstr "Sarbide mugatua"
 
 #: src/app/qml/ui/FolderListPage.qml:272
 msgid ""
 "Authentication is required in order to see all the content of this folder."
-msgstr ""
+msgstr "Autentifikazioa behar da karpeta honetako eduki guztia ikusteko."
 
 #: src/app/qml/ui/FolderListPage.qml:310
 msgid "No files"
@@ -472,11 +458,11 @@ msgstr "Ez dago fitxategirik"
 
 #: src/app/qml/ui/FolderListPage.qml:311
 msgid "This folder is empty."
-msgstr ""
+msgstr "Karpeta hau hutsik dago."
 
 #: src/app/qml/ui/FolderListPage.qml:325
 msgid "Authentication is required in order to see the content of this folder."
-msgstr ""
+msgstr "Autentifikazioa behar da karpeta honen edukia ikusi ahal izateko."
 
 #: src/app/qml/ui/FolderListPage.qml:340
 msgid "File operation error"
@@ -486,22 +472,21 @@ msgstr "Fitxategi-eragiketa errorea"
 #, qt-format
 msgid "%1 item selected"
 msgid_plural "%1 items selected"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Elementu %1 aukeratuta"
+msgstr[1] "%1 elementu aukeratuta"
 
 #: src/app/qml/ui/FolderListPageDefaultHeader.qml:76
 msgid "Search Results"
-msgstr ""
+msgstr "Bilaketaren emaitzak"
 
 #: src/app/qml/ui/FolderListPageDefaultHeader.qml:90
-#, fuzzy
 msgid "Save here"
-msgstr "Gorde"
+msgstr "Hemen gorde"
 
 #: src/app/qml/ui/FolderListPageDefaultHeader.qml:92
 #, qt-format
 msgid "Select files (%1 selected)"
-msgstr ""
+msgstr "Fitxategiak hautatu (%1 hautatuta)"
 
 #: src/app/qml/ui/FolderListPageDefaultHeader.qml:95
 #, qt-format
@@ -512,7 +497,7 @@ msgstr[1] "%1 elementu"
 
 #: src/app/qml/ui/FolderListPageDefaultHeader.qml:121
 msgid "Search..."
-msgstr ""
+msgstr "Bilatu…"
 
 #: src/app/qml/ui/FolderListPageDefaultHeader.qml:195
 msgid "File Contents"
@@ -520,41 +505,39 @@ msgstr "Fitxategi-Edukiak"
 
 #: src/app/qml/ui/FolderListPageDefaultHeader.qml:211
 msgid "Recursive"
-msgstr ""
+msgstr "Errekurtsiboa"
 
 #: src/app/qml/ui/FolderListPageDefaultHeader.qml:212
 msgid "Note: Slow in large directories"
-msgstr ""
+msgstr "Oharra: Direktorio handietan motela"
 
 #: src/app/qml/ui/MediaViewer.qml:70
 msgid "No media"
-msgstr ""
+msgstr "Multimedia-fitxategirik ez"
 
 #: src/app/qml/ui/MediaViewer.qml:76
 msgid "Play"
-msgstr ""
+msgstr "Erreproduzitu"
 
 #: src/app/qml/ui/MediaViewer.qml:76
 msgid "Pause"
-msgstr ""
+msgstr "Eten"
 
 #: src/app/qml/ui/MediaViewer.qml:101
 msgid "Media Info"
-msgstr ""
+msgstr "Multimedia-fitxategiaren informazioa"
 
 #: src/app/qml/ui/MediaViewer.qml:211
 msgid "No media files in current folder"
-msgstr ""
+msgstr "Ez dago multimedia-fitxategirik uneko karpetan"
 
 #: src/app/qml/ui/ViewPopover.qml:24
 msgid "Show Hidden Files"
 msgstr "Erakutsi ezkutuko fitxategiak"
 
 #: src/app/qml/ui/ViewPopover.qml:42
-#, fuzzy
-#| msgid "File operation"
 msgid "Default open action"
-msgstr "Fitxategi-eragiketa"
+msgstr "Lehenetsitako irekitze-ekintza"
 
 #: src/app/qml/ui/ViewPopover.qml:55
 msgid "View As"
@@ -570,28 +553,27 @@ msgstr "Ikonoak"
 
 #: src/app/qml/ui/ViewPopover.qml:62
 msgid "Grid size"
-msgstr ""
+msgstr "Saretaren tamaina"
 
 #: src/app/qml/ui/ViewPopover.qml:65 src/app/qml/ui/ViewPopover.qml:73
 msgid "S"
-msgstr ""
+msgstr "S"
 
 #: src/app/qml/ui/ViewPopover.qml:65 src/app/qml/ui/ViewPopover.qml:73
 msgid "M"
-msgstr ""
+msgstr "M"
 
 #: src/app/qml/ui/ViewPopover.qml:65 src/app/qml/ui/ViewPopover.qml:73
 msgid "L"
-msgstr ""
+msgstr "L"
 
 #: src/app/qml/ui/ViewPopover.qml:65 src/app/qml/ui/ViewPopover.qml:73
 msgid "XL"
-msgstr ""
+msgstr "XL"
 
 #: src/app/qml/ui/ViewPopover.qml:70
-#, fuzzy
 msgid "List size"
-msgstr "Zerrenda"
+msgstr "Tamaina-zerrenda"
 
 #: src/app/qml/ui/ViewPopover.qml:78
 msgid "Sort By"
@@ -615,19 +597,19 @@ msgstr "Ordenatze-norantza"
 
 #: src/app/qml/ui/ViewPopover.qml:92
 msgid "Theme"
-msgstr ""
+msgstr "Gaia"
 
 #: src/app/qml/ui/ViewPopover.qml:94
 msgid "System"
-msgstr ""
+msgstr "Sistema"
 
 #: src/app/qml/ui/ViewPopover.qml:94
 msgid "Light"
-msgstr ""
+msgstr "Argia"
 
 #: src/app/qml/ui/ViewPopover.qml:94
 msgid "Dark"
-msgstr ""
+msgstr "Iluna"
 
 #: src/app/qml/ui/ViewPopover.qml:104
 msgid "Full access authentication"
@@ -657,12 +639,11 @@ msgstr ""
 
 #: src/app/qml/views/FolderListView.qml:87
 msgid "Directories"
-msgstr ""
+msgstr "Direktorioak"
 
 #: src/app/qml/views/FolderListView.qml:87
-#, fuzzy
 msgid "Files"
-msgstr "Fitxategia"
+msgstr "Fitxategiak"
 
 #: src/plugin/folderlistmodel/dirmodel.cpp:385
 msgid "Unknown"
@@ -682,7 +663,7 @@ msgstr "Errorea karpeta berria sortzean"
 
 #: src/plugin/folderlistmodel/dirmodel.cpp:828
 msgid "Touch file error"
-msgstr ""
+msgstr "Ukipen-fitxategiaren errorea"
 
 #: src/plugin/folderlistmodel/dirmodel.cpp:1451
 msgid "items"
