@@ -8,8 +8,9 @@ msgstr ""
 "Project-Id-Version: ubuntu-filemanager-app\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-06-25 07:41+0000\n"
-"PO-Revision-Date: 2026-08-22 15:19+0000\n"
-"Last-Translator: \"Roker2 (Dmitry Minko)\" <dimaminko2000@gmail.com>\n"
+"PO-Revision-Date: 2026-11-14 08:12+0000\n"
+"Last-Translator: Nikolai Sinyov "
+"<sprainbrains@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Russian <https://hosted.weblate.org/projects/lomiri/lomiri-"
 "filemanager-app/ru/>\n"
 "Language: ru\n"
@@ -18,7 +19,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
-"X-Generator: Weblate 2026.9.dev0\n"
+"X-Generator: Weblate 2026.12.dev0\n"
 "X-Launchpad-Export-Date: 2017-04-08 06:04+0000\n"
 
 #: lomiri-filemanager-app.desktop.in:7
@@ -127,14 +128,10 @@ msgid "Select"
 msgstr "Выбрать"
 
 #: src/app/qml/actions/SelectUnselectAll.qml:6
-#, fuzzy
-#| msgid "Select All"
 msgid "Deselect all"
-msgstr "Выбрать всё"
+msgstr "Отменить все"
 
 #: src/app/qml/actions/SelectUnselectAll.qml:6
-#, fuzzy
-#| msgid "Select All"
 msgid "Select all"
 msgstr "Выбрать всё"
 
@@ -621,10 +618,8 @@ msgid "Dark"
 msgstr "Тёмная"
 
 #: src/app/qml/ui/ViewPopover.qml:104
-#, fuzzy
-#| msgid " it needs Authentication"
 msgid "Full access authentication"
-msgstr " необходима авторизация"
+msgstr "Полная авторизация"
 
 #: src/app/qml/views/FolderDelegateActions.qml:41
 msgid "Folder not accessible"
