@@ -1,0 +1,7 @@
+t70pro-widevine (0.1) unstable; urgency=medium
+
+  * Widevine for Firefox on Linux arm64, from Google's component updater
+    (the package Chromium fetches), checked by SHA-256 and CRX3 signature,
+    installed per Firefox profile; daily update timer.
+
+ -- lexia lim <limlexia@gmail.com>  Sun, 29 Nov 2026 20:30:00 +0900

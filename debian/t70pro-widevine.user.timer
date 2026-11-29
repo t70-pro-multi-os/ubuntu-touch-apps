@@ -1,0 +1,10 @@
+[Unit]
+Description=Daily check for a newer Widevine module and new Firefox profiles
+
+[Timer]
+OnStartupSec=5min
+OnUnitActiveSec=1d
+RandomizedDelaySec=1h
+
+[Install]
+WantedBy=timers.target
