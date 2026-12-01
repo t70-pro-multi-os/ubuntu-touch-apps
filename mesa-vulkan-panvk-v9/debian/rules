@@ -1,0 +1,50 @@
+#!/usr/bin/make -f
+# PanVK alone from the Mesa tree this packaging is laid over (README.md).
+# No LTO (Ubuntu's default): Mesa builds without it upstream, and linking
+# the driver (every Mali generation plus the Rust compiler) with it costs
+# much time and memory, for a gain not measured on this driver.
+export DEB_BUILD_MAINT_OPTIONS = hardening=+all optimize=-lto
+include /usr/share/dpkg/architecture.mk
+
+NAME := mesa-vulkan-panvk-v9
+LIBDIR := lib/$(DEB_HOST_MULTIARCH)/$(NAME)
+BUILDDIR := obj-$(DEB_HOST_GNU_TYPE)
+TMP := $(CURDIR)/debian/tmp
+
+%:
+	dh $@ --buildsystem=meson
+
+# --wrap-mode, --libdir: the last one given wins over debhelper's.
+# --wrap-mode=default instead of nodownload: Ubuntu 26.04 has
+# wayland-protocols 1.47 (Mesa wants 1.50) and none of the Rust crates the
+# Valhall compiler (Kraid) builds with as Meson dependencies, so Meson
+# fetches those from the wraps in subprojects/, each checked against the
+# hash its wrap names. Nothing from them is installed (--skip-subprojects).
+#
+# The driver's data (drirc.d) goes under /usr/share/$(NAME), which is also
+# where it reads it from (Mesa's DATADIR); the distribution's Mesa keeps
+# /usr/share/drirc.d. Assertions stay on while v9 is being brought up.
+override_dh_auto_configure:
+	dh_auto_configure -- --wrap-mode=default \
+	    --libdir=$(LIBDIR) \
+	    --datadir=share/$(NAME) \
+	    -Dvulkan-icd-dir=/usr/share/$(NAME)/icd.d \
+	    -Dvulkan-drivers=panfrost -Dgallium-drivers= \
+	    -Dplatforms=x11,wayland \
+	    -Dopengl=false -Dgles1=disabled -Dgles2=disabled \
+	    -Degl=disabled -Dglx=disabled -Dgbm=disabled \
+	    -Dllvm=enabled -Dmesa-clc=enabled -Dinstall-mesa-clc=false \
+	    -Dvideo-codecs= -Dtools= -Dbuild-tests=false \
+	    -Dvalgrind=disabled -Dlibunwind=disabled \
+	    -Db_ndebug=false
+
+override_dh_auto_install:
+	DESTDIR=$(TMP) meson install -C $(BUILDDIR) --no-rebuild --skip-subprojects
+	python3 -c 'import json,sys; p=json.load(open(sys.argv[1]))["ICD"]["library_path"]; sys.exit(p != sys.argv[2])' \
+	    $(TMP)/usr/share/$(NAME)/icd.d/panfrost_icd.$(DEB_HOST_GNU_CPU).json \
+	    /usr/$(LIBDIR)/libvulkan_panfrost.so
+
+override_dh_clean:
+	dh_clean
+	rm -rf subprojects/packagecache subprojects/.wraplock
+	find subprojects -mindepth 1 -maxdepth 1 -type d ! -name packagefiles -exec rm -rf {} +

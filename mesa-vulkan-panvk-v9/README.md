@@ -1,0 +1,42 @@
+# mesa-vulkan-panvk-v9
+
+Debian packaging (only `debian/`) that builds **PanVK**, Mesa's Vulkan
+driver for Mali, from a Mesa tree given at build time, and installs only the
+driver:
+
+| File | |
+|---|---|
+| `/usr/lib/<multiarch>/mesa-vulkan-panvk-v9/libvulkan_panfrost.so` | the driver (PanVK for every Mali generation Mesa builds, with the Valhall v9 job-manager series) |
+| `/usr/share/mesa-vulkan-panvk-v9/icd.d/panfrost_icd.aarch64.json` | its loader manifest |
+| `/usr/share/mesa-vulkan-panvk-v9/drirc.d/` | its driconf defaults (read from there, Mesa's `DATADIR`) |
+
+The distribution's Mesa stays as it is (OpenGL, EGL, GBM, its own Vulkan
+drivers): no file is shared with `mesa-vulkan-drivers` or `libgl1-mesa-dri`.
+
+## Why outside the loader's search path
+
+The manifest is not in `/usr/share/vulkan/icd.d`, so the Vulkan loader
+never loads this driver unless asked:
+
+    VK_DRIVER_FILES=/usr/share/mesa-vulkan-panvk-v9/icd.d/panfrost_icd.aarch64.json \
+    PAN_I_WANT_A_BROKEN_VULKAN_DRIVER=1 vulkaninfo --summary
+
+(`VK_ADD_DRIVER_FILES` adds it to the others instead.) A system that also
+runs a different GPU stack (on Halium devices, Android's kernel driver and
+libhybris) decides per boot whether to expose it. PanVK on Valhall v9 is
+not conformant yet and wants `PAN_I_WANT_A_BROKEN_VULKAN_DRIVER=1`.
+
+## Building
+
+The Mesa tree comes from elsewhere, so one packaging serves any Mesa
+revision: copy `debian/` into the tree, run `debian/set-version` there
+(the version is Mesa's, the commit's date and name, and this packaging's
+revision, e.g. `27.0.0~devel+git20261201.f68fa3c5aef1+p1`), then
+`dpkg-buildpackage -b`.
+
+The build fetches what Ubuntu 26.04 lacks through Mesa's Meson wraps
+(wayland-protocols 1.50 and the Rust crates of Kraid, the Valhall
+compiler), each checked against the hash in its wrap, so it needs network
+access. LLVM, Clang, libclc and the SPIR-V translator (21) are used at build
+time only, to compile Mesa's OpenCL C kernels; the driver does not link
+them. Assertions are on while v9 is being brought up.

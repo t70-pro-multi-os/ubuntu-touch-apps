@@ -1,0 +1,62 @@
+Source: mesa-vulkan-panvk-v9
+Section: libs
+Priority: optional
+Maintainer: lexia lim <limlexia@gmail.com>
+Build-Depends: debhelper-compat (= 13),
+               meson (>= 1.4),
+               ninja-build,
+               pkgconf,
+               git,
+               python3,
+               python3-mako,
+               python3-packaging,
+               python3-yaml,
+               bison,
+               flex,
+               glslang-tools,
+               llvm-21-dev,
+               libclang-21-dev,
+               libclc-21-dev,
+               libllvmspirvlib-21-dev,
+               spirv-tools-dev,
+               rustc,
+               bindgen,
+               libdrm-dev,
+               libexpat1-dev,
+               zlib1g-dev,
+               libzstd-dev,
+               libelf-dev,
+               libudev-dev,
+               libwayland-dev,
+               libwayland-bin,
+               libx11-dev,
+               libx11-xcb-dev,
+               libxcb1-dev,
+               libxcb-dri3-dev,
+               libxcb-present-dev,
+               libxcb-sync-dev,
+               libxcb-xfixes0-dev,
+               libxcb-randr0-dev,
+               libxcb-shm0-dev,
+               libxshmfence-dev,
+               libxrandr-dev,
+               libxext-dev
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+Homepage: https://github.com/t70-pro-multi-os/mesa
+
+Package: mesa-vulkan-panvk-v9
+Architecture: arm64
+Multi-Arch: same
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: PanVK Vulkan driver with Mali Valhall v9 (Mali-G57, G68, G77, G78)
+ Mesa's PanVK built from a branch that adds Valhall v9 GPUs on the
+ job-manager kernel driver (panfrost). The distribution's Mesa does not
+ drive these GPUs in Vulkan.
+ .
+ Only the Vulkan driver is installed, beside the distribution's Mesa (which
+ keeps OpenGL, EGL and GBM) and outside the Vulkan loader's search path: the
+ manifest /usr/share/mesa-vulkan-panvk-v9/icd.d/panfrost_icd.aarch64.json is
+ used only when VK_DRIVER_FILES or VK_ADD_DRIVER_FILES names it. On v9 the
+ driver also wants PAN_I_WANT_A_BROKEN_VULKAN_DRIVER=1: it is not
+ conformant yet.

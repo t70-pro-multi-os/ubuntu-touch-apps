@@ -1,0 +1,7 @@
+mesa-vulkan-panvk-v9 (1) unstable; urgency=medium
+
+  * PanVK alone (libvulkan_panfrost.so, its manifest and drirc.d) from a
+    Mesa tree given at build time, outside the Vulkan loader's search path,
+    for Valhall v9 on the panfrost kernel driver.
+
+ -- lexia lim <limlexia@gmail.com>  Tue, 01 Dec 2026 23:56:44 +0900
