@@ -1,0 +1,9 @@
+[submodule "hybris-vulkan/mesa"]
+	path = hybris-vulkan/mesa
+	url = https://github.com/Pipetto-crypto/mesa.git
+[submodule "hybris-vulkan/Vulkan-Loader"]
+	path = hybris-vulkan/Vulkan-Loader
+	url = https://github.com/KhronosGroup/Vulkan-Loader.git
+[submodule "hybris-vulkan/Vulkan-Headers"]
+	path = hybris-vulkan/Vulkan-Headers
+	url = https://github.com/KhronosGroup/Vulkan-Headers.git
