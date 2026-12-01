@@ -1,0 +1,993 @@
+# Norwegian Bokmal translation for ubuntu-filemanager-app
+# Copyright (c) 2014 Rosetta Contributors and Canonical Ltd 2014
+# This file is distributed under the same license as the ubuntu-filemanager-app package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2014.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: ubuntu-filemanager-app\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-06-25 07:41+0000\n"
+"PO-Revision-Date: 2025-08-27 20:31+0000\n"
+"Last-Translator: Ida Brenna <ida@larald.no>\n"
+"Language-Team: Norwegian Bokmål <https://hosted.weblate.org/projects/lomiri/"
+"lomiri-filemanager-app/nb_NO/>\n"
+"Language: nb\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 5.13\n"
+"X-Launchpad-Export-Date: 2017-04-08 06:04+0000\n"
+
+#: lomiri-filemanager-app.desktop.in:7
+msgid "filemanager.svg"
+msgstr "filemanager.svg"
+
+#: lomiri-filemanager-app.desktop.in:8
+msgid "File Manager"
+msgstr "Filbehandling"
+
+#: lomiri-filemanager-app.desktop.in:9
+msgid "folder;manager;explore;disk;filesystem;"
+msgstr "mappe;behandler;utforsk;disk;filsystem;"
+
+#: src/app/qml/actions/AddBookmark.qml:6
+msgid "Add bookmark"
+msgstr "Legg til bokmerke"
+
+#: src/app/qml/actions/ArchiveExtract.qml:6
+#: src/app/qml/dialogs/OpenArchiveDialog.qml:18
+#: src/app/qml/dialogs/OpenWithDialog.qml:33
+msgid "Extract archive"
+msgstr "Pakk ut arkiv"
+
+#: src/app/qml/actions/Cancel.qml:6
+#: src/app/qml/authentication/FingerprintDialog.qml:68
+#: src/app/qml/authentication/PasswordDialog.qml:80
+#: src/app/qml/dialogs/CreateItemDialog.qml:67
+#: src/app/qml/dialogs/ExtractingDialog.qml:44
+#: src/app/qml/dialogs/FileActionDialog.qml:46
+#: src/app/qml/dialogs/FileOperationProgressDialog.qml:44
+#: src/app/qml/dialogs/NetAuthenticationDialog.qml:96
+#: src/app/qml/dialogs/OpenArchiveDialog.qml:37
+#: src/app/qml/dialogs/OpenWithDialog.qml:67
+#: src/app/qml/dialogs/templates/ConfirmDialog.qml:45
+#: src/app/qml/dialogs/templates/ConfirmDialogWithInput.qml:60
+msgid "Cancel"
+msgstr "Avbryt"
+
+#: src/app/qml/actions/Delete.qml:5
+#: src/app/qml/dialogs/ConfirmMultipleDeleteDialog.qml:17
+#: src/app/qml/dialogs/ConfirmSingleDeleteDialog.qml:17
+msgid "Delete"
+msgstr "Slett"
+
+#: src/app/qml/actions/FileClearSelection.qml:8
+msgid "Clear clipboard"
+msgstr "Tøm utklippstavlen"
+
+#: src/app/qml/actions/FileCopy.qml:5
+msgid "Copy"
+msgstr "Kopier"
+
+#: src/app/qml/actions/FileCut.qml:5
+msgid "Cut"
+msgstr "Klipp ut"
+
+#: src/app/qml/actions/FilePaste.qml:30
+#, qt-format
+msgid "Paste %1 file"
+msgid_plural "Paste %1 files"
+msgstr[0] "Lim inn %1 fil"
+msgstr[1] "Lim inn %1 filer"
+
+#: src/app/qml/actions/GoBack.qml:5
+msgid "Go back"
+msgstr "Gå tilbake"
+
+#: src/app/qml/actions/GoNext.qml:5
+msgid "Go next"
+msgstr "Fortsett"
+
+#: src/app/qml/actions/GoTo.qml:6
+msgid "Go To"
+msgstr "Gå til"
+
+#: src/app/qml/actions/NewItem.qml:6
+msgid "New Item"
+msgstr "Nytt element"
+
+#: src/app/qml/actions/OpenAdvanced.qml:6
+msgid "Open with..."
+msgstr "Åpne med …"
+
+#: src/app/qml/actions/PlacesBookmarks.qml:6 src/app/qml/ui/PlacesPage.qml:16
+msgid "Places"
+msgstr "Steder"
+
+#: src/app/qml/actions/Properties.qml:6
+#: src/app/qml/dialogs/OpenWithDialog.qml:58
+msgid "Properties"
+msgstr "Egenskaper"
+
+#: src/app/qml/actions/Rename.qml:5
+#: src/app/qml/dialogs/ConfirmRenameDialog.qml:20
+msgid "Rename"
+msgstr "Gi nytt navn"
+
+#: src/app/qml/actions/Search.qml:7
+msgid "Search"
+msgstr "Søk"
+
+#: src/app/qml/actions/Select.qml:6
+msgid "Select"
+msgstr "Velg"
+
+#: src/app/qml/actions/SelectUnselectAll.qml:6
+msgid "Deselect all"
+msgstr "Fjern markering på alle"
+
+#: src/app/qml/actions/SelectUnselectAll.qml:6
+msgid "Select all"
+msgstr "Velg alle"
+
+#: src/app/qml/actions/Settings.qml:6
+msgid "Settings"
+msgstr "Innstillinger"
+
+#: src/app/qml/actions/Share.qml:5 src/app/qml/ui/MediaViewer.qml:94
+msgid "Share"
+msgstr "Del"
+
+#: src/app/qml/actions/TabsAdd.qml:5
+msgid "Add tab"
+msgstr "Legg til fane"
+
+#: src/app/qml/actions/TabsCloseThis.qml:5
+msgid "Close this tab"
+msgstr "Lukk denne fanen"
+
+#: src/app/qml/actions/TabsOpenInNewTab.qml:5
+msgid "Open in a new tab"
+msgstr "Åpne i ny fane"
+
+#: src/app/qml/actions/Terminal.qml:5
+msgid "Open Terminal Here"
+msgstr "Åpne terminal her"
+
+#: src/app/qml/actions/UnlockFullAccess.qml:6
+msgid "Unlock"
+msgstr "Lås opp"
+
+#: src/app/qml/authentication/FingerprintDialog.qml:26
+#: src/app/qml/authentication/PasswordDialog.qml:43
+#: src/app/qml/dialogs/NetAuthenticationDialog.qml:28
+msgid "Authentication required"
+msgstr "Autentisering kreves"
+
+#: src/app/qml/authentication/FingerprintDialog.qml:27
+msgid "Use your fingerprint to access restricted content"
+msgstr "Bruk fingeravtrykket ditt for å få tilgang til begrenset innhold"
+
+#. TRANSLATORS: "Touch" here is a verb
+#: src/app/qml/authentication/FingerprintDialog.qml:55
+msgid "Touch sensor"
+msgstr "Trykksensor"
+
+#: src/app/qml/authentication/FingerprintDialog.qml:60
+msgid "Use password"
+msgstr "Bruk passord"
+
+#: src/app/qml/authentication/FingerprintDialog.qml:124
+msgid "Authentication failed!"
+msgstr "Autentisering mislyktes!"
+
+#: src/app/qml/authentication/FingerprintDialog.qml:135
+msgid "Please retry"
+msgstr "Prøv igjen"
+
+#: src/app/qml/authentication/PasswordDialog.qml:35
+msgid "Authentication failed"
+msgstr "Autentisering mislyktes"
+
+#: src/app/qml/authentication/PasswordDialog.qml:45
+msgid "Your passphrase is required to access restricted content"
+msgstr "Oppgi passordet ditt for å få tilgang til begrenset innhold"
+
+#: src/app/qml/authentication/PasswordDialog.qml:46
+msgid "Your passcode is required to access restricted content"
+msgstr "Oppgi passkoden din for å få tilgang til begrenset innhold"
+
+#: src/app/qml/authentication/PasswordDialog.qml:57
+msgid "passphrase (default is 0000 if unset)"
+msgstr "passord (forvalg er 0000 hvis ikke satt)"
+
+#: src/app/qml/authentication/PasswordDialog.qml:57
+msgid "passcode (default is 0000 if unset)"
+msgstr "passkode (forvalg er 0000 hvis ikke satt)"
+
+#: src/app/qml/authentication/PasswordDialog.qml:69
+msgid "Authentication failed. Please retry"
+msgstr "Autentisering mislyktes. Prøv igjen"
+
+#: src/app/qml/authentication/PasswordDialog.qml:74
+msgid "Authenticate"
+msgstr "Autentiser"
+
+#: src/app/qml/backend/FolderListModel.qml:137 src/app/qml/filemanager.qml:200
+#: src/app/qml/filemanager.qml:203
+#, qt-format
+msgid "%1 file"
+msgid_plural "%1 files"
+msgstr[0] "%1 fil"
+msgstr[1] "%1 filer"
+
+#: src/app/qml/backend/FolderListModel.qml:148
+msgid "Folder"
+msgstr "Mappe"
+
+#: src/app/qml/components/SingleMediaViewer.qml:317
+msgid "An error has occurred attempting to load media"
+msgstr "Det oppsto en feil i forsøket på å laste inn media"
+
+#: src/app/qml/components/TextualButtonStyle.qml:48
+#: src/app/qml/components/TextualButtonStyle.qml:56
+#: src/app/qml/components/TextualButtonStyle.qml:63
+msgid "Pick"
+msgstr "Velg"
+
+#: src/app/qml/content-hub/FileOpener.qml:27
+msgid "Open with"
+msgstr "Åpne med"
+
+#: src/app/qml/dialogs/ConfirmExtractDialog.qml:15
+msgid "Extract Archive"
+msgstr "Pakk ut arkiv"
+
+#: src/app/qml/dialogs/ConfirmExtractDialog.qml:16
+#, qt-format
+msgid "Are you sure you want to extract '%1' here?"
+msgstr "Vil du pakke ut «%1» her?"
+
+#: src/app/qml/dialogs/ConfirmMultipleDeleteDialog.qml:18
+#: src/app/qml/dialogs/ConfirmSingleDeleteDialog.qml:18
+#, qt-format
+msgid "Are you sure you want to permanently delete '%1'?"
+msgstr "Er du sikker på at du vil slette «%1» permanent?"
+
+#: src/app/qml/dialogs/ConfirmMultipleDeleteDialog.qml:18
+msgid "these files"
+msgstr "disse filene"
+
+#: src/app/qml/dialogs/ConfirmMultipleDeleteDialog.qml:21
+#: src/app/qml/dialogs/ConfirmSingleDeleteDialog.qml:23
+msgid "Deleting files"
+msgstr "Sletter filer"
+
+#: src/app/qml/dialogs/ConfirmRenameDialog.qml:21
+msgid "Enter a new name"
+msgstr "Skriv inn et nytt navn"
+
+#: src/app/qml/dialogs/CreateItemDialog.qml:15
+msgid "Create Item"
+msgstr "Opprett element"
+
+#: src/app/qml/dialogs/CreateItemDialog.qml:16
+msgid "Enter name for new item"
+msgstr "Skriv inn navn for nytt element"
+
+#: src/app/qml/dialogs/CreateItemDialog.qml:20
+msgid "Item name"
+msgstr "Elementnavn"
+
+#: src/app/qml/dialogs/CreateItemDialog.qml:26
+msgid "Create file"
+msgstr "Lag fil"
+
+#: src/app/qml/dialogs/CreateItemDialog.qml:36
+#, qt-format
+msgid "Created file '%1'"
+msgstr "Opprettet filen «%1»"
+
+#: src/app/qml/dialogs/CreateItemDialog.qml:48
+msgid "Create Folder"
+msgstr "Opprett mappe"
+
+#: src/app/qml/dialogs/CreateItemDialog.qml:56
+#, qt-format
+msgid "Created folder '%1'"
+msgstr "Opprett mappen «%1»"
+
+#: src/app/qml/dialogs/ExtractingDialog.qml:23
+#, qt-format
+msgid "Extracting archive '%1'"
+msgstr "Pakker ut arkivet «%1»"
+
+#: src/app/qml/dialogs/ExtractingDialog.qml:35
+#: src/app/qml/dialogs/NotifyDialog.qml:30
+#: src/app/qml/dialogs/templates/ConfirmDialog.qml:33
+#: src/app/qml/dialogs/templates/ConfirmDialogWithInput.qml:49
+msgid "OK"
+msgstr "OK"
+
+#: src/app/qml/dialogs/ExtractingDialog.qml:59
+msgid "Extracting failed"
+msgstr "Utpakkingen mislyktes"
+
+#: src/app/qml/dialogs/ExtractingDialog.qml:60
+#, qt-format
+msgid "Extracting the archive '%1' failed."
+msgstr "Klarte ikke å pakke ut arkivet «%1»."
+
+#: src/app/qml/dialogs/FileActionDialog.qml:30
+msgid "Choose action"
+msgstr "Velg handling"
+
+#: src/app/qml/dialogs/FileActionDialog.qml:31
+#, qt-format
+msgid "For file: %1"
+msgstr "For fil: %1"
+
+#: src/app/qml/dialogs/FileActionDialog.qml:36
+msgid "Open"
+msgstr "Åpne"
+
+#: src/app/qml/dialogs/FileOperationProgressDialog.qml:27
+msgid "Operation in progress"
+msgstr "Handling pågår"
+
+#: src/app/qml/dialogs/FileOperationProgressDialog.qml:29
+msgid "File operation"
+msgstr "Filhandling"
+
+#: src/app/qml/dialogs/NetAuthenticationDialog.qml:45
+msgid "User"
+msgstr "Bruker"
+
+#: src/app/qml/dialogs/NetAuthenticationDialog.qml:58
+msgid "Password"
+msgstr "Passord"
+
+#: src/app/qml/dialogs/NetAuthenticationDialog.qml:72
+msgid "Save password"
+msgstr "Lagre passord"
+
+#: src/app/qml/dialogs/NetAuthenticationDialog.qml:108
+msgid "Ok"
+msgstr "OK"
+
+#: src/app/qml/dialogs/OpenArchiveDialog.qml:8
+msgid "Archive file"
+msgstr "Arkivfil"
+
+#: src/app/qml/dialogs/OpenArchiveDialog.qml:9
+msgid "Do you want to extract the archive here?"
+msgstr "Vil du pakke ut arkivet her?"
+
+#: src/app/qml/dialogs/OpenArchiveDialog.qml:28
+#: src/app/qml/dialogs/OpenWithDialog.qml:44 src/app/qml/ui/MediaViewer.qml:87
+msgid "Open with another app"
+msgstr "Åpne med en annen app"
+
+#: src/app/qml/dialogs/OpenWithDialog.qml:8
+msgid "Open file"
+msgstr "Åpne fil"
+
+#: src/app/qml/dialogs/OpenWithDialog.qml:9
+msgid "What do you want to do with the clicked file?"
+msgstr "Hva vil du gjøre med filen du har klikket på?"
+
+#: src/app/qml/dialogs/OpenWithDialog.qml:22
+msgid "Preview"
+msgstr "Forhåndsvis"
+
+#: src/app/qml/filemanager.qml:200
+msgid "successfully saved: "
+msgstr "lagringen lyktes: "
+
+#: src/app/qml/filemanager.qml:203
+msgid "failed to save: "
+msgstr "klarte ikke å lagre: "
+
+#: src/app/qml/filemanager.qml:205
+#, qt-format
+msgid "into: %1"
+msgstr "i: %1"
+
+#: src/app/qml/filemanager.qml:209
+msgid ""
+"Warning: Content-Hub does not overwrite existing files. The following were "
+"detected:"
+msgstr ""
+"Advarsel: Innholdshubben overskriver ikke eksisterende filer. Følgende ble "
+"oppdaget:"
+
+#: src/app/qml/filemanager.qml:219
+msgid "Import Results"
+msgstr "Importresultater"
+
+#: src/app/qml/ui/FileDetailsPopover.qml:34
+msgid "Readable"
+msgstr "Lesbar"
+
+#: src/app/qml/ui/FileDetailsPopover.qml:37
+msgid "Writable"
+msgstr "Skrivbar"
+
+#: src/app/qml/ui/FileDetailsPopover.qml:40
+msgid "Executable"
+msgstr "Kjørbar"
+
+#: src/app/qml/ui/FileDetailsPopover.qml:100
+msgid "Where:"
+msgstr "Hvor:"
+
+#: src/app/qml/ui/FileDetailsPopover.qml:127
+msgid "Created:"
+msgstr "Opprettet:"
+
+#: src/app/qml/ui/FileDetailsPopover.qml:141
+msgid "Modified:"
+msgstr "Endret:"
+
+#: src/app/qml/ui/FileDetailsPopover.qml:155
+msgid "Accessed:"
+msgstr "Brukt:"
+
+#: src/app/qml/ui/FileDetailsPopover.qml:176
+msgid "Permissions:"
+msgstr "Tillatelser:"
+
+#: src/app/qml/ui/FileDetailsPopover.qml:184
+msgid "Close"
+msgstr "Lukk"
+
+#: src/app/qml/ui/FolderListPage.qml:268 src/app/qml/ui/FolderListPage.qml:324
+msgid "Restricted access"
+msgstr "Begrenset tilgang"
+
+#: src/app/qml/ui/FolderListPage.qml:272
+msgid ""
+"Authentication is required in order to see all the content of this folder."
+msgstr ""
+"Identitetsbekreftelse kreves for å kunne se alt inneholdet i denne mappen."
+
+#: src/app/qml/ui/FolderListPage.qml:310
+msgid "No files"
+msgstr "Ingen filer"
+
+#: src/app/qml/ui/FolderListPage.qml:311
+msgid "This folder is empty."
+msgstr "Denne mappen er tom."
+
+#: src/app/qml/ui/FolderListPage.qml:325
+msgid "Authentication is required in order to see the content of this folder."
+msgstr "Identitetsbekreftelse kreves for å se innholdet i denne mappen."
+
+#: src/app/qml/ui/FolderListPage.qml:340
+msgid "File operation error"
+msgstr "Filoperasjonsfeil"
+
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:64
+#, qt-format
+msgid "%1 item selected"
+msgid_plural "%1 items selected"
+msgstr[0] "%1 element valgt"
+msgstr[1] "%1 elementer valgt"
+
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:76
+msgid "Search Results"
+msgstr "Søkeresultater"
+
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:90
+msgid "Save here"
+msgstr "Lagre her"
+
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:92
+#, qt-format
+msgid "Select files (%1 selected)"
+msgstr "Velg filer (%1 valgt)"
+
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:95
+#, qt-format
+msgid "%1 item"
+msgid_plural "%1 items"
+msgstr[0] "%1 element"
+msgstr[1] "%1 elementer"
+
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:121
+msgid "Search..."
+msgstr "Søk…"
+
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:195
+msgid "File Contents"
+msgstr "Filinnhold"
+
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:211
+msgid "Recursive"
+msgstr "Rekursivt"
+
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:212
+msgid "Note: Slow in large directories"
+msgstr "Merk: Tregt i store mapper"
+
+#: src/app/qml/ui/MediaViewer.qml:70
+msgid "No media"
+msgstr "Ingen media"
+
+#: src/app/qml/ui/MediaViewer.qml:76
+msgid "Play"
+msgstr "Spill av"
+
+#: src/app/qml/ui/MediaViewer.qml:76
+msgid "Pause"
+msgstr "Pause"
+
+#: src/app/qml/ui/MediaViewer.qml:101
+msgid "Media Info"
+msgstr "Informasjon om media"
+
+#: src/app/qml/ui/MediaViewer.qml:211
+msgid "No media files in current folder"
+msgstr "Ingen mediefiler i denne mappen"
+
+#: src/app/qml/ui/ViewPopover.qml:24
+msgid "Show Hidden Files"
+msgstr "Vis skjulte filer"
+
+#: src/app/qml/ui/ViewPopover.qml:42
+msgid "Default open action"
+msgstr "Forvalgt åpningshandling"
+
+#: src/app/qml/ui/ViewPopover.qml:55
+msgid "View As"
+msgstr "Vis som"
+
+#: src/app/qml/ui/ViewPopover.qml:57
+msgid "List"
+msgstr "Liste"
+
+#: src/app/qml/ui/ViewPopover.qml:57
+msgid "Icons"
+msgstr "Ikoner"
+
+#: src/app/qml/ui/ViewPopover.qml:62
+msgid "Grid size"
+msgstr "Rutenettstørrelse"
+
+#: src/app/qml/ui/ViewPopover.qml:65 src/app/qml/ui/ViewPopover.qml:73
+msgid "S"
+msgstr "S"
+
+#: src/app/qml/ui/ViewPopover.qml:65 src/app/qml/ui/ViewPopover.qml:73
+msgid "M"
+msgstr "M"
+
+#: src/app/qml/ui/ViewPopover.qml:65 src/app/qml/ui/ViewPopover.qml:73
+msgid "L"
+msgstr "L"
+
+#: src/app/qml/ui/ViewPopover.qml:65 src/app/qml/ui/ViewPopover.qml:73
+msgid "XL"
+msgstr "XL"
+
+#: src/app/qml/ui/ViewPopover.qml:70
+msgid "List size"
+msgstr "Listestørrelse"
+
+#: src/app/qml/ui/ViewPopover.qml:78
+msgid "Sort By"
+msgstr "Sorter etter"
+
+#: src/app/qml/ui/ViewPopover.qml:80
+msgid "Name"
+msgstr "Navn"
+
+#: src/app/qml/ui/ViewPopover.qml:80
+msgid "Date"
+msgstr "Dato"
+
+#: src/app/qml/ui/ViewPopover.qml:80
+msgid "Size"
+msgstr "Størrelse"
+
+#: src/app/qml/ui/ViewPopover.qml:85
+msgid "Sort Order"
+msgstr "Sorteringsrekkefølge"
+
+#: src/app/qml/ui/ViewPopover.qml:92
+msgid "Theme"
+msgstr "Drakt"
+
+#: src/app/qml/ui/ViewPopover.qml:94
+msgid "System"
+msgstr "System"
+
+#: src/app/qml/ui/ViewPopover.qml:94
+msgid "Light"
+msgstr "Lys"
+
+#: src/app/qml/ui/ViewPopover.qml:94
+msgid "Dark"
+msgstr "Mørk"
+
+#: src/app/qml/ui/ViewPopover.qml:104
+msgid "Full access authentication"
+msgstr "Autentisering for full tilgang"
+
+#: src/app/qml/views/FolderDelegateActions.qml:41
+msgid "Folder not accessible"
+msgstr "Ingen tilgang til mappa"
+
+#. TRANSLATORS: this refers to a folder name
+#: src/app/qml/views/FolderDelegateActions.qml:43
+#, qt-format
+msgid "Can not access %1"
+msgstr "Fikk ikke tilgang til «%1»"
+
+#: src/app/qml/views/FolderDelegateActions.qml:187
+msgid "Could not rename"
+msgstr "Klarte ikke å gi nytt navn"
+
+#: src/app/qml/views/FolderDelegateActions.qml:188
+msgid ""
+"Insufficient permissions, name contains special chars (e.g. '/'), or already "
+"exists"
+msgstr ""
+"Utilstrekkelige tillatelser, navnet inneholder spesialtegn (f.eks. '/'), "
+"eller finnes allerede"
+
+#: src/app/qml/views/FolderListView.qml:87
+msgid "Directories"
+msgstr "Mapper"
+
+#: src/app/qml/views/FolderListView.qml:87
+msgid "Files"
+msgstr "Filer"
+
+#: src/plugin/folderlistmodel/dirmodel.cpp:385
+msgid "Unknown"
+msgstr "Ukjent"
+
+#: src/plugin/folderlistmodel/dirmodel.cpp:511
+msgid "path or url may not exist or cannot be read"
+msgstr "Stien eller linken fins ikke eller kan ikke leses"
+
+#: src/plugin/folderlistmodel/dirmodel.cpp:778
+msgid "Rename error"
+msgstr "Klarte ikke å gi nytt navn"
+
+#: src/plugin/folderlistmodel/dirmodel.cpp:801
+msgid "Error creating new folder"
+msgstr "Klarte ikke å lage ny mappe"
+
+#: src/plugin/folderlistmodel/dirmodel.cpp:828
+msgid "Touch file error"
+msgstr "Trykkfil-feil"
+
+#: src/plugin/folderlistmodel/dirmodel.cpp:1451
+msgid "items"
+msgstr "elementer"
+
+#: src/plugin/folderlistmodel/filesystemaction.cpp:320
+msgid "File or Directory does not exist"
+msgstr "Filen eller mappen fins ikke"
+
+#: src/plugin/folderlistmodel/filesystemaction.cpp:321
+msgid " does not exist"
+msgstr " fins ikke"
+
+#: src/plugin/folderlistmodel/filesystemaction.cpp:326
+msgid "Cannot access File or Directory"
+msgstr "Får ikke tilgang til fil eller mappe"
+
+#: src/plugin/folderlistmodel/filesystemaction.cpp:327
+msgid " it needs Authentication"
+msgstr " trenger bekreftelse"
+
+#: src/plugin/folderlistmodel/filesystemaction.cpp:361
+msgid "Cannot copy/move items"
+msgstr "Kan ikke kopiere/flytte elementer"
+
+#: src/plugin/folderlistmodel/filesystemaction.cpp:362
+#: src/plugin/folderlistmodel/filesystemaction.cpp:1487
+msgid "no write permission on folder "
+msgstr "ikke skrivetilgang i mappen "
+
+#: src/plugin/folderlistmodel/filesystemaction.cpp:642
+msgid "Could not remove the item "
+msgstr "Klarte ikke å fjerne elementet "
+
+#: src/plugin/folderlistmodel/filesystemaction.cpp:680
+msgid "Could not find a suitable name to backup"
+msgstr "Fant ikke et passende navn for sikkerhetskopi"
+
+#: src/plugin/folderlistmodel/filesystemaction.cpp:733
+msgid "Could not create the directory"
+msgstr "Klarte ikke å lage mappen"
+
+#: src/plugin/folderlistmodel/filesystemaction.cpp:738
+msgid "Could not create link to"
+msgstr "Klarte ikke å lage link til"
+
+#: src/plugin/folderlistmodel/filesystemaction.cpp:746
+msgid "Could not set permissions to dir"
+msgstr "Klarte ikke å fastsette rettigheter til mappen"
+
+#: src/plugin/folderlistmodel/filesystemaction.cpp:756
+msgid "Could not open file"
+msgstr "Klarte ikke å åpne fil"
+
+#: src/plugin/folderlistmodel/filesystemaction.cpp:772
+msgid "There is no space to copy"
+msgstr "Mangler plass til kopiering"
+
+#: src/plugin/folderlistmodel/filesystemaction.cpp:780
+msgid "Could not create file"
+msgstr "Klarte ikke å lage fil"
+
+#: src/plugin/folderlistmodel/filesystemaction.cpp:837
+msgid "Could not remove the directory/file "
+msgstr "Klarte ikke å fjerne mappen eller filen "
+
+#: src/plugin/folderlistmodel/filesystemaction.cpp:850
+msgid "Could not move the directory/file "
+msgstr "Klarte ikke å flytte mappen eller filen "
+
+#: src/plugin/folderlistmodel/filesystemaction.cpp:1089
+msgid "Write error in "
+msgstr "Skrivefeil i "
+
+#: src/plugin/folderlistmodel/filesystemaction.cpp:1101
+msgid "Read error in "
+msgstr "Lesefeil i "
+
+#: src/plugin/folderlistmodel/filesystemaction.cpp:1318
+msgid " Copy"
+msgstr " Kopier"
+
+#: src/plugin/folderlistmodel/filesystemaction.cpp:1371
+msgid "Set permissions error in "
+msgstr "Klarte ikke å fastsette rettigheter i "
+
+#: src/plugin/folderlistmodel/filesystemaction.cpp:1437
+msgid "Could not create trash info file"
+msgstr "Kunne ikke opprette papirkurvsinfofil"
+
+#: src/plugin/folderlistmodel/filesystemaction.cpp:1449
+msgid "Could not remove the trash info file"
+msgstr "Kunne ikke fjerne papirkurvsinfofil"
+
+#: src/plugin/folderlistmodel/filesystemaction.cpp:1479
+#: src/plugin/folderlistmodel/filesystemaction.cpp:1486
+msgid "Cannot move items"
+msgstr "Klarte ikke å flytte elementer"
+
+#: src/plugin/folderlistmodel/filesystemaction.cpp:1481
+msgid "origin and destination folders are the same"
+msgstr "fra- og til-mappen er den samme"
+
+#: src/plugin/folderlistmodel/filesystemaction.cpp:1524
+msgid "There is no space to download"
+msgstr "Mangler plass til å laste ned"
+
+#: src/plugin/folderlistmodel/smb/qsambaclient/src/smbusershare.cpp:72
+msgid "net tool not found, check samba installation"
+msgstr "fant ikke \"net tool\", sjekk Samba-installasjon"
+
+#: src/plugin/folderlistmodel/smb/qsambaclient/src/smbusershare.cpp:80
+msgid "cannot write in "
+msgstr "kan ikke skrive i "
+
+#, fuzzy
+#~| msgid "Clear clipboard"
+#~ msgid "Cleared clipboard"
+#~ msgstr "Utklippstavle tømt"
+
+#~ msgid "Paste files"
+#~ msgstr "Lim inn filer"
+
+#~ msgid "Pasted item"
+#~ msgid_plural "Pasted items"
+#~ msgstr[0] "Innlimt element"
+#~ msgstr[1] "Innlimte elementer"
+
+#, fuzzy, qt-format
+#~ msgid "Added '%1' to Places"
+#~ msgstr "La til «%1» i steder"
+
+#~ msgid "/usr/share/lomiri-filemanager-app/filemanager.svg"
+#~ msgstr "/usr/share/lomiri-filemanager-app/filemanager.svg"
+
+#~ msgid "Select None"
+#~ msgstr "Velg ingen"
+
+#, qt-format
+#~ msgid "%1 files"
+#~ msgstr "%1 filer"
+
+#, qt-format
+#~ msgid "File %1"
+#~ msgstr "Fil %1"
+
+#, qt-format
+#~ msgid "%1 Files"
+#~ msgstr "%1 Filer"
+
+#~ msgid "About Application"
+#~ msgstr "Om"
+
+#~ msgid ""
+#~ "The <b>Application</b> example demonstrates how to write modern GUI "
+#~ "applications using Qt, with a menu bar, toolbars, and a status bar."
+#~ msgstr ""
+#~ "<b>Application</b> eksempelet demonstrerer hvordan man skriver grafiske "
+#~ "programmer ved bruk av Qt, med et menyfelt, verktøylinjer, og statusfelt."
+
+#~ msgid "&New"
+#~ msgstr "&Ny"
+
+#~ msgid "Create a new file"
+#~ msgstr "Opprett ny fil"
+
+#~ msgid "&Open..."
+#~ msgstr "&Åpne…"
+
+#~ msgid "Open an existing file"
+#~ msgstr "Åpne eksisterende fil"
+
+#~ msgid "&Save"
+#~ msgstr "&Lagre"
+
+#~ msgid "Save the document to disk"
+#~ msgstr "Lagre dokumentet til harddisk"
+
+#~ msgid "Save &As..."
+#~ msgstr "Lagre &som…"
+
+#~ msgid "Save the document under a new name"
+#~ msgstr "Lagre dokumentet med et annet navn"
+
+#~ msgid "E&xit"
+#~ msgstr "&Avslutt"
+
+#~ msgid "Exit the application"
+#~ msgstr "Gå ut av programmet"
+
+#~ msgid "Cu&t"
+#~ msgstr "K&lipp ut"
+
+#~ msgid "Cut the current selection's contents to the clipboard"
+#~ msgstr "Klipper ut valgt innhold til utklippstavlen"
+
+#~ msgid "&Copy"
+#~ msgstr "&Kopier"
+
+#~ msgid "Copy the current selection's contents to the clipboard"
+#~ msgstr "Kopierer valgt innhold til utklippstavlen"
+
+#~ msgid "&Paste"
+#~ msgstr "&Lim inn"
+
+#~ msgid "Paste the clipboard's contents into the current selection"
+#~ msgstr "Lim inn utklippstavlens innhold i nåværende utvalg"
+
+#~ msgid "&About"
+#~ msgstr "&Om"
+
+#~ msgid "Show the application's About box"
+#~ msgstr "Vis programmets \"Om\"-infoboks"
+
+#~ msgid "About &Qt"
+#~ msgstr "Om &Qt"
+
+#~ msgid "Show the Qt library's About box"
+#~ msgstr "Vis Qt-bibliotekets \"Om\"-infoboks"
+
+#~ msgid "&File"
+#~ msgstr "&Fil"
+
+#~ msgid "&Edit"
+#~ msgstr "&Rediger"
+
+#~ msgid "&Help"
+#~ msgstr "&Hjelp"
+
+#~ msgid "Edit"
+#~ msgstr "Rediger"
+
+#~ msgid "Ready"
+#~ msgstr "Klar"
+
+#~ msgid "Application"
+#~ msgstr "Program"
+
+#~ msgid ""
+#~ "The document has been modified.\n"
+#~ "Do you want to save your changes?"
+#~ msgstr ""
+#~ "Dokumentet har blitt endret.\n"
+#~ "Ønsker du å lagre endringene dine?"
+
+#~ msgid ""
+#~ "Cannot read file %1:\n"
+#~ "%2."
+#~ msgstr ""
+#~ "Kan ikke lese fila %1:\n"
+#~ "%2."
+
+#~ msgid "File loaded"
+#~ msgstr "Fil innlastet"
+
+#~ msgid ""
+#~ "Cannot write file %1:\n"
+#~ "%2."
+#~ msgstr ""
+#~ "Kan ikke skrive fil %1:\n"
+#~ "%2."
+
+#~ msgid "%1 (%2 file)"
+#~ msgid_plural "%1 (%2 files)"
+#~ msgstr[0] "%1 (%2 fil)"
+#~ msgstr[1] "%1 (%2 filer)"
+
+#~ msgid "Device"
+#~ msgstr "Enhet"
+
+#~ msgid "Change app settings"
+#~ msgstr "Endre programinnstillinger"
+
+#~ msgid "password"
+#~ msgstr "passord"
+
+#~ msgid "Path:"
+#~ msgstr "Sti:"
+
+#~ msgid "Unlock full access"
+#~ msgstr "Lås opp full tilgang"
+
+#~ msgid "Enter name for new folder"
+#~ msgstr "Gi den nye mappa et navn"
+
+#~ msgid "~/Desktop"
+#~ msgstr "~/Skrivebord"
+
+#~ msgid "~/Public"
+#~ msgstr "~/Offentlig"
+
+#~ msgid "~/Programs"
+#~ msgstr "~/Programmer"
+
+#~ msgid "~/Templates"
+#~ msgstr "~/Maler"
+
+#~ msgid "Home"
+#~ msgstr "Hjem"
+
+#~ msgid "Network"
+#~ msgstr "Nettverk"
+
+#~ msgid "Go To Location"
+#~ msgstr "Gå til plassering"
+
+#~ msgid "Enter a location to go to:"
+#~ msgstr "Skriv inn plasseringen du vil gå til:"
+
+#~ msgid "Location..."
+#~ msgstr "Plassering …"
+
+#~ msgid "Go"
+#~ msgstr "Gå"
+
+#~ msgid "Show Advanced Features"
+#~ msgstr "Vis avanserte funksjoner"
+
+#~ msgid "Ascending"
+#~ msgstr "Stigende"
+
+#~ msgid "Descending"
+#~ msgstr "Synkende"
+
+#~ msgid "Filter"
+#~ msgstr "Filter"

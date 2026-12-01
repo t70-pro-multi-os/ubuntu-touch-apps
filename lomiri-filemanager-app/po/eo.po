@@ -1,0 +1,1023 @@
+# Esperanto translation for ubuntu-filemanager-app
+# Copyright (c) 2016 Rosetta Contributors and Canonical Ltd 2016
+# This file is distributed under the same license as the ubuntu-filemanager-app package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2016.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: ubuntu-filemanager-app\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-06-25 07:41+0000\n"
+"PO-Revision-Date: 2023-02-20 18:39+0000\n"
+"Last-Translator: phlostically <phlostically@mailinator.com>\n"
+"Language-Team: Esperanto <https://hosted.weblate.org/projects/lomiri/lomiri-"
+"filemanager-app/eo/>\n"
+"Language: eo\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 4.16-dev\n"
+"X-Launchpad-Export-Date: 2017-04-08 06:04+0000\n"
+
+#: lomiri-filemanager-app.desktop.in:7
+#, fuzzy
+#| msgid "File Manager"
+msgid "filemanager.svg"
+msgstr "Dosiermastrumilo"
+
+#: lomiri-filemanager-app.desktop.in:8
+msgid "File Manager"
+msgstr "Dosiermastrumilo"
+
+#: lomiri-filemanager-app.desktop.in:9
+msgid "folder;manager;explore;disk;filesystem;"
+msgstr ""
+"dosierujo;dosierujoj;administrilo;mastrumilo;esplorilo;disko;dosiersistemo;"
+"dosiero;dosieroj;"
+
+#: src/app/qml/actions/AddBookmark.qml:6
+msgid "Add bookmark"
+msgstr ""
+
+#: src/app/qml/actions/ArchiveExtract.qml:6
+#: src/app/qml/dialogs/OpenArchiveDialog.qml:18
+#: src/app/qml/dialogs/OpenWithDialog.qml:33
+msgid "Extract archive"
+msgstr "Eltiri dosieron"
+
+#: src/app/qml/actions/Cancel.qml:6
+#: src/app/qml/authentication/FingerprintDialog.qml:68
+#: src/app/qml/authentication/PasswordDialog.qml:80
+#: src/app/qml/dialogs/CreateItemDialog.qml:67
+#: src/app/qml/dialogs/ExtractingDialog.qml:44
+#: src/app/qml/dialogs/FileActionDialog.qml:46
+#: src/app/qml/dialogs/FileOperationProgressDialog.qml:44
+#: src/app/qml/dialogs/NetAuthenticationDialog.qml:96
+#: src/app/qml/dialogs/OpenArchiveDialog.qml:37
+#: src/app/qml/dialogs/OpenWithDialog.qml:67
+#: src/app/qml/dialogs/templates/ConfirmDialog.qml:45
+#: src/app/qml/dialogs/templates/ConfirmDialogWithInput.qml:60
+msgid "Cancel"
+msgstr "Nuligi"
+
+#: src/app/qml/actions/Delete.qml:5
+#: src/app/qml/dialogs/ConfirmMultipleDeleteDialog.qml:17
+#: src/app/qml/dialogs/ConfirmSingleDeleteDialog.qml:17
+msgid "Delete"
+msgstr "Forigi"
+
+#: src/app/qml/actions/FileClearSelection.qml:8
+msgid "Clear clipboard"
+msgstr "Vakigi tondejon"
+
+#: src/app/qml/actions/FileCopy.qml:5
+msgid "Copy"
+msgstr "Kopii"
+
+#: src/app/qml/actions/FileCut.qml:5
+msgid "Cut"
+msgstr "Eltondi"
+
+#: src/app/qml/actions/FilePaste.qml:30
+#, qt-format
+msgid "Paste %1 file"
+msgid_plural "Paste %1 files"
+msgstr[0] "Alglui %1 dosieron"
+msgstr[1] "Alglui %1 dosierojn"
+
+#: src/app/qml/actions/GoBack.qml:5
+msgid "Go back"
+msgstr "Reen"
+
+#: src/app/qml/actions/GoNext.qml:5
+msgid "Go next"
+msgstr "Sekven"
+
+#: src/app/qml/actions/GoTo.qml:6
+msgid "Go To"
+msgstr "Iri al"
+
+#: src/app/qml/actions/NewItem.qml:6
+msgid "New Item"
+msgstr "Nova ero"
+
+#: src/app/qml/actions/OpenAdvanced.qml:6
+msgid "Open with..."
+msgstr "Malfermi per…"
+
+#: src/app/qml/actions/PlacesBookmarks.qml:6 src/app/qml/ui/PlacesPage.qml:16
+msgid "Places"
+msgstr "Lokoj"
+
+#: src/app/qml/actions/Properties.qml:6
+#: src/app/qml/dialogs/OpenWithDialog.qml:58
+msgid "Properties"
+msgstr "Ecoj"
+
+#: src/app/qml/actions/Rename.qml:5
+#: src/app/qml/dialogs/ConfirmRenameDialog.qml:20
+msgid "Rename"
+msgstr "Ŝanĝi nomon"
+
+#: src/app/qml/actions/Search.qml:7
+msgid "Search"
+msgstr "Serĉi"
+
+#: src/app/qml/actions/Select.qml:6
+msgid "Select"
+msgstr "Elekti"
+
+#: src/app/qml/actions/SelectUnselectAll.qml:6
+#, fuzzy
+msgid "Deselect all"
+msgstr "Selekti"
+
+#: src/app/qml/actions/SelectUnselectAll.qml:6
+#, fuzzy
+msgid "Select all"
+msgstr "Selekti"
+
+#: src/app/qml/actions/Settings.qml:6
+msgid "Settings"
+msgstr "Agordoj"
+
+#: src/app/qml/actions/Share.qml:5 src/app/qml/ui/MediaViewer.qml:94
+msgid "Share"
+msgstr "Diskonigi"
+
+#: src/app/qml/actions/TabsAdd.qml:5
+msgid "Add tab"
+msgstr "Krei novan langeton"
+
+#: src/app/qml/actions/TabsCloseThis.qml:5
+msgid "Close this tab"
+msgstr "Fermi ĉi tiun langeton"
+
+#: src/app/qml/actions/TabsOpenInNewTab.qml:5
+msgid "Open in a new tab"
+msgstr "Malfermi en nova langeto"
+
+#: src/app/qml/actions/Terminal.qml:5
+msgid "Open Terminal Here"
+msgstr ""
+
+#: src/app/qml/actions/UnlockFullAccess.qml:6
+msgid "Unlock"
+msgstr "Malŝlosi"
+
+#: src/app/qml/authentication/FingerprintDialog.qml:26
+#: src/app/qml/authentication/PasswordDialog.qml:43
+#: src/app/qml/dialogs/NetAuthenticationDialog.qml:28
+msgid "Authentication required"
+msgstr "Ensaluto nepra"
+
+#: src/app/qml/authentication/FingerprintDialog.qml:27
+msgid "Use your fingerprint to access restricted content"
+msgstr ""
+
+#. TRANSLATORS: "Touch" here is a verb
+#: src/app/qml/authentication/FingerprintDialog.qml:55
+msgid "Touch sensor"
+msgstr ""
+
+#: src/app/qml/authentication/FingerprintDialog.qml:60
+#, fuzzy
+msgid "Use password"
+msgstr "Konservi pasvorton"
+
+#: src/app/qml/authentication/FingerprintDialog.qml:124
+#, fuzzy
+msgid "Authentication failed!"
+msgstr "Ensaluta eraro"
+
+#: src/app/qml/authentication/FingerprintDialog.qml:135
+msgid "Please retry"
+msgstr ""
+
+#: src/app/qml/authentication/PasswordDialog.qml:35
+msgid "Authentication failed"
+msgstr "Ensaluta eraro"
+
+#: src/app/qml/authentication/PasswordDialog.qml:45
+#, fuzzy
+msgid "Your passphrase is required to access restricted content"
+msgstr "Pasvorto estas nepra por aliri ĉiujn dosierojn"
+
+#: src/app/qml/authentication/PasswordDialog.qml:46
+#, fuzzy
+msgid "Your passcode is required to access restricted content"
+msgstr "Pasvorto estas nepra por aliri ĉiujn dosierojn"
+
+#: src/app/qml/authentication/PasswordDialog.qml:57
+msgid "passphrase (default is 0000 if unset)"
+msgstr ""
+
+#: src/app/qml/authentication/PasswordDialog.qml:57
+msgid "passcode (default is 0000 if unset)"
+msgstr ""
+
+#: src/app/qml/authentication/PasswordDialog.qml:69
+#, fuzzy
+msgid "Authentication failed. Please retry"
+msgstr "Ensaluta eraro"
+
+#: src/app/qml/authentication/PasswordDialog.qml:74
+#, fuzzy
+msgid "Authenticate"
+msgstr "Ensaluta eraro"
+
+#: src/app/qml/backend/FolderListModel.qml:137 src/app/qml/filemanager.qml:200
+#: src/app/qml/filemanager.qml:203
+#, fuzzy, qt-format
+msgid "%1 file"
+msgid_plural "%1 files"
+msgstr[0] "%1 dosiero"
+msgstr[1] "%1 dosiero"
+
+#: src/app/qml/backend/FolderListModel.qml:148
+#, fuzzy
+msgid "Folder"
+msgstr "Nova dosierujo"
+
+#: src/app/qml/components/SingleMediaViewer.qml:317
+msgid "An error has occurred attempting to load media"
+msgstr ""
+
+#: src/app/qml/components/TextualButtonStyle.qml:48
+#: src/app/qml/components/TextualButtonStyle.qml:56
+#: src/app/qml/components/TextualButtonStyle.qml:63
+msgid "Pick"
+msgstr ""
+
+#: src/app/qml/content-hub/FileOpener.qml:27
+msgid "Open with"
+msgstr "Malfermi per"
+
+#: src/app/qml/dialogs/ConfirmExtractDialog.qml:15
+msgid "Extract Archive"
+msgstr "Eltiri dosieron"
+
+#: src/app/qml/dialogs/ConfirmExtractDialog.qml:16
+#, qt-format
+msgid "Are you sure you want to extract '%1' here?"
+msgstr "Ĉu vi volas eltiri '%1' ĉi tie?"
+
+#: src/app/qml/dialogs/ConfirmMultipleDeleteDialog.qml:18
+#: src/app/qml/dialogs/ConfirmSingleDeleteDialog.qml:18
+#, qt-format
+msgid "Are you sure you want to permanently delete '%1'?"
+msgstr "Ĉu vi volas permanente forigi '%1'?"
+
+#: src/app/qml/dialogs/ConfirmMultipleDeleteDialog.qml:18
+#, fuzzy
+msgid "these files"
+msgstr "Alglui dosierojn"
+
+#: src/app/qml/dialogs/ConfirmMultipleDeleteDialog.qml:21
+#: src/app/qml/dialogs/ConfirmSingleDeleteDialog.qml:23
+msgid "Deleting files"
+msgstr "Forigante dosierojn"
+
+#: src/app/qml/dialogs/ConfirmRenameDialog.qml:21
+msgid "Enter a new name"
+msgstr "Tajpu novan nomon"
+
+#: src/app/qml/dialogs/CreateItemDialog.qml:15
+#, fuzzy
+msgid "Create Item"
+msgstr "Krei dosieron"
+
+#: src/app/qml/dialogs/CreateItemDialog.qml:16
+#, fuzzy
+msgid "Enter name for new item"
+msgstr "Enigu la nomon por la nova dosiero"
+
+#: src/app/qml/dialogs/CreateItemDialog.qml:20
+#, fuzzy
+msgid "Item name"
+msgstr "Renomi"
+
+#: src/app/qml/dialogs/CreateItemDialog.qml:26
+msgid "Create file"
+msgstr "Krei dosieron"
+
+#: src/app/qml/dialogs/CreateItemDialog.qml:36
+#, fuzzy, qt-format
+#| msgid "Create file"
+msgid "Created file '%1'"
+msgstr "Krei dosieron"
+
+#: src/app/qml/dialogs/CreateItemDialog.qml:48
+#, fuzzy
+msgid "Create Folder"
+msgstr "Krei dosierujon"
+
+#: src/app/qml/dialogs/CreateItemDialog.qml:56
+#, fuzzy, qt-format
+msgid "Created folder '%1'"
+msgstr "Krei dosierujon"
+
+#: src/app/qml/dialogs/ExtractingDialog.qml:23
+#, qt-format
+msgid "Extracting archive '%1'"
+msgstr "Eltirante dosieron '%1'"
+
+#: src/app/qml/dialogs/ExtractingDialog.qml:35
+#: src/app/qml/dialogs/NotifyDialog.qml:30
+#: src/app/qml/dialogs/templates/ConfirmDialog.qml:33
+#: src/app/qml/dialogs/templates/ConfirmDialogWithInput.qml:49
+msgid "OK"
+msgstr "Bone"
+
+#: src/app/qml/dialogs/ExtractingDialog.qml:59
+msgid "Extracting failed"
+msgstr "Eltirado malsukcesis"
+
+#: src/app/qml/dialogs/ExtractingDialog.qml:60
+#, qt-format
+msgid "Extracting the archive '%1' failed."
+msgstr "Eltirado de la dosiero '%1' malsukcesis."
+
+#: src/app/qml/dialogs/FileActionDialog.qml:30
+msgid "Choose action"
+msgstr "Elekti agon"
+
+#: src/app/qml/dialogs/FileActionDialog.qml:31
+#, qt-format
+msgid "For file: %1"
+msgstr "Por dosiero: %1"
+
+#: src/app/qml/dialogs/FileActionDialog.qml:36
+msgid "Open"
+msgstr "Malfermi"
+
+#: src/app/qml/dialogs/FileOperationProgressDialog.qml:27
+msgid "Operation in progress"
+msgstr "Okazanta operacio"
+
+#: src/app/qml/dialogs/FileOperationProgressDialog.qml:29
+msgid "File operation"
+msgstr "Dosiero-operacio"
+
+#: src/app/qml/dialogs/NetAuthenticationDialog.qml:45
+msgid "User"
+msgstr "Uzulo"
+
+#: src/app/qml/dialogs/NetAuthenticationDialog.qml:58
+msgid "Password"
+msgstr "Pasvorto"
+
+#: src/app/qml/dialogs/NetAuthenticationDialog.qml:72
+msgid "Save password"
+msgstr "Konservi pasvorton"
+
+#: src/app/qml/dialogs/NetAuthenticationDialog.qml:108
+msgid "Ok"
+msgstr "Bone"
+
+#: src/app/qml/dialogs/OpenArchiveDialog.qml:8
+msgid "Archive file"
+msgstr "Arkiva dosiero"
+
+#: src/app/qml/dialogs/OpenArchiveDialog.qml:9
+msgid "Do you want to extract the archive here?"
+msgstr "Ĉu vi volas eltiri la dosieron ĉi tie?"
+
+#: src/app/qml/dialogs/OpenArchiveDialog.qml:28
+#: src/app/qml/dialogs/OpenWithDialog.qml:44 src/app/qml/ui/MediaViewer.qml:87
+msgid "Open with another app"
+msgstr "Malfermi per alia aplikaĵo"
+
+#: src/app/qml/dialogs/OpenWithDialog.qml:8
+#, fuzzy
+msgid "Open file"
+msgstr "Malfermi per"
+
+#: src/app/qml/dialogs/OpenWithDialog.qml:9
+#, fuzzy
+msgid "What do you want to do with the clicked file?"
+msgstr "Ĉu vi volas eltiri la dosieron ĉi tie?"
+
+#: src/app/qml/dialogs/OpenWithDialog.qml:22
+msgid "Preview"
+msgstr ""
+
+#: src/app/qml/filemanager.qml:200
+msgid "successfully saved: "
+msgstr ""
+
+#: src/app/qml/filemanager.qml:203
+#, fuzzy
+#| msgid "File saved"
+msgid "failed to save: "
+msgstr "Dosiero konservita"
+
+#: src/app/qml/filemanager.qml:205
+#, fuzzy, qt-format
+#| msgid "Saved to: %1"
+msgid "into: %1"
+msgstr "Konservita en: %1"
+
+#: src/app/qml/filemanager.qml:209
+msgid ""
+"Warning: Content-Hub does not overwrite existing files. The following were "
+"detected:"
+msgstr ""
+
+#: src/app/qml/filemanager.qml:219
+msgid "Import Results"
+msgstr ""
+
+#: src/app/qml/ui/FileDetailsPopover.qml:34
+msgid "Readable"
+msgstr "Legebla"
+
+#: src/app/qml/ui/FileDetailsPopover.qml:37
+msgid "Writable"
+msgstr "Skribebla"
+
+#: src/app/qml/ui/FileDetailsPopover.qml:40
+msgid "Executable"
+msgstr "Plenumigebla"
+
+#: src/app/qml/ui/FileDetailsPopover.qml:100
+msgid "Where:"
+msgstr ""
+
+#: src/app/qml/ui/FileDetailsPopover.qml:127
+#, fuzzy
+msgid "Created:"
+msgstr "Krei dosierujon"
+
+#: src/app/qml/ui/FileDetailsPopover.qml:141
+msgid "Modified:"
+msgstr "Modifita:"
+
+#: src/app/qml/ui/FileDetailsPopover.qml:155
+msgid "Accessed:"
+msgstr "Atingita:"
+
+#: src/app/qml/ui/FileDetailsPopover.qml:176
+msgid "Permissions:"
+msgstr "Permesoj:"
+
+#: src/app/qml/ui/FileDetailsPopover.qml:184
+msgid "Close"
+msgstr "Fermi"
+
+#: src/app/qml/ui/FolderListPage.qml:268 src/app/qml/ui/FolderListPage.qml:324
+msgid "Restricted access"
+msgstr ""
+
+#: src/app/qml/ui/FolderListPage.qml:272
+msgid ""
+"Authentication is required in order to see all the content of this folder."
+msgstr ""
+
+#: src/app/qml/ui/FolderListPage.qml:310
+msgid "No files"
+msgstr "Ne estas dosieroj"
+
+#: src/app/qml/ui/FolderListPage.qml:311
+msgid "This folder is empty."
+msgstr ""
+
+#: src/app/qml/ui/FolderListPage.qml:325
+msgid "Authentication is required in order to see the content of this folder."
+msgstr ""
+
+#: src/app/qml/ui/FolderListPage.qml:340
+msgid "File operation error"
+msgstr "Dosier-operacia eraro"
+
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:64
+#, qt-format
+msgid "%1 item selected"
+msgid_plural "%1 items selected"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:76
+msgid "Search Results"
+msgstr ""
+
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:90
+#, fuzzy
+msgid "Save here"
+msgstr "Konservi"
+
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:92
+#, qt-format
+msgid "Select files (%1 selected)"
+msgstr ""
+
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:95
+#, fuzzy, qt-format
+msgid "%1 item"
+msgid_plural "%1 items"
+msgstr[0] "eroj"
+msgstr[1] "eroj"
+
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:121
+msgid "Search..."
+msgstr ""
+
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:195
+#, fuzzy
+#| msgid "Contents:"
+msgid "File Contents"
+msgstr "Enhavo:"
+
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:211
+msgid "Recursive"
+msgstr ""
+
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:212
+msgid "Note: Slow in large directories"
+msgstr ""
+
+#: src/app/qml/ui/MediaViewer.qml:70
+msgid "No media"
+msgstr ""
+
+#: src/app/qml/ui/MediaViewer.qml:76
+msgid "Play"
+msgstr ""
+
+#: src/app/qml/ui/MediaViewer.qml:76
+msgid "Pause"
+msgstr ""
+
+#: src/app/qml/ui/MediaViewer.qml:101
+msgid "Media Info"
+msgstr ""
+
+#: src/app/qml/ui/MediaViewer.qml:211
+msgid "No media files in current folder"
+msgstr ""
+
+#: src/app/qml/ui/ViewPopover.qml:24
+msgid "Show Hidden Files"
+msgstr "Montri kaŝitajn dosierojn"
+
+#: src/app/qml/ui/ViewPopover.qml:42
+#, fuzzy
+#| msgid "File operation"
+msgid "Default open action"
+msgstr "Dosiero-operacio"
+
+#: src/app/qml/ui/ViewPopover.qml:55
+msgid "View As"
+msgstr "Vidi kiel"
+
+#: src/app/qml/ui/ViewPopover.qml:57
+msgid "List"
+msgstr "Listo"
+
+#: src/app/qml/ui/ViewPopover.qml:57
+msgid "Icons"
+msgstr "Piktogramoj"
+
+#: src/app/qml/ui/ViewPopover.qml:62
+msgid "Grid size"
+msgstr ""
+
+#: src/app/qml/ui/ViewPopover.qml:65 src/app/qml/ui/ViewPopover.qml:73
+msgid "S"
+msgstr ""
+
+#: src/app/qml/ui/ViewPopover.qml:65 src/app/qml/ui/ViewPopover.qml:73
+msgid "M"
+msgstr ""
+
+#: src/app/qml/ui/ViewPopover.qml:65 src/app/qml/ui/ViewPopover.qml:73
+msgid "L"
+msgstr ""
+
+#: src/app/qml/ui/ViewPopover.qml:65 src/app/qml/ui/ViewPopover.qml:73
+msgid "XL"
+msgstr ""
+
+#: src/app/qml/ui/ViewPopover.qml:70
+#, fuzzy
+msgid "List size"
+msgstr "Listo"
+
+#: src/app/qml/ui/ViewPopover.qml:78
+msgid "Sort By"
+msgstr "Ordigi laŭ"
+
+#: src/app/qml/ui/ViewPopover.qml:80
+msgid "Name"
+msgstr "Nomo"
+
+#: src/app/qml/ui/ViewPopover.qml:80
+msgid "Date"
+msgstr "Dato"
+
+#: src/app/qml/ui/ViewPopover.qml:80
+#, fuzzy
+msgid "Size"
+msgstr "Grando:"
+
+#: src/app/qml/ui/ViewPopover.qml:85
+msgid "Sort Order"
+msgstr "Montro-ordigo"
+
+#: src/app/qml/ui/ViewPopover.qml:92
+msgid "Theme"
+msgstr "Etoso"
+
+#: src/app/qml/ui/ViewPopover.qml:94
+msgid "System"
+msgstr ""
+
+#: src/app/qml/ui/ViewPopover.qml:94
+msgid "Light"
+msgstr ""
+
+#: src/app/qml/ui/ViewPopover.qml:94
+msgid "Dark"
+msgstr ""
+
+#: src/app/qml/ui/ViewPopover.qml:104
+#, fuzzy
+#| msgid " it needs Authentication"
+msgid "Full access authentication"
+msgstr " ensaluto nepras"
+
+#: src/app/qml/views/FolderDelegateActions.qml:41
+msgid "Folder not accessible"
+msgstr "Dosierujo ne alirebla"
+
+#. TRANSLATORS: this refers to a folder name
+#: src/app/qml/views/FolderDelegateActions.qml:43
+#, qt-format
+msgid "Can not access %1"
+msgstr "Ne eblas aliri %1"
+
+#: src/app/qml/views/FolderDelegateActions.qml:187
+msgid "Could not rename"
+msgstr "Ne eblis renomi"
+
+#: src/app/qml/views/FolderDelegateActions.qml:188
+#, fuzzy
+msgid ""
+"Insufficient permissions, name contains special chars (e.g. '/'), or already "
+"exists"
+msgstr "Ĉu nesufiĉaj permesoj aŭ nomo jam ekzistanta?"
+
+#: src/app/qml/views/FolderListView.qml:87
+msgid "Directories"
+msgstr ""
+
+#: src/app/qml/views/FolderListView.qml:87
+msgid "Files"
+msgstr "Dosieroj"
+
+#: src/plugin/folderlistmodel/dirmodel.cpp:385
+msgid "Unknown"
+msgstr "Nekonato"
+
+#: src/plugin/folderlistmodel/dirmodel.cpp:511
+msgid "path or url may not exist or cannot be read"
+msgstr "La dosiervojo aŭ la retadreso ne ekzistas aŭ ne estas legebla"
+
+#: src/plugin/folderlistmodel/dirmodel.cpp:778
+msgid "Rename error"
+msgstr "Renoma eraro"
+
+#: src/plugin/folderlistmodel/dirmodel.cpp:801
+msgid "Error creating new folder"
+msgstr "Eraro dum la kreado de nova dosierujo"
+
+#: src/plugin/folderlistmodel/dirmodel.cpp:828
+msgid "Touch file error"
+msgstr ""
+
+#: src/plugin/folderlistmodel/dirmodel.cpp:1451
+msgid "items"
+msgstr "eroj"
+
+#: src/plugin/folderlistmodel/filesystemaction.cpp:320
+msgid "File or Directory does not exist"
+msgstr "Dosiero aŭ dosierujo ne ekzistas"
+
+#: src/plugin/folderlistmodel/filesystemaction.cpp:321
+msgid " does not exist"
+msgstr " ne ekzistas"
+
+#: src/plugin/folderlistmodel/filesystemaction.cpp:326
+msgid "Cannot access File or Directory"
+msgstr "Ne eblas aliri dosieron aŭ dosierujon"
+
+#: src/plugin/folderlistmodel/filesystemaction.cpp:327
+msgid " it needs Authentication"
+msgstr " ensaluto nepras"
+
+#: src/plugin/folderlistmodel/filesystemaction.cpp:361
+msgid "Cannot copy/move items"
+msgstr "Ne eblas kopii/movi erojn"
+
+#: src/plugin/folderlistmodel/filesystemaction.cpp:362
+#: src/plugin/folderlistmodel/filesystemaction.cpp:1487
+msgid "no write permission on folder "
+msgstr "ne estas skribo-permesoj en la dosierujo "
+
+#: src/plugin/folderlistmodel/filesystemaction.cpp:642
+msgid "Could not remove the item "
+msgstr "Ne eblis forigi eron "
+
+#: src/plugin/folderlistmodel/filesystemaction.cpp:680
+msgid "Could not find a suitable name to backup"
+msgstr "Ne eblis trovi adekvatan nomon por fari savkopion"
+
+#: src/plugin/folderlistmodel/filesystemaction.cpp:733
+msgid "Could not create the directory"
+msgstr "Ne eblis krei la dosierujon"
+
+#: src/plugin/folderlistmodel/filesystemaction.cpp:738
+msgid "Could not create link to"
+msgstr "Ne eblis krei ligilon al"
+
+#: src/plugin/folderlistmodel/filesystemaction.cpp:746
+msgid "Could not set permissions to dir"
+msgstr "Ne eblis starigi permesojn por la dosierujo"
+
+#: src/plugin/folderlistmodel/filesystemaction.cpp:756
+msgid "Could not open file"
+msgstr "Ne eblis malfermi dosieron"
+
+#: src/plugin/folderlistmodel/filesystemaction.cpp:772
+msgid "There is no space to copy"
+msgstr "Ne estas spaco por kopii"
+
+#: src/plugin/folderlistmodel/filesystemaction.cpp:780
+msgid "Could not create file"
+msgstr "Ne eblis krei dosieron"
+
+#: src/plugin/folderlistmodel/filesystemaction.cpp:837
+msgid "Could not remove the directory/file "
+msgstr "Ne eblis forigi la dosierujon/dosieron "
+
+#: src/plugin/folderlistmodel/filesystemaction.cpp:850
+msgid "Could not move the directory/file "
+msgstr "Ne eblis movi la dosierujon/dosieron "
+
+#: src/plugin/folderlistmodel/filesystemaction.cpp:1089
+msgid "Write error in "
+msgstr "Skriba eraro en "
+
+#: src/plugin/folderlistmodel/filesystemaction.cpp:1101
+msgid "Read error in "
+msgstr "Lega eraro en "
+
+#: src/plugin/folderlistmodel/filesystemaction.cpp:1318
+msgid " Copy"
+msgstr " Kopii"
+
+#: src/plugin/folderlistmodel/filesystemaction.cpp:1371
+msgid "Set permissions error in "
+msgstr "Starigo-permesa eraro en "
+
+#: src/plugin/folderlistmodel/filesystemaction.cpp:1437
+msgid "Could not create trash info file"
+msgstr "Ne eblis krei rubujan informo-dosieron"
+
+#: src/plugin/folderlistmodel/filesystemaction.cpp:1449
+msgid "Could not remove the trash info file"
+msgstr "Ne eblis forigi informo-rubujan dosieron"
+
+#: src/plugin/folderlistmodel/filesystemaction.cpp:1479
+#: src/plugin/folderlistmodel/filesystemaction.cpp:1486
+msgid "Cannot move items"
+msgstr "Ne eblas movi erojn"
+
+#: src/plugin/folderlistmodel/filesystemaction.cpp:1481
+msgid "origin and destination folders are the same"
+msgstr "origina kaj cela dosierujoj estas la sama"
+
+#: src/plugin/folderlistmodel/filesystemaction.cpp:1524
+msgid "There is no space to download"
+msgstr "Ne estas spaco por elŝuti"
+
+#: src/plugin/folderlistmodel/smb/qsambaclient/src/smbusershare.cpp:72
+msgid "net tool not found, check samba installation"
+msgstr "retilo ne trovita, kontrolu la instalon de Samba"
+
+#: src/plugin/folderlistmodel/smb/qsambaclient/src/smbusershare.cpp:80
+msgid "cannot write in "
+msgstr "ne eblas skribi en "
+
+#, fuzzy
+#~| msgid "Clear clipboard"
+#~ msgid "Cleared clipboard"
+#~ msgstr "Vakigi tondejon"
+
+#~ msgid "Paste files"
+#~ msgstr "Alglui dosierojn"
+
+#, fuzzy
+#~| msgid "Paste files"
+#~ msgid "Pasted item"
+#~ msgid_plural "Pasted items"
+#~ msgstr[0] "Alglui dosierojn"
+#~ msgstr[1] "Alglui dosierojn"
+
+#~ msgid "/usr/share/lomiri-filemanager-app/filemanager.svg"
+#~ msgstr "/usr/share/lomiri-filemanager-app/filemanager.svg"
+
+#, fuzzy
+#~ msgid "Select None"
+#~ msgstr "Selekti"
+
+#, fuzzy, qt-format
+#~ msgid "%1 files"
+#~ msgstr "%1 dosiero"
+
+#, qt-format
+#~ msgid "File %1"
+#~ msgstr "Dosiero %1"
+
+#, qt-format
+#~ msgid "%1 Files"
+#~ msgstr "%1 Dosieroj"
+
+#~ msgid "About Application"
+#~ msgstr "Pri la aplikaĵo"
+
+#~ msgid ""
+#~ "The <b>Application</b> example demonstrates how to write modern GUI "
+#~ "applications using Qt, with a menu bar, toolbars, and a status bar."
+#~ msgstr ""
+#~ "La ekzemplo de <b>Aplikaĵo</b> montras kiel skribi modernan grafikan "
+#~ "interfacon por aplikaĵoj uzante Qt, kun menubreto, ilobretoj kaj "
+#~ "statobreto."
+
+#~ msgid "&New"
+#~ msgstr "&Nova"
+
+#~ msgid "Create a new file"
+#~ msgstr "Krei novan dosieron"
+
+#~ msgid "&Open..."
+#~ msgstr "&Malfermi..."
+
+#~ msgid "Open an existing file"
+#~ msgstr "Malfermi ekzistantan dosieron"
+
+#~ msgid "&Save"
+#~ msgstr "&Konservi"
+
+#~ msgid "Save the document to disk"
+#~ msgstr "Konservi la dokumenton en la disko"
+
+#~ msgid "Save &As..."
+#~ msgstr "Konservi k&iel..."
+
+#~ msgid "Save the document under a new name"
+#~ msgstr "Konservi la dokumenton sub nova nomo"
+
+#~ msgid "E&xit"
+#~ msgstr "&Eliri"
+
+#~ msgid "Exit the application"
+#~ msgstr "Eliri el la aplikaĵo"
+
+#~ msgid "Cu&t"
+#~ msgstr "El&tondi"
+
+#~ msgid "Cut the current selection's contents to the clipboard"
+#~ msgstr "Eltondi la nunan selekton al la tondejo"
+
+#~ msgid "&Copy"
+#~ msgstr "K&opii"
+
+#~ msgid "Copy the current selection's contents to the clipboard"
+#~ msgstr "Kopii la nunan selekton al la tondejo"
+
+#~ msgid "&Paste"
+#~ msgstr "&Alglui"
+
+#~ msgid "Paste the clipboard's contents into the current selection"
+#~ msgstr "Alglui la tondejan enhavon en la nunan selekton"
+
+#~ msgid "&About"
+#~ msgstr "&Pri"
+
+#~ msgid "Show the application's About box"
+#~ msgstr "Montri la aplikaĵan Pri-informon"
+
+#~ msgid "About &Qt"
+#~ msgstr "Pri &Qt"
+
+#~ msgid "Show the Qt library's About box"
+#~ msgstr "Montri la informon pri Qt biblioteko"
+
+#~ msgid "&File"
+#~ msgstr "&Dosiero"
+
+#~ msgid "&Edit"
+#~ msgstr "&Redakti"
+
+#~ msgid "&Help"
+#~ msgstr "&Helpo"
+
+#~ msgid "Edit"
+#~ msgstr "Redakti"
+
+#~ msgid "Ready"
+#~ msgstr "Preta"
+
+#~ msgid "Application"
+#~ msgstr "Aplikaĵo"
+
+#~ msgid ""
+#~ "The document has been modified.\n"
+#~ "Do you want to save your changes?"
+#~ msgstr ""
+#~ "La dokumento estis modifita.\n"
+#~ "Ĉu vi volas konservi la ŝanĝojn?"
+
+#~ msgid ""
+#~ "Cannot read file %1:\n"
+#~ "%2."
+#~ msgstr ""
+#~ "Ne eblas la lego de la dosiero %1:\n"
+#~ "%2."
+
+#~ msgid "File loaded"
+#~ msgstr "Dosiero ŝarĝita"
+
+#~ msgid ""
+#~ "Cannot write file %1:\n"
+#~ "%2."
+#~ msgstr ""
+#~ "Ne eblas skribi la dosieron %1:\n"
+#~ "%2."
+
+#~ msgid "%1 (%2 file)"
+#~ msgid_plural "%1 (%2 files)"
+#~ msgstr[0] "%1 (%2 dosiero)"
+#~ msgstr[1] "%1 (%2 dosieroj)"
+
+#~ msgid "Device"
+#~ msgstr "Aparato"
+
+#~ msgid "Change app settings"
+#~ msgstr "Ŝanĝi aplikaĵajn agordojn"
+
+#~ msgid "password"
+#~ msgstr "pasvorto"
+
+#~ msgid "Path:"
+#~ msgstr "Vojo:"
+
+#~ msgid "Unlock full access"
+#~ msgstr "Malŝlosi plenan aliron"
+
+#~ msgid "Enter name for new folder"
+#~ msgstr "Enigu la nomon por la nova dosierujo"
+
+#~ msgid "~/Desktop"
+#~ msgstr "~/Labortablo"
+
+#~ msgid "~/Public"
+#~ msgstr "~/Publikujo"
+
+#~ msgid "~/Programs"
+#~ msgstr "~/Programujo"
+
+#~ msgid "~/Templates"
+#~ msgstr "~/Ŝablonujo"
+
+#~ msgid "Home"
+#~ msgstr "Hejmo"
+
+#~ msgid "Network"
+#~ msgstr "Reto"
+
+#~ msgid "Go To Location"
+#~ msgstr "Iri al loko"
+
+#~ msgid "Enter a location to go to:"
+#~ msgstr "Enigu lokon por iri tien:"
+
+#~ msgid "Location..."
+#~ msgstr "Loko..."
+
+#~ msgid "Go"
+#~ msgstr "Iri"
+
+#~ msgid "Show Advanced Features"
+#~ msgstr "Montri altnivelajn trajtojn"
+
+#~ msgid "Ascending"
+#~ msgstr "Kreska"
+
+#~ msgid "Descending"
+#~ msgstr "Malkreska"
+
+#~ msgid "Filter"
+#~ msgstr "Filtrilo"

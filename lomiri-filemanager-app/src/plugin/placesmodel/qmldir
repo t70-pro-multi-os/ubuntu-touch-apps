@@ -1,0 +1,2 @@
+module Lomiri.FileManager.PlacesModel
+plugin PlacesModel

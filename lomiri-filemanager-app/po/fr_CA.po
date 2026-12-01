@@ -1,0 +1,896 @@
+# French (Canada) translation for ubuntu-filemanager-app
+# Copyright (c) 2016 Rosetta Contributors and Canonical Ltd 2016
+# This file is distributed under the same license as the ubuntu-filemanager-app package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2016.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: ubuntu-filemanager-app\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-06-25 07:41+0000\n"
+"PO-Revision-Date: 2021-03-13 12:33+0000\n"
+"Last-Translator: Ryan Argente <rargente@lonerider.one>\n"
+"Language-Team: French (Canada) <https://translate.ubports.com/projects/"
+"ubports/filemanager-app/fr_CA/>\n"
+"Language: fr_CA\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n > 1;\n"
+"X-Generator: Weblate 3.11.3\n"
+"X-Launchpad-Export-Date: 2017-04-08 06:04+0000\n"
+
+#: lomiri-filemanager-app.desktop.in:7
+#, fuzzy
+#| msgid "File Manager"
+msgid "filemanager.svg"
+msgstr "Gestionnaire de fichiers"
+
+#: lomiri-filemanager-app.desktop.in:8
+msgid "File Manager"
+msgstr "Gestionnaire de fichiers"
+
+#: lomiri-filemanager-app.desktop.in:9
+msgid "folder;manager;explore;disk;filesystem;"
+msgstr "dossier;gestionnaire;explorer;disque;système de fichiers;"
+
+#: src/app/qml/actions/AddBookmark.qml:6
+msgid "Add bookmark"
+msgstr "Ajouter un favori"
+
+#: src/app/qml/actions/ArchiveExtract.qml:6
+#: src/app/qml/dialogs/OpenArchiveDialog.qml:18
+#: src/app/qml/dialogs/OpenWithDialog.qml:33
+msgid "Extract archive"
+msgstr "Extraire le fichier compressé"
+
+#: src/app/qml/actions/Cancel.qml:6
+#: src/app/qml/authentication/FingerprintDialog.qml:68
+#: src/app/qml/authentication/PasswordDialog.qml:80
+#: src/app/qml/dialogs/CreateItemDialog.qml:67
+#: src/app/qml/dialogs/ExtractingDialog.qml:44
+#: src/app/qml/dialogs/FileActionDialog.qml:46
+#: src/app/qml/dialogs/FileOperationProgressDialog.qml:44
+#: src/app/qml/dialogs/NetAuthenticationDialog.qml:96
+#: src/app/qml/dialogs/OpenArchiveDialog.qml:37
+#: src/app/qml/dialogs/OpenWithDialog.qml:67
+#: src/app/qml/dialogs/templates/ConfirmDialog.qml:45
+#: src/app/qml/dialogs/templates/ConfirmDialogWithInput.qml:60
+msgid "Cancel"
+msgstr "Annuler"
+
+#: src/app/qml/actions/Delete.qml:5
+#: src/app/qml/dialogs/ConfirmMultipleDeleteDialog.qml:17
+#: src/app/qml/dialogs/ConfirmSingleDeleteDialog.qml:17
+msgid "Delete"
+msgstr "Supprimer"
+
+#: src/app/qml/actions/FileClearSelection.qml:8
+msgid "Clear clipboard"
+msgstr "Vider le presse-papiers"
+
+#: src/app/qml/actions/FileCopy.qml:5
+msgid "Copy"
+msgstr "Copier"
+
+#: src/app/qml/actions/FileCut.qml:5
+msgid "Cut"
+msgstr "Couper"
+
+#: src/app/qml/actions/FilePaste.qml:30
+#, qt-format
+msgid "Paste %1 file"
+msgid_plural "Paste %1 files"
+msgstr[0] "Coller %1 fichier"
+msgstr[1] "Coller %1 fichiers"
+
+#: src/app/qml/actions/GoBack.qml:5
+msgid "Go back"
+msgstr "Précédent"
+
+#: src/app/qml/actions/GoNext.qml:5
+msgid "Go next"
+msgstr "Suivant"
+
+#: src/app/qml/actions/GoTo.qml:6
+msgid "Go To"
+msgstr "Aller à"
+
+#: src/app/qml/actions/NewItem.qml:6
+msgid "New Item"
+msgstr "Nouvel élément"
+
+#: src/app/qml/actions/OpenAdvanced.qml:6
+#, fuzzy
+#| msgid "Open with"
+msgid "Open with..."
+msgstr "Ouvrir avec"
+
+#: src/app/qml/actions/PlacesBookmarks.qml:6 src/app/qml/ui/PlacesPage.qml:16
+msgid "Places"
+msgstr "Raccourcis"
+
+#: src/app/qml/actions/Properties.qml:6
+#: src/app/qml/dialogs/OpenWithDialog.qml:58
+msgid "Properties"
+msgstr "Propriétés"
+
+#: src/app/qml/actions/Rename.qml:5
+#: src/app/qml/dialogs/ConfirmRenameDialog.qml:20
+msgid "Rename"
+msgstr "Renommer"
+
+#: src/app/qml/actions/Search.qml:7
+msgid "Search"
+msgstr ""
+
+#: src/app/qml/actions/Select.qml:6
+msgid "Select"
+msgstr "Choisir"
+
+#: src/app/qml/actions/SelectUnselectAll.qml:6
+#, fuzzy
+#| msgid "Select All"
+msgid "Deselect all"
+msgstr "Tout sélectionner"
+
+#: src/app/qml/actions/SelectUnselectAll.qml:6
+#, fuzzy
+#| msgid "Select All"
+msgid "Select all"
+msgstr "Tout sélectionner"
+
+#: src/app/qml/actions/Settings.qml:6
+msgid "Settings"
+msgstr "Paramètres"
+
+#: src/app/qml/actions/Share.qml:5 src/app/qml/ui/MediaViewer.qml:94
+msgid "Share"
+msgstr "Partager"
+
+#: src/app/qml/actions/TabsAdd.qml:5
+msgid "Add tab"
+msgstr "Ajouter un onglet"
+
+#: src/app/qml/actions/TabsCloseThis.qml:5
+msgid "Close this tab"
+msgstr "Fermer cet onglet"
+
+#: src/app/qml/actions/TabsOpenInNewTab.qml:5
+msgid "Open in a new tab"
+msgstr "Ouvrir dans un nouvel onglet"
+
+#: src/app/qml/actions/Terminal.qml:5
+msgid "Open Terminal Here"
+msgstr ""
+
+#: src/app/qml/actions/UnlockFullAccess.qml:6
+msgid "Unlock"
+msgstr "Déverrouiller"
+
+#: src/app/qml/authentication/FingerprintDialog.qml:26
+#: src/app/qml/authentication/PasswordDialog.qml:43
+#: src/app/qml/dialogs/NetAuthenticationDialog.qml:28
+msgid "Authentication required"
+msgstr "Authentification exigée"
+
+#: src/app/qml/authentication/FingerprintDialog.qml:27
+msgid "Use your fingerprint to access restricted content"
+msgstr "Utiliser votre empreinte digitale pour accéder au contenu restreint"
+
+#. TRANSLATORS: "Touch" here is a verb
+#: src/app/qml/authentication/FingerprintDialog.qml:55
+msgid "Touch sensor"
+msgstr "Appuyez sur le capteur"
+
+#: src/app/qml/authentication/FingerprintDialog.qml:60
+msgid "Use password"
+msgstr "Utiliser un mot de passe"
+
+#: src/app/qml/authentication/FingerprintDialog.qml:124
+msgid "Authentication failed!"
+msgstr "Échec lors de l'authentification!"
+
+#: src/app/qml/authentication/FingerprintDialog.qml:135
+msgid "Please retry"
+msgstr "Veuillez réessayer"
+
+#: src/app/qml/authentication/PasswordDialog.qml:35
+msgid "Authentication failed"
+msgstr "Échec lors de l'authentification"
+
+#: src/app/qml/authentication/PasswordDialog.qml:45
+msgid "Your passphrase is required to access restricted content"
+msgstr "Votre phrase secrète est exigé pour accéder au contenu restreint"
+
+#: src/app/qml/authentication/PasswordDialog.qml:46
+msgid "Your passcode is required to access restricted content"
+msgstr "Votre mot de passe est exigé pour accéder au contenu restreint"
+
+#: src/app/qml/authentication/PasswordDialog.qml:57
+msgid "passphrase (default is 0000 if unset)"
+msgstr "phrase secrète (0000 par défaut)"
+
+#: src/app/qml/authentication/PasswordDialog.qml:57
+msgid "passcode (default is 0000 if unset)"
+msgstr "mot de passe (0000 par défaut)"
+
+#: src/app/qml/authentication/PasswordDialog.qml:69
+msgid "Authentication failed. Please retry"
+msgstr "Échec lors de l'authentification. Veuillez réessayer"
+
+#: src/app/qml/authentication/PasswordDialog.qml:74
+msgid "Authenticate"
+msgstr "S'authentifier"
+
+#: src/app/qml/backend/FolderListModel.qml:137 src/app/qml/filemanager.qml:200
+#: src/app/qml/filemanager.qml:203
+#, fuzzy, qt-format
+#| msgid "%1 file"
+msgid "%1 file"
+msgid_plural "%1 files"
+msgstr[0] "%1 fichier"
+msgstr[1] "%1 fichier"
+
+#: src/app/qml/backend/FolderListModel.qml:148
+msgid "Folder"
+msgstr "Dossier"
+
+#: src/app/qml/components/SingleMediaViewer.qml:317
+msgid "An error has occurred attempting to load media"
+msgstr ""
+
+#: src/app/qml/components/TextualButtonStyle.qml:48
+#: src/app/qml/components/TextualButtonStyle.qml:56
+#: src/app/qml/components/TextualButtonStyle.qml:63
+msgid "Pick"
+msgstr "Choisir"
+
+#: src/app/qml/content-hub/FileOpener.qml:27
+msgid "Open with"
+msgstr "Ouvrir avec"
+
+#: src/app/qml/dialogs/ConfirmExtractDialog.qml:15
+msgid "Extract Archive"
+msgstr "Extraire le fichier compressé"
+
+#: src/app/qml/dialogs/ConfirmExtractDialog.qml:16
+#, qt-format
+msgid "Are you sure you want to extract '%1' here?"
+msgstr "Voulez-vous vraiment extraire « %1 » ici?"
+
+#: src/app/qml/dialogs/ConfirmMultipleDeleteDialog.qml:18
+#: src/app/qml/dialogs/ConfirmSingleDeleteDialog.qml:18
+#, qt-format
+msgid "Are you sure you want to permanently delete '%1'?"
+msgstr "Voulez-vous vraiment supprimer définitivement « %1 »?"
+
+#: src/app/qml/dialogs/ConfirmMultipleDeleteDialog.qml:18
+msgid "these files"
+msgstr "ces fichiers"
+
+#: src/app/qml/dialogs/ConfirmMultipleDeleteDialog.qml:21
+#: src/app/qml/dialogs/ConfirmSingleDeleteDialog.qml:23
+msgid "Deleting files"
+msgstr "Suppression des fichiers"
+
+#: src/app/qml/dialogs/ConfirmRenameDialog.qml:21
+msgid "Enter a new name"
+msgstr "Saisir un nouveau nom"
+
+#: src/app/qml/dialogs/CreateItemDialog.qml:15
+msgid "Create Item"
+msgstr "Créer un élément"
+
+#: src/app/qml/dialogs/CreateItemDialog.qml:16
+msgid "Enter name for new item"
+msgstr "Saisir un nom pour le nouvel élément"
+
+#: src/app/qml/dialogs/CreateItemDialog.qml:20
+msgid "Item name"
+msgstr "Nom de l’élément"
+
+#: src/app/qml/dialogs/CreateItemDialog.qml:26
+msgid "Create file"
+msgstr "Créer un fichier"
+
+#: src/app/qml/dialogs/CreateItemDialog.qml:36
+#, fuzzy, qt-format
+#| msgid "Create file"
+msgid "Created file '%1'"
+msgstr "Créer un fichier"
+
+#: src/app/qml/dialogs/CreateItemDialog.qml:48
+msgid "Create Folder"
+msgstr "Créer un dossier"
+
+#: src/app/qml/dialogs/CreateItemDialog.qml:56
+#, fuzzy, qt-format
+#| msgid "Create Folder"
+msgid "Created folder '%1'"
+msgstr "Créer un dossier"
+
+#: src/app/qml/dialogs/ExtractingDialog.qml:23
+#, qt-format
+msgid "Extracting archive '%1'"
+msgstr "Extraction du fichier compressé « %1 »"
+
+#: src/app/qml/dialogs/ExtractingDialog.qml:35
+#: src/app/qml/dialogs/NotifyDialog.qml:30
+#: src/app/qml/dialogs/templates/ConfirmDialog.qml:33
+#: src/app/qml/dialogs/templates/ConfirmDialogWithInput.qml:49
+msgid "OK"
+msgstr "OK"
+
+#: src/app/qml/dialogs/ExtractingDialog.qml:59
+msgid "Extracting failed"
+msgstr "Échec lors de l'extraction"
+
+#: src/app/qml/dialogs/ExtractingDialog.qml:60
+#, qt-format
+msgid "Extracting the archive '%1' failed."
+msgstr "Échec lors de l'extraction du fichier compressé « %1 »."
+
+#: src/app/qml/dialogs/FileActionDialog.qml:30
+msgid "Choose action"
+msgstr "Choisir une action"
+
+#: src/app/qml/dialogs/FileActionDialog.qml:31
+#, qt-format
+msgid "For file: %1"
+msgstr "Pour le fichier : %1"
+
+#: src/app/qml/dialogs/FileActionDialog.qml:36
+msgid "Open"
+msgstr "Ouvrir"
+
+#: src/app/qml/dialogs/FileOperationProgressDialog.qml:27
+msgid "Operation in progress"
+msgstr "Opération en cours"
+
+#: src/app/qml/dialogs/FileOperationProgressDialog.qml:29
+msgid "File operation"
+msgstr "Opération sur fichier"
+
+#: src/app/qml/dialogs/NetAuthenticationDialog.qml:45
+msgid "User"
+msgstr "Utilisateur"
+
+#: src/app/qml/dialogs/NetAuthenticationDialog.qml:58
+msgid "Password"
+msgstr "Mot de passe"
+
+#: src/app/qml/dialogs/NetAuthenticationDialog.qml:72
+msgid "Save password"
+msgstr "Enregistrer le mot de passe"
+
+#: src/app/qml/dialogs/NetAuthenticationDialog.qml:108
+msgid "Ok"
+msgstr "OK"
+
+#: src/app/qml/dialogs/OpenArchiveDialog.qml:8
+msgid "Archive file"
+msgstr "Fichier compressé"
+
+#: src/app/qml/dialogs/OpenArchiveDialog.qml:9
+msgid "Do you want to extract the archive here?"
+msgstr "Voulez-vous extraire le fichier compressé ici?"
+
+#: src/app/qml/dialogs/OpenArchiveDialog.qml:28
+#: src/app/qml/dialogs/OpenWithDialog.qml:44 src/app/qml/ui/MediaViewer.qml:87
+msgid "Open with another app"
+msgstr "Ouvrir avec une autre appli"
+
+#: src/app/qml/dialogs/OpenWithDialog.qml:8
+msgid "Open file"
+msgstr "Ouvrir avec"
+
+#: src/app/qml/dialogs/OpenWithDialog.qml:9
+msgid "What do you want to do with the clicked file?"
+msgstr "Que voulez-vous faire avec le fichier?"
+
+#: src/app/qml/dialogs/OpenWithDialog.qml:22
+msgid "Preview"
+msgstr "Afficher un aperçu"
+
+#: src/app/qml/filemanager.qml:200
+msgid "successfully saved: "
+msgstr ""
+
+#: src/app/qml/filemanager.qml:203
+msgid "failed to save: "
+msgstr ""
+
+#: src/app/qml/filemanager.qml:205
+#, fuzzy, qt-format
+#| msgid "Saved to: %1"
+msgid "into: %1"
+msgstr "Enregistré dans : %1"
+
+#: src/app/qml/filemanager.qml:209
+msgid ""
+"Warning: Content-Hub does not overwrite existing files. The following were "
+"detected:"
+msgstr ""
+
+#: src/app/qml/filemanager.qml:219
+msgid "Import Results"
+msgstr ""
+
+#: src/app/qml/ui/FileDetailsPopover.qml:34
+msgid "Readable"
+msgstr "Lisible"
+
+#: src/app/qml/ui/FileDetailsPopover.qml:37
+msgid "Writable"
+msgstr "Modifiable"
+
+#: src/app/qml/ui/FileDetailsPopover.qml:40
+msgid "Executable"
+msgstr "Exécutable"
+
+#: src/app/qml/ui/FileDetailsPopover.qml:100
+msgid "Where:"
+msgstr "Emplacement :"
+
+#: src/app/qml/ui/FileDetailsPopover.qml:127
+msgid "Created:"
+msgstr "Création :"
+
+#: src/app/qml/ui/FileDetailsPopover.qml:141
+msgid "Modified:"
+msgstr "Modifié :"
+
+#: src/app/qml/ui/FileDetailsPopover.qml:155
+msgid "Accessed:"
+msgstr "Dernier accès :"
+
+#: src/app/qml/ui/FileDetailsPopover.qml:176
+msgid "Permissions:"
+msgstr "Permissions :"
+
+#: src/app/qml/ui/FileDetailsPopover.qml:184
+msgid "Close"
+msgstr ""
+
+#: src/app/qml/ui/FolderListPage.qml:268 src/app/qml/ui/FolderListPage.qml:324
+msgid "Restricted access"
+msgstr "Accès restreint"
+
+#: src/app/qml/ui/FolderListPage.qml:272
+msgid ""
+"Authentication is required in order to see all the content of this folder."
+msgstr ""
+"Une authentification est nécessaire pour voir tout le contenu de ce dossier."
+
+#: src/app/qml/ui/FolderListPage.qml:310
+msgid "No files"
+msgstr "Aucun fichier"
+
+#: src/app/qml/ui/FolderListPage.qml:311
+msgid "This folder is empty."
+msgstr "Ce dossier est vide."
+
+#: src/app/qml/ui/FolderListPage.qml:325
+msgid "Authentication is required in order to see the content of this folder."
+msgstr ""
+"Une authentification est nécessaire pour voir le contenu de ce dossier."
+
+#: src/app/qml/ui/FolderListPage.qml:340
+msgid "File operation error"
+msgstr "Erreur d'opération sur fichier"
+
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:64
+#, qt-format
+msgid "%1 item selected"
+msgid_plural "%1 items selected"
+msgstr[0] "%1 élément sélectionné"
+msgstr[1] "%1 éléments sélectionnés"
+
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:76
+msgid "Search Results"
+msgstr ""
+
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:90
+msgid "Save here"
+msgstr "Enregistrer ici"
+
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:92
+#, qt-format
+msgid "Select files (%1 selected)"
+msgstr ""
+
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:95
+#, qt-format
+msgid "%1 item"
+msgid_plural "%1 items"
+msgstr[0] "%1 élément"
+msgstr[1] "%1 éléments"
+
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:121
+msgid "Search..."
+msgstr ""
+
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:195
+#, fuzzy
+#| msgid "Contents:"
+msgid "File Contents"
+msgstr "Contenu :"
+
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:211
+msgid "Recursive"
+msgstr ""
+
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:212
+msgid "Note: Slow in large directories"
+msgstr ""
+
+#: src/app/qml/ui/MediaViewer.qml:70
+msgid "No media"
+msgstr ""
+
+#: src/app/qml/ui/MediaViewer.qml:76
+msgid "Play"
+msgstr ""
+
+#: src/app/qml/ui/MediaViewer.qml:76
+msgid "Pause"
+msgstr ""
+
+#: src/app/qml/ui/MediaViewer.qml:101
+msgid "Media Info"
+msgstr ""
+
+#: src/app/qml/ui/MediaViewer.qml:211
+msgid "No media files in current folder"
+msgstr ""
+
+#: src/app/qml/ui/ViewPopover.qml:24
+msgid "Show Hidden Files"
+msgstr "Afficher les fichiers cachés"
+
+#: src/app/qml/ui/ViewPopover.qml:42
+#, fuzzy
+#| msgid "File operation"
+msgid "Default open action"
+msgstr "Opération sur fichier"
+
+#: src/app/qml/ui/ViewPopover.qml:55
+msgid "View As"
+msgstr "Visualiser comme"
+
+#: src/app/qml/ui/ViewPopover.qml:57
+msgid "List"
+msgstr "Liste"
+
+#: src/app/qml/ui/ViewPopover.qml:57
+msgid "Icons"
+msgstr "Icônes"
+
+#: src/app/qml/ui/ViewPopover.qml:62
+msgid "Grid size"
+msgstr "Taille des icônes"
+
+#: src/app/qml/ui/ViewPopover.qml:65 src/app/qml/ui/ViewPopover.qml:73
+msgid "S"
+msgstr "S"
+
+#: src/app/qml/ui/ViewPopover.qml:65 src/app/qml/ui/ViewPopover.qml:73
+msgid "M"
+msgstr "M"
+
+#: src/app/qml/ui/ViewPopover.qml:65 src/app/qml/ui/ViewPopover.qml:73
+msgid "L"
+msgstr "G"
+
+#: src/app/qml/ui/ViewPopover.qml:65 src/app/qml/ui/ViewPopover.qml:73
+msgid "XL"
+msgstr "TG"
+
+#: src/app/qml/ui/ViewPopover.qml:70
+msgid "List size"
+msgstr "Taille de la liste"
+
+#: src/app/qml/ui/ViewPopover.qml:78
+msgid "Sort By"
+msgstr "Trier par"
+
+#: src/app/qml/ui/ViewPopover.qml:80
+msgid "Name"
+msgstr "Nom"
+
+#: src/app/qml/ui/ViewPopover.qml:80
+msgid "Date"
+msgstr "Date"
+
+#: src/app/qml/ui/ViewPopover.qml:80
+msgid "Size"
+msgstr "Taille"
+
+#: src/app/qml/ui/ViewPopover.qml:85
+msgid "Sort Order"
+msgstr "Ordre de tri"
+
+#: src/app/qml/ui/ViewPopover.qml:92
+msgid "Theme"
+msgstr "Thème"
+
+#: src/app/qml/ui/ViewPopover.qml:94
+msgid "System"
+msgstr ""
+
+#: src/app/qml/ui/ViewPopover.qml:94
+msgid "Light"
+msgstr "Clair"
+
+#: src/app/qml/ui/ViewPopover.qml:94
+msgid "Dark"
+msgstr "Sombre"
+
+#: src/app/qml/ui/ViewPopover.qml:104
+#, fuzzy
+#| msgid " it needs Authentication"
+msgid "Full access authentication"
+msgstr " demande une authentification"
+
+#: src/app/qml/views/FolderDelegateActions.qml:41
+msgid "Folder not accessible"
+msgstr "Dossier non accessible"
+
+#. TRANSLATORS: this refers to a folder name
+#: src/app/qml/views/FolderDelegateActions.qml:43
+#, qt-format
+msgid "Can not access %1"
+msgstr "Impossible d'accéder à %1"
+
+#: src/app/qml/views/FolderDelegateActions.qml:187
+msgid "Could not rename"
+msgstr "Impossible de renommer"
+
+#: src/app/qml/views/FolderDelegateActions.qml:188
+msgid ""
+"Insufficient permissions, name contains special chars (e.g. '/'), or already "
+"exists"
+msgstr ""
+"Permissions insuffisantes, nom contenant des caractères spéciaux (par "
+"exemple «/») ou nom déjà existant"
+
+#: src/app/qml/views/FolderListView.qml:87
+msgid "Directories"
+msgstr "Répertoires"
+
+#: src/app/qml/views/FolderListView.qml:87
+msgid "Files"
+msgstr "Fichiers"
+
+#: src/plugin/folderlistmodel/dirmodel.cpp:385
+msgid "Unknown"
+msgstr "Inconnu"
+
+#: src/plugin/folderlistmodel/dirmodel.cpp:511
+msgid "path or url may not exist or cannot be read"
+msgstr "Le chemin ou l'URL n'existe pas ou ne peut être lu"
+
+#: src/plugin/folderlistmodel/dirmodel.cpp:778
+msgid "Rename error"
+msgstr "Erreur de renommage"
+
+#: src/plugin/folderlistmodel/dirmodel.cpp:801
+msgid "Error creating new folder"
+msgstr "Erreur lors de la création du nouveau dossier"
+
+#: src/plugin/folderlistmodel/dirmodel.cpp:828
+msgid "Touch file error"
+msgstr "Erreur de ficher d'empreinte"
+
+#: src/plugin/folderlistmodel/dirmodel.cpp:1451
+msgid "items"
+msgstr "éléments"
+
+#: src/plugin/folderlistmodel/filesystemaction.cpp:320
+msgid "File or Directory does not exist"
+msgstr "Le fichier ou le répertoire n'existe pas"
+
+#: src/plugin/folderlistmodel/filesystemaction.cpp:321
+msgid " does not exist"
+msgstr " n'existe pas"
+
+#: src/plugin/folderlistmodel/filesystemaction.cpp:326
+msgid "Cannot access File or Directory"
+msgstr "Impossible d'accéder au fichier ou au répertoire"
+
+#: src/plugin/folderlistmodel/filesystemaction.cpp:327
+msgid " it needs Authentication"
+msgstr " demande une authentification"
+
+#: src/plugin/folderlistmodel/filesystemaction.cpp:361
+msgid "Cannot copy/move items"
+msgstr "Impossible de copier ou de déplacer les éléments"
+
+#: src/plugin/folderlistmodel/filesystemaction.cpp:362
+#: src/plugin/folderlistmodel/filesystemaction.cpp:1487
+msgid "no write permission on folder "
+msgstr "pas de droit d'écriture pour le dossier "
+
+#: src/plugin/folderlistmodel/filesystemaction.cpp:642
+msgid "Could not remove the item "
+msgstr "Impossible de supprimer l'élément "
+
+#: src/plugin/folderlistmodel/filesystemaction.cpp:680
+msgid "Could not find a suitable name to backup"
+msgstr "Impossible de trouver un nom approprié pour la sauvegarde"
+
+#: src/plugin/folderlistmodel/filesystemaction.cpp:733
+msgid "Could not create the directory"
+msgstr "Impossible de créer le répertoire"
+
+#: src/plugin/folderlistmodel/filesystemaction.cpp:738
+msgid "Could not create link to"
+msgstr "Impossible de créer un lien vers"
+
+#: src/plugin/folderlistmodel/filesystemaction.cpp:746
+msgid "Could not set permissions to dir"
+msgstr "Impossible de définir les permissions du répertoire"
+
+#: src/plugin/folderlistmodel/filesystemaction.cpp:756
+msgid "Could not open file"
+msgstr "Impossible d'ouvrir le fichier"
+
+#: src/plugin/folderlistmodel/filesystemaction.cpp:772
+msgid "There is no space to copy"
+msgstr "Il n'y a plus d'espace pour copier"
+
+#: src/plugin/folderlistmodel/filesystemaction.cpp:780
+msgid "Could not create file"
+msgstr "Impossible de créer le fichier"
+
+#: src/plugin/folderlistmodel/filesystemaction.cpp:837
+msgid "Could not remove the directory/file "
+msgstr "Impossible de supprimer le répertoire/fichier "
+
+#: src/plugin/folderlistmodel/filesystemaction.cpp:850
+msgid "Could not move the directory/file "
+msgstr "Impossible de déplacer le répertoire/fichier "
+
+#: src/plugin/folderlistmodel/filesystemaction.cpp:1089
+msgid "Write error in "
+msgstr "Erreur d'écriture dans "
+
+#: src/plugin/folderlistmodel/filesystemaction.cpp:1101
+msgid "Read error in "
+msgstr "Erreur de lecture dans "
+
+#: src/plugin/folderlistmodel/filesystemaction.cpp:1318
+msgid " Copy"
+msgstr " Copier"
+
+#: src/plugin/folderlistmodel/filesystemaction.cpp:1371
+msgid "Set permissions error in "
+msgstr "Définir les erreurs de permission dans "
+
+#: src/plugin/folderlistmodel/filesystemaction.cpp:1437
+msgid "Could not create trash info file"
+msgstr "Impossible de créer le fichier d'information de la corbeille"
+
+#: src/plugin/folderlistmodel/filesystemaction.cpp:1449
+msgid "Could not remove the trash info file"
+msgstr "Impossible de supprimer le fichier d'information de la corbeille"
+
+#: src/plugin/folderlistmodel/filesystemaction.cpp:1479
+#: src/plugin/folderlistmodel/filesystemaction.cpp:1486
+msgid "Cannot move items"
+msgstr "Impossible de déplacer les éléments"
+
+#: src/plugin/folderlistmodel/filesystemaction.cpp:1481
+msgid "origin and destination folders are the same"
+msgstr "les dossiers d'origine et de destination sont les mêmes"
+
+#: src/plugin/folderlistmodel/filesystemaction.cpp:1524
+msgid "There is no space to download"
+msgstr "Il n'y a plus d'espace pour télécharger"
+
+#: src/plugin/folderlistmodel/smb/qsambaclient/src/smbusershare.cpp:72
+msgid "net tool not found, check samba installation"
+msgstr "L'outil net est introuvable, vérifier l'installation de samba"
+
+#: src/plugin/folderlistmodel/smb/qsambaclient/src/smbusershare.cpp:80
+msgid "cannot write in "
+msgstr "impossible d'écrire dans "
+
+#, fuzzy
+#~| msgid "Clear clipboard"
+#~ msgid "Cleared clipboard"
+#~ msgstr "Vider le presse-papiers"
+
+#~ msgid "Paste files"
+#~ msgstr "Coller les fichiers"
+
+#, fuzzy
+#~| msgid "Paste files"
+#~ msgid "Pasted item"
+#~ msgid_plural "Pasted items"
+#~ msgstr[0] "Coller les fichiers"
+#~ msgstr[1] "Coller les fichiers"
+
+#~ msgid "Select None"
+#~ msgstr "Tout désélectionner"
+
+#, qt-format
+#~ msgid "%1 files"
+#~ msgstr "%1 fichiers"
+
+#, qt-format
+#~ msgid "File %1"
+#~ msgstr "Fichier %1"
+
+#, qt-format
+#~ msgid "%1 Files"
+#~ msgstr "%1 fichiers"
+
+#~ msgid "Edit"
+#~ msgstr "Modifier"
+
+#~ msgid "%1 (%2 file)"
+#~ msgid_plural "%1 (%2 files)"
+#~ msgstr[0] "%1 (%2 fichier)"
+#~ msgstr[1] "%1 (%2 fichiers)"
+
+#~ msgid "Device"
+#~ msgstr "Périphérique"
+
+#~ msgid "Change app settings"
+#~ msgstr "Changer les paramètres de l'appli"
+
+#~ msgid "password"
+#~ msgstr "mot de passe"
+
+#~ msgid "Path:"
+#~ msgstr "Chemin :"
+
+#~ msgid "Unlock full access"
+#~ msgstr "Déverrouiller le plein accès"
+
+#~ msgid "Enter name for new folder"
+#~ msgstr "Saisir un nom pour le nouveau dossier"
+
+#~ msgid "~/Desktop"
+#~ msgstr "~/Bureau"
+
+#~ msgid "~/Public"
+#~ msgstr "~/Public"
+
+#~ msgid "~/Programs"
+#~ msgstr "~/Programmes"
+
+#~ msgid "~/Templates"
+#~ msgstr "~/Modèles"
+
+#~ msgid "Home"
+#~ msgstr "Dossier personnel"
+
+#~ msgid "Network"
+#~ msgstr "Réseau"
+
+#~ msgid "Go To Location"
+#~ msgstr "Aller à l'emplacement"
+
+#~ msgid "Enter a location to go to:"
+#~ msgstr "Saisir un emplacement vers lequel aller :"
+
+#~ msgid "Location..."
+#~ msgstr "Emplacement..."
+
+#~ msgid "Go"
+#~ msgstr "Aller"
+
+#~ msgid "Show Advanced Features"
+#~ msgstr "Afficher les fonctions avancées"
+
+#~ msgid "Ascending"
+#~ msgstr "Croissant"
+
+#~ msgid "Descending"
+#~ msgstr "Décroissant"
+
+#~ msgid "Filter"
+#~ msgstr "Filtrer"

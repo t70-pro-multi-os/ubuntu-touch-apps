@@ -1,0 +1,780 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR Canonical Ltd.
+# This file is distributed under the same license as the lomiri-filemanager-app package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: lomiri-filemanager-app\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-06-25 07:41+0000\n"
+"PO-Revision-Date: 2026-08-17 04:51+0000\n"
+"Last-Translator: Satyaakam Goswami <satyaakam@gmail.com>\n"
+"Language-Team: Hindi <https://hosted.weblate.org/projects/lomiri/lomiri-"
+"filemanager-app/hi/>\n"
+"Language: hi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n > 1;\n"
+"X-Generator: Weblate 2026.9.dev0\n"
+
+#: lomiri-filemanager-app.desktop.in:7
+msgid "filemanager.svg"
+msgstr "फ़ाइल प्रबंधक"
+
+#: lomiri-filemanager-app.desktop.in:8
+msgid "File Manager"
+msgstr "वार्नर डेस्कटॉप"
+
+#: lomiri-filemanager-app.desktop.in:9
+msgid "folder;manager;explore;disk;filesystem;"
+msgstr "पेंड्रिव;मैनेजर;खोज;डिस्क;फ़ाइल सिस्टम;"
+
+#: src/app/qml/actions/AddBookmark.qml:6
+msgid "Add bookmark"
+msgstr "किताब को टिप्पणी करना"
+
+#: src/app/qml/actions/ArchiveExtract.qml:6
+#: src/app/qml/dialogs/OpenArchiveDialog.qml:18
+#: src/app/qml/dialogs/OpenWithDialog.qml:33
+msgid "Extract archive"
+msgstr "अर्किव लोड करें/निकालें"
+
+#: src/app/qml/actions/Cancel.qml:6
+#: src/app/qml/authentication/FingerprintDialog.qml:68
+#: src/app/qml/authentication/PasswordDialog.qml:80
+#: src/app/qml/dialogs/CreateItemDialog.qml:67
+#: src/app/qml/dialogs/ExtractingDialog.qml:44
+#: src/app/qml/dialogs/FileActionDialog.qml:46
+#: src/app/qml/dialogs/FileOperationProgressDialog.qml:44
+#: src/app/qml/dialogs/NetAuthenticationDialog.qml:96
+#: src/app/qml/dialogs/OpenArchiveDialog.qml:37
+#: src/app/qml/dialogs/OpenWithDialog.qml:67
+#: src/app/qml/dialogs/templates/ConfirmDialog.qml:45
+#: src/app/qml/dialogs/templates/ConfirmDialogWithInput.qml:60
+msgid "Cancel"
+msgstr "रद्द करें"
+
+#: src/app/qml/actions/Delete.qml:5
+#: src/app/qml/dialogs/ConfirmMultipleDeleteDialog.qml:17
+#: src/app/qml/dialogs/ConfirmSingleDeleteDialog.qml:17
+msgid "Delete"
+msgstr "हटाएं"
+
+#: src/app/qml/actions/FileClearSelection.qml:8
+msgid "Clear clipboard"
+msgstr "साफ़ क्लिपबोर्ड"
+
+#: src/app/qml/actions/FileCopy.qml:5
+msgid "Copy"
+msgstr "कॉपी"
+
+#: src/app/qml/actions/FileCut.qml:5
+msgid "Cut"
+msgstr "काटना"
+
+#: src/app/qml/actions/FilePaste.qml:30
+#, qt-format
+msgid "Paste %1 file"
+msgid_plural "Paste %1 files"
+msgstr[0] "पेस्ट %1 फ़ाइल"
+msgstr[1] "पेस्ट %1 फाइलें"
+
+#: src/app/qml/actions/GoBack.qml:5
+msgid "Go back"
+msgstr "पिछले वापस आ जाएं"
+
+#: src/app/qml/actions/GoNext.qml:5
+msgid "Go next"
+msgstr "नext की ओर जाएं"
+
+#: src/app/qml/actions/GoTo.qml:6
+msgid "Go To"
+msgstr "जाओ"
+
+#: src/app/qml/actions/NewItem.qml:6
+msgid "New Item"
+msgstr "नया सामान"
+
+#: src/app/qml/actions/OpenAdvanced.qml:6
+msgid "Open with..."
+msgstr "के साथ खोलें..।"
+
+#: src/app/qml/actions/PlacesBookmarks.qml:6 src/app/qml/ui/PlacesPage.qml:16
+msgid "Places"
+msgstr "स्थान"
+
+#: src/app/qml/actions/Properties.qml:6
+#: src/app/qml/dialogs/OpenWithDialog.qml:58
+msgid "Properties"
+msgstr "विशेषताएं"
+
+#: src/app/qml/actions/Rename.qml:5
+#: src/app/qml/dialogs/ConfirmRenameDialog.qml:20
+msgid "Rename"
+msgstr "बदलना"
+
+#: src/app/qml/actions/Search.qml:7
+msgid "Search"
+msgstr "खोज"
+
+#: src/app/qml/actions/Select.qml:6
+msgid "Select"
+msgstr "निर्वाचित"
+
+#: src/app/qml/actions/SelectUnselectAll.qml:6
+msgid "Deselect all"
+msgstr "निलंबित करो सभी"
+
+#: src/app/qml/actions/SelectUnselectAll.qml:6
+msgid "Select all"
+msgstr "चुनना सारे"
+
+#: src/app/qml/actions/Settings.qml:6
+msgid "Settings"
+msgstr "सेटिंग्स"
+
+#: src/app/qml/actions/Share.qml:5 src/app/qml/ui/MediaViewer.qml:94
+msgid "Share"
+msgstr "बांट"
+
+#: src/app/qml/actions/TabsAdd.qml:5
+msgid "Add tab"
+msgstr "टैब जोड़ें"
+
+#: src/app/qml/actions/TabsCloseThis.qml:5
+msgid "Close this tab"
+msgstr "बंद करें इस टैबलेट"
+
+#: src/app/qml/actions/TabsOpenInNewTab.qml:5
+msgid "Open in a new tab"
+msgstr "नए टैब में खोलें"
+
+#: src/app/qml/actions/Terminal.qml:5
+msgid "Open Terminal Here"
+msgstr "Open विंडो टर्मिनल यहां"
+
+#: src/app/qml/actions/UnlockFullAccess.qml:6
+msgid "Unlock"
+msgstr "खुल्ना"
+
+#: src/app/qml/authentication/FingerprintDialog.qml:26
+#: src/app/qml/authentication/PasswordDialog.qml:43
+#: src/app/qml/dialogs/NetAuthenticationDialog.qml:28
+msgid "Authentication required"
+msgstr "पुनरावृत्ति आवश्यकता"
+
+#: src/app/qml/authentication/FingerprintDialog.qml:27
+msgid "Use your fingerprint to access restricted content"
+msgstr "अपने संकेतचिह्न का उपयोग प्रतिबंधित सामग्री तक पहुंचने के लिए"
+
+#. TRANSLATORS: "Touch" here is a verb
+#: src/app/qml/authentication/FingerprintDialog.qml:55
+msgid "Touch sensor"
+msgstr "चुंबकीय सेंसर"
+
+#: src/app/qml/authentication/FingerprintDialog.qml:60
+msgid "Use password"
+msgstr "पासवर्ड का उपयोग करें"
+
+#: src/app/qml/authentication/FingerprintDialog.qml:124
+msgid "Authentication failed!"
+msgstr "प्रमाणीकरण विफल होना !"
+
+#: src/app/qml/authentication/FingerprintDialog.qml:135
+msgid "Please retry"
+msgstr "कोशिश करो"
+
+#: src/app/qml/authentication/PasswordDialog.qml:35
+msgid "Authentication failed"
+msgstr "पुनरावृत्ति की आवश्यकता है"
+
+#: src/app/qml/authentication/PasswordDialog.qml:45
+msgid "Your passphrase is required to access restricted content"
+msgstr "प्रतिबंधित सामग्री तक पहुँचने के लिए आपके पासफ़्रेज़ की आवश्यकता है"
+
+#: src/app/qml/authentication/PasswordDialog.qml:46
+msgid "Your passcode is required to access restricted content"
+msgstr "प्रतिबंधित सामग्री तक पहुँचने के लिए आपके पासकोड की आवश्यकता है"
+
+#: src/app/qml/authentication/PasswordDialog.qml:57
+msgid "passphrase (default is 0000 if unset)"
+msgstr "पासवर्ड (विकल्प रूप से 0000 में असेट किया गया है)"
+
+#: src/app/qml/authentication/PasswordDialog.qml:57
+msgid "passcode (default is 0000 if unset)"
+msgstr "पासकोड (विकल्पित तो 0000 है यदि निर्धारित नहीं किया गया)"
+
+#: src/app/qml/authentication/PasswordDialog.qml:69
+msgid "Authentication failed. Please retry"
+msgstr "पुनः प्रयास करें"
+
+#: src/app/qml/authentication/PasswordDialog.qml:74
+msgid "Authenticate"
+msgstr "पुनर्भविष्युत्करण"
+
+#: src/app/qml/backend/FolderListModel.qml:137 src/app/qml/filemanager.qml:200
+#: src/app/qml/filemanager.qml:203
+#, qt-format
+msgid "%1 file"
+msgid_plural "%1 files"
+msgstr[0] "फ़ाइल %1"
+msgstr[1] "फ़ाइलें (%1 फ़ाइलें)"
+
+#: src/app/qml/backend/FolderListModel.qml:148
+msgid "Folder"
+msgstr "पुर्जा (Purjā)"
+
+#: src/app/qml/components/SingleMediaViewer.qml:317
+msgid "An error has occurred attempting to load media"
+msgstr "मीडिया लोड करने का प्रयास करते समय एक त्रुटि उत्पन्न हुई"
+
+#: src/app/qml/components/TextualButtonStyle.qml:48
+#: src/app/qml/components/TextualButtonStyle.qml:56
+#: src/app/qml/components/TextualButtonStyle.qml:63
+msgid "Pick"
+msgstr "चुनना"
+
+#: src/app/qml/content-hub/FileOpener.qml:27
+msgid "Open with"
+msgstr "खोलें"
+
+#: src/app/qml/dialogs/ConfirmExtractDialog.qml:15
+msgid "Extract Archive"
+msgstr "वापसी लेने का शेल"
+
+#: src/app/qml/dialogs/ConfirmExtractDialog.qml:16
+#, qt-format
+msgid "Are you sure you want to extract '%1' here?"
+msgstr "क्या आप सुनिश्चित हैं कि आप यहाँ '%1' को निकालना चाहते हैं?"
+
+#: src/app/qml/dialogs/ConfirmMultipleDeleteDialog.qml:18
+#: src/app/qml/dialogs/ConfirmSingleDeleteDialog.qml:18
+#, qt-format
+msgid "Are you sure you want to permanently delete '%1'?"
+msgstr ""
+"क्या आप सुनिश्चित हैं कि आप तात्कालिक रूप से विलुप्त करने के लिए '%1' को निर्विन्नत रूप से "
+"हटाना चाहते हैं?"
+
+#: src/app/qml/dialogs/ConfirmMultipleDeleteDialog.qml:18
+msgid "these files"
+msgstr "ये फ़ाइलें"
+
+#: src/app/qml/dialogs/ConfirmMultipleDeleteDialog.qml:21
+#: src/app/qml/dialogs/ConfirmSingleDeleteDialog.qml:23
+msgid "Deleting files"
+msgstr "मोड़कर डिलीट करना"
+
+#: src/app/qml/dialogs/ConfirmRenameDialog.qml:21
+msgid "Enter a new name"
+msgstr "नया नाम दर्ज करें"
+
+#: src/app/qml/dialogs/CreateItemDialog.qml:15
+msgid "Create Item"
+msgstr "निर्मित वस्तु बनाएं"
+
+#: src/app/qml/dialogs/CreateItemDialog.qml:16
+msgid "Enter name for new item"
+msgstr "नया सामान के लिए नाम दर्ज करें"
+
+#: src/app/qml/dialogs/CreateItemDialog.qml:20
+msgid "Item name"
+msgstr "कपड़ा नाम"
+
+#: src/app/qml/dialogs/CreateItemDialog.qml:26
+msgid "Create file"
+msgstr "बनाएं फ़ाइल"
+
+#: src/app/qml/dialogs/CreateItemDialog.qml:36
+#, qt-format
+msgid "Created file '%1'"
+msgstr "नया फ़ाइल '%1' बनाया"
+
+#: src/app/qml/dialogs/CreateItemDialog.qml:48
+msgid "Create Folder"
+msgstr "फ़ोल्डर बनाएँ"
+
+#: src/app/qml/dialogs/CreateItemDialog.qml:56
+#, qt-format
+msgid "Created folder '%1'"
+msgstr "फ़ोल्डर '%1' बनाया गया"
+
+#: src/app/qml/dialogs/ExtractingDialog.qml:23
+#, qt-format
+msgid "Extracting archive '%1'"
+msgstr "विक्षेपण वाचक 'रिपोर्ट %1'"
+
+#: src/app/qml/dialogs/ExtractingDialog.qml:35
+#: src/app/qml/dialogs/NotifyDialog.qml:30
+#: src/app/qml/dialogs/templates/ConfirmDialog.qml:33
+#: src/app/qml/dialogs/templates/ConfirmDialogWithInput.qml:49
+msgid "OK"
+msgstr "ठीक"
+
+#: src/app/qml/dialogs/ExtractingDialog.qml:59
+msgid "Extracting failed"
+msgstr "निष्कर्ष विफल"
+
+#: src/app/qml/dialogs/ExtractingDialog.qml:60
+#, qt-format
+msgid "Extracting the archive '%1' failed."
+msgstr ""
+"व्हॅक्यूम चेकिंग के लिए जांच %1 की आर्किव एक्सट्रैक्ट करने में विफल हो गई।"
+
+#: src/app/qml/dialogs/FileActionDialog.qml:30
+msgid "Choose action"
+msgstr "विकल्प चुनें"
+
+#: src/app/qml/dialogs/FileActionDialog.qml:31
+#, qt-format
+msgid "For file: %1"
+msgstr "फ़ाइल: %1"
+
+#: src/app/qml/dialogs/FileActionDialog.qml:36
+msgid "Open"
+msgstr "Open"
+
+#: src/app/qml/dialogs/FileOperationProgressDialog.qml:27
+msgid "Operation in progress"
+msgstr "ऐसी कार्यवाही चल रही है"
+
+#: src/app/qml/dialogs/FileOperationProgressDialog.qml:29
+msgid "File operation"
+msgstr "वाइल्डकार"
+
+#: src/app/qml/dialogs/NetAuthenticationDialog.qml:45
+msgid "User"
+msgstr "प्रयोक्ता"
+
+#: src/app/qml/dialogs/NetAuthenticationDialog.qml:58
+msgid "Password"
+msgstr "पासवर्ड"
+
+#: src/app/qml/dialogs/NetAuthenticationDialog.qml:72
+msgid "Save password"
+msgstr "बास्व पेसवर्ड सेव करें"
+
+#: src/app/qml/dialogs/NetAuthenticationDialog.qml:108
+msgid "Ok"
+msgstr "ਉੱਥੇ"
+
+#: src/app/qml/dialogs/OpenArchiveDialog.qml:8
+msgid "Archive file"
+msgstr "ऐर्काइव फ़ाइल"
+
+#: src/app/qml/dialogs/OpenArchiveDialog.qml:9
+msgid "Do you want to extract the archive here?"
+msgstr "क्या आप यहाँ आर्काइव निकालना चाहते हैं?"
+
+#: src/app/qml/dialogs/OpenArchiveDialog.qml:28
+#: src/app/qml/dialogs/OpenWithDialog.qml:44 src/app/qml/ui/MediaViewer.qml:87
+msgid "Open with another app"
+msgstr "किसी अन्य ऐप से खोलें"
+
+#: src/app/qml/dialogs/OpenWithDialog.qml:8
+msgid "Open file"
+msgstr "Open फाइल"
+
+#: src/app/qml/dialogs/OpenWithDialog.qml:9
+msgid "What do you want to do with the clicked file?"
+msgstr "क्लिक किये गए फ़ाइल के साथ क्या करना चाहिए?"
+
+#: src/app/qml/dialogs/OpenWithDialog.qml:22
+msgid "Preview"
+msgstr "पूर्व दृश्य"
+
+#: src/app/qml/filemanager.qml:200
+msgid "successfully saved: "
+msgstr "सफल रूप से संग्रहीत किया गया: "
+
+#: src/app/qml/filemanager.qml:203
+msgid "failed to save: "
+msgstr "विफल होना: "
+
+#: src/app/qml/filemanager.qml:205
+#, qt-format
+msgid "into: %1"
+msgstr "में:%1"
+
+#: src/app/qml/filemanager.qml:209
+msgid ""
+"Warning: Content-Hub does not overwrite existing files. The following were "
+"detected:"
+msgstr ""
+"Alert: सामग्री हब इस विधि को ओवरराइट नहीं करता है। निम्नलिखित में से यह पाया गया:"
+
+#: src/app/qml/filemanager.qml:219
+msgid "Import Results"
+msgstr "निष्कर्ष प्राप्त करना"
+
+#: src/app/qml/ui/FileDetailsPopover.qml:34
+msgid "Readable"
+msgstr "पठनीय"
+
+#: src/app/qml/ui/FileDetailsPopover.qml:37
+msgid "Writable"
+msgstr "लिखने योग्य"
+
+#: src/app/qml/ui/FileDetailsPopover.qml:40
+msgid "Executable"
+msgstr "कार्यान्वित"
+
+#: src/app/qml/ui/FileDetailsPopover.qml:100
+msgid "Where:"
+msgstr "कहाँ:"
+
+#: src/app/qml/ui/FileDetailsPopover.qml:127
+msgid "Created:"
+msgstr "तारीख:"
+
+#: src/app/qml/ui/FileDetailsPopover.qml:141
+msgid "Modified:"
+msgstr "संशोधित:"
+
+#: src/app/qml/ui/FileDetailsPopover.qml:155
+msgid "Accessed:"
+msgstr "Accessed:"
+
+#: src/app/qml/ui/FileDetailsPopover.qml:176
+msgid "Permissions:"
+msgstr "अनुमतियाँ:"
+
+#: src/app/qml/ui/FileDetailsPopover.qml:184
+msgid "Close"
+msgstr "बंद करें"
+
+#: src/app/qml/ui/FolderListPage.qml:268 src/app/qml/ui/FolderListPage.qml:324
+msgid "Restricted access"
+msgstr "प्रतिबंधित पहुंच"
+
+#: src/app/qml/ui/FolderListPage.qml:272
+msgid ""
+"Authentication is required in order to see all the content of this folder."
+msgstr "प्रश्नोत्तर स्थान को देखने के लिए प्राधिकरण आवश्यक है।"
+
+#: src/app/qml/ui/FolderListPage.qml:310
+msgid "No files"
+msgstr "कोई फाइलें"
+
+#: src/app/qml/ui/FolderListPage.qml:311
+msgid "This folder is empty."
+msgstr "यह फोल्डर खाली है।"
+
+#: src/app/qml/ui/FolderListPage.qml:325
+msgid "Authentication is required in order to see the content of this folder."
+msgstr "अuthentication zaroori hai is folder ka content dekhne ke liye।"
+
+#: src/app/qml/ui/FolderListPage.qml:340
+msgid "File operation error"
+msgstr "पाठ क्रिया विफल"
+
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:64
+#, qt-format
+msgid "%1 item selected"
+msgid_plural "%1 items selected"
+msgstr[0] "विकल्प %1 चुना गया"
+msgstr[1] "विकल्पों की %1 संख्या चुनी हुई"
+
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:76
+msgid "Search Results"
+msgstr "नतीजे"
+
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:90
+msgid "Save here"
+msgstr "बाग लें"
+
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:92
+#, qt-format
+msgid "Select files (%1 selected)"
+msgstr "चुने गए फ़ाइलें (%1 चुनी हुई)"
+
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:95
+#, qt-format
+msgid "%1 item"
+msgid_plural "%1 items"
+msgstr[0] "%1 समान"
+msgstr[1] "%1 चीजें"
+
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:121
+msgid "Search..."
+msgstr "खोज..।"
+
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:195
+msgid "File Contents"
+msgstr "पीड़ा"
+
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:211
+msgid "Recursive"
+msgstr "पुनर्निर्वाही"
+
+#: src/app/qml/ui/FolderListPageDefaultHeader.qml:212
+msgid "Note: Slow in large directories"
+msgstr "ज्यादा दीर्घ कागज़ों में धीमी गति से"
+
+#: src/app/qml/ui/MediaViewer.qml:70
+msgid "No media"
+msgstr "कोई मीडिया नहीं है"
+
+#: src/app/qml/ui/MediaViewer.qml:76
+msgid "Play"
+msgstr "खेलना"
+
+#: src/app/qml/ui/MediaViewer.qml:76
+msgid "Pause"
+msgstr "मुक्त"
+
+#: src/app/qml/ui/MediaViewer.qml:101
+msgid "Media Info"
+msgstr "मीडिया जानकारी"
+
+#: src/app/qml/ui/MediaViewer.qml:211
+msgid "No media files in current folder"
+msgstr "निर्दिष्ट मीडिया फ़ाइलें प्रासंगिक कार्यालय में नहीं हैं"
+
+#: src/app/qml/ui/ViewPopover.qml:24
+msgid "Show Hidden Files"
+msgstr "बारीक देखकर दिखाए गए फाइलें दिखाएं"
+
+#: src/app/qml/ui/ViewPopover.qml:42
+msgid "Default open action"
+msgstr "उद्घाटन करें"
+
+#: src/app/qml/ui/ViewPopover.qml:55
+msgid "View As"
+msgstr "देखें के रूप में"
+
+#: src/app/qml/ui/ViewPopover.qml:57
+msgid "List"
+msgstr "प्रस्तुत"
+
+#: src/app/qml/ui/ViewPopover.qml:57
+msgid "Icons"
+msgstr "निकाय"
+
+#: src/app/qml/ui/ViewPopover.qml:62
+msgid "Grid size"
+msgstr "जालस्थान"
+
+#: src/app/qml/ui/ViewPopover.qml:65 src/app/qml/ui/ViewPopover.qml:73
+msgid "S"
+msgstr "स"
+
+#: src/app/qml/ui/ViewPopover.qml:65 src/app/qml/ui/ViewPopover.qml:73
+msgid "M"
+msgstr "म"
+
+#: src/app/qml/ui/ViewPopover.qml:65 src/app/qml/ui/ViewPopover.qml:73
+msgid "L"
+msgstr "ल"
+
+#: src/app/qml/ui/ViewPopover.qml:65 src/app/qml/ui/ViewPopover.qml:73
+msgid "XL"
+msgstr "XL = लाख"
+
+#: src/app/qml/ui/ViewPopover.qml:70
+msgid "List size"
+msgstr "सूची की संख्या"
+
+#: src/app/qml/ui/ViewPopover.qml:78
+msgid "Sort By"
+msgstr "क्रमानुसार"
+
+#: src/app/qml/ui/ViewPopover.qml:80
+msgid "Name"
+msgstr "नाम"
+
+#: src/app/qml/ui/ViewPopover.qml:80
+msgid "Date"
+msgstr "दिन"
+
+#: src/app/qml/ui/ViewPopover.qml:80
+msgid "Size"
+msgstr "आकार"
+
+#: src/app/qml/ui/ViewPopover.qml:85
+msgid "Sort Order"
+msgstr "निर्देशांक"
+
+#: src/app/qml/ui/ViewPopover.qml:92
+msgid "Theme"
+msgstr "સ્થાપિત રંગ"
+
+#: src/app/qml/ui/ViewPopover.qml:94
+msgid "System"
+msgstr "सिस्टम"
+
+#: src/app/qml/ui/ViewPopover.qml:94
+msgid "Light"
+msgstr "जल्दी"
+
+#: src/app/qml/ui/ViewPopover.qml:94
+msgid "Dark"
+msgstr "गहरा"
+
+#: src/app/qml/ui/ViewPopover.qml:104
+msgid "Full access authentication"
+msgstr "पूर्ण पहुंच प्रवर्तन"
+
+#: src/app/qml/views/FolderDelegateActions.qml:41
+msgid "Folder not accessible"
+msgstr "पुर्जा पहुँच नहीं मिल रहा है"
+
+#. TRANSLATORS: this refers to a folder name
+#: src/app/qml/views/FolderDelegateActions.qml:43
+#, qt-format
+msgid "Can not access %1"
+msgstr "पहुँच नहीं सकते %1"
+
+#: src/app/qml/views/FolderDelegateActions.qml:187
+msgid "Could not rename"
+msgstr "नाम बदल नहीं हो सका"
+
+#: src/app/qml/views/FolderDelegateActions.qml:188
+msgid ""
+"Insufficient permissions, name contains special chars (e.g. '/'), or already "
+"exists"
+msgstr ""
+"अपर्याप्त अनुमतियां, नाम में विशेष अक्षर (जैसे '/'), या पहले से मौजूद हैं"
+
+#: src/app/qml/views/FolderListView.qml:87
+msgid "Directories"
+msgstr "निर्देशिकाएं"
+
+#: src/app/qml/views/FolderListView.qml:87
+msgid "Files"
+msgstr "पल्स"
+
+#: src/plugin/folderlistmodel/dirmodel.cpp:385
+msgid "Unknown"
+msgstr "अज्ञात"
+
+#: src/plugin/folderlistmodel/dirmodel.cpp:511
+msgid "path or url may not exist or cannot be read"
+msgstr "रास्ता या यूआरएल विद्यमान नहीं है या इसे पढ़ने में असमर्थ है"
+
+#: src/plugin/folderlistmodel/dirmodel.cpp:778
+msgid "Rename error"
+msgstr "विवरण की संशोधन में असफलता"
+
+#: src/plugin/folderlistmodel/dirmodel.cpp:801
+msgid "Error creating new folder"
+msgstr "इरोर क्रिएटिंग न्यू फोल्डर"
+
+#: src/plugin/folderlistmodel/dirmodel.cpp:828
+msgid "Touch file error"
+msgstr "स्पर्शित फ़ाइल से त्रुटि है"
+
+#: src/plugin/folderlistmodel/dirmodel.cpp:1451
+msgid "items"
+msgstr "चीज़"
+
+#: src/plugin/folderlistmodel/filesystemaction.cpp:320
+msgid "File or Directory does not exist"
+msgstr "पुनः प्रयास करने की आवश्यकता है"
+
+#: src/plugin/folderlistmodel/filesystemaction.cpp:321
+msgid " does not exist"
+msgstr " नहीं है"
+
+#: src/plugin/folderlistmodel/filesystemaction.cpp:326
+msgid "Cannot access File or Directory"
+msgstr "फ़ाइल या निर्देशिका का उपयोग नहीं कर सकते"
+
+#: src/plugin/folderlistmodel/filesystemaction.cpp:327
+msgid " it needs Authentication"
+msgstr " ईतवा सुरक्षित करने की आवश्यकता है"
+
+#: src/plugin/folderlistmodel/filesystemaction.cpp:361
+msgid "Cannot copy/move items"
+msgstr "अनुमति देने की आवश्यकता नहीं है"
+
+#: src/plugin/folderlistmodel/filesystemaction.cpp:362
+#: src/plugin/folderlistmodel/filesystemaction.cpp:1487
+msgid "no write permission on folder "
+msgstr "नो लिखने का अधिकार संस्थान पर "
+
+#: src/plugin/folderlistmodel/filesystemaction.cpp:642
+msgid "Could not remove the item "
+msgstr "आइटम को हटा नहीं सकता "
+
+#: src/plugin/folderlistmodel/filesystemaction.cpp:680
+msgid "Could not find a suitable name to backup"
+msgstr "नाम नहीं मिला जो बैकअप करने के लिए उपयुक्त है"
+
+#: src/plugin/folderlistmodel/filesystemaction.cpp:733
+msgid "Could not create the directory"
+msgstr "निर्माण नहीं हो सकी संलग्नक"
+
+#: src/plugin/folderlistmodel/filesystemaction.cpp:738
+msgid "Could not create link to"
+msgstr "नहीं बनाया जा सका लिंक को"
+
+#: src/plugin/folderlistmodel/filesystemaction.cpp:746
+msgid "Could not set permissions to dir"
+msgstr "नियंत्रित नहीं किया जा सका है डायरेक्टरी में अनुमति"
+
+#: src/plugin/folderlistmodel/filesystemaction.cpp:756
+msgid "Could not open file"
+msgstr "नहीं हो पाया फाइल खोलना"
+
+#: src/plugin/folderlistmodel/filesystemaction.cpp:772
+msgid "There is no space to copy"
+msgstr "कोई कॉपी करने का स्थान नहीं है"
+
+#: src/plugin/folderlistmodel/filesystemaction.cpp:780
+msgid "Could not create file"
+msgstr "फ़ाइल नहीं बना सकता"
+
+#: src/plugin/folderlistmodel/filesystemaction.cpp:837
+msgid "Could not remove the directory/file "
+msgstr "अपहरित निर्देशिका/फ़ाइल को हटाने में असमर्थ हैं "
+
+#: src/plugin/folderlistmodel/filesystemaction.cpp:850
+msgid "Could not move the directory/file "
+msgstr "नहीं हो सका निर्देशिका/फ़ाइल को स्थानांतरित करना "
+
+#: src/plugin/folderlistmodel/filesystemaction.cpp:1089
+msgid "Write error in "
+msgstr "अंडर लाइन में गलती हो गई। "
+
+#: src/plugin/folderlistmodel/filesystemaction.cpp:1101
+msgid "Read error in "
+msgstr "अपनी रीडिंग के दौरान त्रुटि "
+
+#: src/plugin/folderlistmodel/filesystemaction.cpp:1318
+msgid " Copy"
+msgstr " कॉपी"
+
+#: src/plugin/folderlistmodel/filesystemaction.cpp:1371
+msgid "Set permissions error in "
+msgstr "अर्थानुसार अनुमति देने की सेटिंग में एक त्रुटि हो गई है। "
+
+#: src/plugin/folderlistmodel/filesystemaction.cpp:1437
+msgid "Could not create trash info file"
+msgstr "कचरा जानकारी फ़ाइल नहीं बना सका"
+
+#: src/plugin/folderlistmodel/filesystemaction.cpp:1449
+msgid "Could not remove the trash info file"
+msgstr "कचरा जानकारी फ़ाइल को हटा नहीं सकता"
+
+#: src/plugin/folderlistmodel/filesystemaction.cpp:1479
+#: src/plugin/folderlistmodel/filesystemaction.cpp:1486
+msgid "Cannot move items"
+msgstr "नहीं जाना जाने वाले सामान को मूव नहीं कर सकते"
+
+#: src/plugin/folderlistmodel/filesystemaction.cpp:1481
+msgid "origin and destination folders are the same"
+msgstr "मुख्य और गंतव्य पत्रिकाएं एक हैं"
+
+#: src/plugin/folderlistmodel/filesystemaction.cpp:1524
+msgid "There is no space to download"
+msgstr "डाउनलोड करने के लिए कोई स्थान नहीं है"
+
+#: src/plugin/folderlistmodel/smb/qsambaclient/src/smbusershare.cpp:72
+msgid "net tool not found, check samba installation"
+msgstr "नेट टूल नहीं मिला, samba इंस्टॉलेशन की जांच करें"
+
+#: src/plugin/folderlistmodel/smb/qsambaclient/src/smbusershare.cpp:80
+msgid "cannot write in "
+msgstr "लिख नहीं सकते "
