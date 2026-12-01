@@ -12,6 +12,11 @@ get no entry; the reason is logged. Chromium-based AppImages (Electron apps)
 are marked so that lomiri-appimage-run starts them as Wayland clients with the
 input method, as X11 clients they get no on-screen keyboard.
 
+Per-app settings kept under such an entry's app id move to the current
+one: notification settings (the applications list and dconf
+/com/lomiri/NotificationSettings/dpkg/<app id>/) and qtmir's
+lifecycle-exempt-appids.
+
 Entries that an earlier version of this integration wrote under another
 name (an X-...-AppImage key, run by a *-appimage-run that is no longer
 installed) are removed with their icons, and autostart entries that ran
@@ -293,6 +298,72 @@ def drop_stale_entries():
         log("removed %s: written by an earlier version of this integration" % name)
 
 
+def migrate_app_settings(idents):
+    """Per-app settings an earlier version kept under its app id: the same
+    <id> after another "...-appimage-" prefix."""
+    def current(old):
+        if old.startswith(PREFIX):
+            return None
+        head, sep, ident = old.rpartition("-appimage-")
+        if sep and head and ident in idents and re.fullmatch(r"[a-z0-9-]+", head):
+            return PREFIX + ident
+        return None
+
+    moved = {}
+    source = Gio.SettingsSchemaSource.get_default()
+
+    def settings(schema_id, key):
+        schema = source.lookup(schema_id, True) if source else None
+        if schema is None or not schema.has_key(key):
+            return None
+        return Gio.Settings.new(schema_id)
+
+    gs = settings("com.lomiri.notifications.settings.applications", "applications")
+    if gs is not None:
+        apps, changed = [], False
+        for entry in gs.get_strv("applications"):
+            parts = entry.split("/")
+            new = current(parts[1]) if len(parts) == 3 else None
+            if new:
+                moved[parts[1]] = new
+                entry = "/".join((parts[0], new, parts[2]))
+                changed = True
+            if entry not in apps:
+                apps.append(entry)
+        if changed:
+            gs.set_strv("applications", apps)
+
+    gs = settings("com.canonical.qtmir", "lifecycle-exempt-appids")
+    if gs is not None:
+        ids, changed = [], False
+        for app_id in gs.get_strv("lifecycle-exempt-appids"):
+            new = current(app_id)
+            if new:
+                moved[app_id] = new
+                app_id, changed = new, True
+            if app_id not in ids:
+                ids.append(app_id)
+        if changed:
+            gs.set_strv("lifecycle-exempt-appids", ids)
+
+    base = "/com/lomiri/NotificationSettings/dpkg/"
+    if shutil.which("dconf"):
+        listed = subprocess.run(["dconf", "list", base], capture_output=True, text=True).stdout.split()
+        for name in listed:
+            old = name.rstrip("/")
+            new = current(old)
+            if not new:
+                continue
+            moved[old] = new
+            dump = subprocess.run(["dconf", "dump", base + old + "/"], capture_output=True, text=True).stdout
+            if dump.strip():
+                subprocess.run(["dconf", "load", base + new + "/"], input=dump, text=True, check=False)
+            subprocess.run(["dconf", "reset", "-f", base + old + "/"], check=False)
+    Gio.Settings.sync()
+    for old, new in sorted(moved.items()):
+        log("settings of %s now under %s" % (old, new))
+
+
 def known_programs():
     """{program name: (AppImage path, chromium)} from the app list entries."""
     known = {}
@@ -390,6 +461,10 @@ def scan():
         drop_stale_entries()
     except Exception as e:
         log("earlier entries: %s" % e)
+    try:
+        migrate_app_settings({entry_id(p) for p in present})
+    except Exception as e:
+        log("earlier app settings: %s" % e)
     try:
         fix_autostart()
     except Exception as e:

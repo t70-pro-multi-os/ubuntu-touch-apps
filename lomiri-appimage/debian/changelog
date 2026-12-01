@@ -1,3 +1,14 @@
+lomiri-appimage (0.7) unstable; urgency=medium
+
+  * Per-app settings kept under an earlier version's app id (the same <id>
+    after another "...-appimage-" prefix) move to lomiri-appimage-<id>:
+    the notification settings' applications list and dconf
+    /com/lomiri/NotificationSettings/dpkg/<app id>/, and qtmir's
+    lifecycle-exempt-appids. Checked with test schemas: an AppImage's
+    entries moved, other apps' and gone AppImages' entries left alone.
+
+ -- lexia lim <limlexia@gmail.com>  Tue, 01 Dec 2026 22:04:39 +0900
+
 lomiri-appimage (0.6) unstable; urgency=medium
 
   * Named for what it is, AppImages in Lomiri's app list, not after one
