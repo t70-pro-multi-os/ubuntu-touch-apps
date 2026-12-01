@@ -1,0 +1,15 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: hybris-vulkan
+Source: https://github.com/t70-pro-multi-os/hybris-vulkan
+
+Files: *
+Copyright: 2026 lexia lim
+License: GPL-3.0-or-later
+
+Files: mesa/*
+Copyright: The Mesa authors; Termux wrapper by Pipetto-crypto and contributors
+License: MIT
+
+Files: Vulkan-Loader/* Vulkan-Headers/*
+Copyright: The Khronos Group Inc., LunarG, Inc., Valve Corporation
+License: Apache-2.0

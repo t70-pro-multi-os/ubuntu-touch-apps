@@ -1,0 +1,40 @@
+hybris-vulkan (1.4.341.0+wrapper0.0.2.4) unstable; urgency=medium
+
+  * Named for what it is, Vulkan through libhybris for Halium devices, not
+    after one device: the package hybris-vulkan, the ICD
+    /usr/share/vulkan/icd.d/hybris_vulkan_wrapper.aarch64.json.
+
+ -- lexia lim <limlexia@gmail.com>  Tue, 01 Dec 2026 20:53:49 +0900
+
+hybris-vulkan (1.4.341.0+wrapper0.0.2+3) unstable; urgency=medium
+
+  * Wayland and X11 swapchains no longer fail when the driver refuses to
+    import the wl_shm or MIT-SHM pages (VK_EXT_external_memory_host): the
+    Wayland side copies each frame into its wl_shm buffer and the X11 side
+    puts it through the socket instead, once per process. Such a refusal
+    failed the whole swapchain with the driver's result, as GTK 4's Vulkan
+    renderer reported on the tablet (VK_ERROR_INVALID_DRM_FORMAT_MODIFIER_
+    PLANE_LAYOUT), and with it Zink on Xwayland. WRAPPER_WL_SHM_COPY=1 and
+    WRAPPER_X11_NO_SHM=1 skip the import attempt.
+  * tests: the fake Android driver can refuse host-memory imports
+    (FAKE_ANDROID_REFUSE_HOST_IMPORT), the harness checks the fallback and
+    runs on a headless Mir (HARNESS_COMPOSITOR=mir) as well as weston.
+
+ -- lexia lim <limlexia@gmail.com>  Mon, 30 Nov 2026 01:16:05 +0900
+
+hybris-vulkan (1.4.341.0+wrapper0.0.2+2) unstable; urgency=medium
+
+  * Do not pass Mesa's private WSI structures (VkImageCreateInfo,
+    VkMemoryAllocateInfo and VkSubmitInfo extensions in the VK_KHR_swapchain
+    range that only Mesa drivers know) on to the Android driver.
+
+ -- lexia lim <limlexia@gmail.com>  Sun, 29 Nov 2026 19:30:00 +0900
+
+hybris-vulkan (1.4.341.0+wrapper0.0.2+1) unstable; urgency=medium
+
+  * Khronos Vulkan loader 1.4.341.0 in place of libvulkan1-hybris's, and the
+    Termux Vulkan wrapper (Pipetto-crypto/mesa v0.0.2) ported to glibc and
+    libhybris as an ICD for the stock Mali driver, for X11 programs as well
+    as Wayland ones.
+
+ -- lexia lim <limlexia@gmail.com>  Fri, 27 Nov 2026 11:30:00 +0900
