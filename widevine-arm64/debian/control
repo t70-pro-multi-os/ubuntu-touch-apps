@@ -1,0 +1,24 @@
+Source: widevine-arm64
+Section: web
+Priority: optional
+Maintainer: lexia lim <limlexia@gmail.com>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+Homepage: https://github.com/t70-pro-multi-os/widevine-arm64
+Vcs-Git: https://github.com/t70-pro-multi-os/widevine-arm64.git
+
+Package: widevine-arm64
+Architecture: all
+Depends: python3, openssl, ${misc:Depends}
+Description: Widevine DRM for Firefox on Linux arm64
+ Mozilla offers no Widevine module to Firefox on Linux arm64, so DRM video
+ (Netflix, Disney+ and the like) does not play there. Google publishes one
+ for Chromium and Chrome on Linux arm64 through its component updater.
+ .
+ widevine-arm64 fetches that module when the user asks for it
+ (widevine-arm64 install, which shows Google's licence first), checks its
+ SHA-256 and its CRX3 signature by the Widevine component key, and installs
+ it into each Firefox profile (snap, Flatpak or native) the way Firefox
+ installs its own downloads. A daily user timer keeps it current and covers
+ new profiles. The module itself is not part of this package.

@@ -1,0 +1,419 @@
+#!/usr/bin/python3
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Widevine for Firefox on Linux arm64.
+
+Mozilla offers no Widevine CDM to Firefox on Linux arm64, so DRM video
+(Netflix and the like) fails there (Netflix: F7701-1003). Google publishes
+one: Chromium and Chrome on Linux arm64 fetch it from Google's component
+updater. This tool fetches the same package the same way, checks it as
+Chromium does, and installs it the way Firefox installs its own downloads:
+gmp-widevinecdm/<version>/ in each Firefox profile (snap, Flatpak or
+native), with the prefs that tell Firefox which version is there.
+
+  widevine-arm64 install [--accept-license]   fetch, show the CDM licence, install
+  widevine-arm64 update [--quiet]             if installed: newer version, new profiles
+  widevine-arm64 status
+  widevine-arm64 remove
+
+The package is checked before use: its SHA-256 from the update server's
+answer (over HTTPS), and its CRX3 header: a SHA256-with-RSA proof whose
+public key hashes to the Widevine component ID, with a valid signature
+over the archive (openssl). Nothing runs as root; everything lives in the
+user's home.
+"""
+import base64
+import configparser
+import hashlib
+import io
+import json
+import os
+import re
+import shutil
+import struct
+import subprocess
+import sys
+import tempfile
+import urllib.request
+import zipfile
+
+APPID = "oimompecagnajdejgnnjijobebaeigek"  # Widevine CDM component
+UPDATE_URL = "https://update.googleapis.com/service/update2/json"
+PRODVERSION = os.environ.get("WIDEVINE_ARM64_PRODVERSION", "158.0.8127.88")
+HOME = os.path.expanduser("~")
+DATA = os.path.join(os.environ.get("XDG_DATA_HOME", os.path.join(HOME, ".local/share")), "widevine-arm64")
+STATE = os.path.join(os.environ.get("XDG_CONFIG_HOME", os.path.join(HOME, ".config")), "widevine-arm64.json")
+FIREFOX_ROOTS = (
+    os.path.join(HOME, "snap/firefox/common/.mozilla/firefox"),
+    os.path.join(HOME, ".var/app/org.mozilla.firefox/.mozilla/firefox"),
+    os.path.join(HOME, ".mozilla/firefox"),
+)
+LIB = "_platform_specific/linux_arm64/libwidevinecdm.so"
+BEGIN = "// widevine-arm64: begin (written by widevine-arm64; edits here are replaced)"
+END = "// widevine-arm64: end"
+quiet = False
+
+
+def say(msg):
+    if not quiet:
+        print(msg, flush=True)
+
+
+# What an earlier version of this tool kept under another name: a state
+# file "<name>-widevine.json" and a module folder "<name>-widevine", and its
+# marked block in each profile's user.js. Taken over once, by their shape.
+OLD_BLOCK = re.compile(r"^// [a-z0-9-]*widevine[a-z0-9-]*: begin.*?^// [a-z0-9-]*widevine[a-z0-9-]*: end\n?",
+                       re.M | re.S)
+
+
+def adopt_earlier():
+    config_dir, data_dir = os.path.dirname(STATE), os.path.dirname(DATA)
+    if not os.path.exists(STATE):
+        try:
+            names = sorted(os.listdir(config_dir))
+        except OSError:
+            names = []
+        for name in names:
+            path = os.path.join(config_dir, name)
+            if name.endswith("-widevine.json") and path != STATE:
+                try:
+                    with open(path) as f:
+                        if "version" in json.load(f):
+                            os.replace(path, STATE)
+                            break
+                except (OSError, ValueError):
+                    pass
+    if not os.path.exists(DATA):
+        try:
+            names = sorted(os.listdir(data_dir))
+        except OSError:
+            names = []
+        for name in names:
+            path = os.path.join(data_dir, name)
+            if name.endswith("-widevine") and path != DATA and os.path.isdir(path):
+                os.replace(path, DATA)
+                break
+
+
+def load_state():
+    try:
+        with open(STATE) as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return {}
+
+
+def save_state(state):
+    os.makedirs(os.path.dirname(STATE), exist_ok=True)
+    with open(STATE + ".tmp", "w") as f:
+        json.dump(state, f, indent=2)
+    os.replace(STATE + ".tmp", STATE)
+
+
+def vkey(v):
+    return tuple(int(p) for p in v.split(".") if p.isdigit())
+
+
+# --- Google's component updater (Omaha protocol 3.1, as Chromium asks) ---
+
+def query():
+    # The server offers the Linux arm64 CDM only to browser versions that
+    # exist on Linux arm64 (Chrome there is recent); ask as a current one.
+    req = {"request": {"@os": "linux", "@updater": "chromium", "acceptformat": "crx3", "protocol": "3.1",
+                       "prodversion": PRODVERSION, "updaterversion": PRODVERSION,
+                       "arch": "arm64", "nacl_arch": "arm64",
+                       "os": {"arch": "arm64", "platform": "Linux", "version": os.uname().release},
+                       "app": [{"appid": APPID, "version": "0.0.0.0", "updatecheck": {}}]}}
+    r = urllib.request.Request(UPDATE_URL, data=json.dumps(req).encode(),
+                               headers={"Content-Type": "application/json"})
+    body = urllib.request.urlopen(r, timeout=60).read().decode()
+    if body.startswith(")]}'"):
+        body = body.split("\n", 1)[1]
+    uc = json.loads(body)["response"]["app"][0]["updatecheck"]
+    if uc.get("status") != "ok":
+        raise SystemExit("update server: %s" % uc.get("status"))
+    m = uc["manifest"]
+    pkg = m["packages"]["package"][0]
+    urls = [u["codebase"] for u in uc["urls"]["url"] if u["codebase"].startswith("https://")]
+    if not urls:
+        raise SystemExit("update server offered no HTTPS download")
+    return m["version"], [u + pkg["name"] for u in urls], pkg["hash_sha256"], int(pkg["size"])
+
+
+def download(urls, sha256, size):
+    last = None
+    for url in urls:
+        try:
+            data = urllib.request.urlopen(url, timeout=300).read()
+        except OSError as e:
+            last = e
+            continue
+        if len(data) == size and hashlib.sha256(data).hexdigest() == sha256:
+            return data
+        last = "size or SHA-256 mismatch from %s" % url
+    raise SystemExit("download failed: %s" % last)
+
+
+# --- CRX3 (components/crx_file in Chromium) ---
+
+def pb_fields(buf):
+    """(field number, bytes) for the length-delimited fields of a protobuf message."""
+    i = 0
+    while i < len(buf):
+        key, i = varint(buf, i)
+        num, wire = key >> 3, key & 7
+        if wire == 2:
+            n, i = varint(buf, i)
+            yield num, buf[i:i + n]
+            i += n
+        elif wire == 0:
+            _, i = varint(buf, i)
+        elif wire == 1:
+            i += 8
+        elif wire == 5:
+            i += 4
+        else:
+            raise ValueError("protobuf wire type %d" % wire)
+
+
+def varint(buf, i):
+    shift = value = 0
+    while True:
+        b = buf[i]
+        i += 1
+        value |= (b & 0x7F) << shift
+        if not b & 0x80:
+            return value, i
+        shift += 7
+
+
+def crx_id(public_key):
+    return "".join(chr(ord("a") + int(c, 16)) for c in hashlib.sha256(public_key).hexdigest()[:32])
+
+
+def verify_crx(data):
+    """The zip archive of a CRX3 file signed by the Widevine component's key."""
+    if data[:4] != b"Cr24" or struct.unpack("<I", data[4:8])[0] != 3:
+        raise SystemExit("not a CRX3 file")
+    hlen = struct.unpack("<I", data[8:12])[0]
+    header, archive = data[12:12 + hlen], data[12 + hlen:]
+    proofs, signed = [], b""
+    for num, val in pb_fields(header):
+        if num == 2:  # sha256_with_rsa: AsymmetricKeyProof {1 public_key, 2 signature}
+            f = dict(pb_fields(val))
+            proofs.append((f.get(1, b""), f.get(2, b"")))
+        elif num == 10000:  # signed_header_data: SignedData {1 crx_id}
+            signed = val
+    ids = dict(pb_fields(signed))
+    if "".join(chr(ord("a") + (b >> 4)) + chr(ord("a") + (b & 15)) for b in ids.get(1, b"")) != APPID:
+        raise SystemExit("CRX is not the Widevine component")
+    message = b"CRX3 SignedData\x00" + struct.pack("<I", len(signed)) + signed + archive
+    with tempfile.TemporaryDirectory() as t:
+        for key, sig in proofs:
+            if crx_id(key) != APPID:
+                continue
+            pem = os.path.join(t, "key.pem")
+            b64 = base64.b64encode(key).decode()
+            with open(pem, "w") as f:
+                f.write("-----BEGIN PUBLIC KEY-----\n")
+                f.write("\n".join(b64[i:i + 64] for i in range(0, len(b64), 64)))
+                f.write("\n-----END PUBLIC KEY-----\n")
+            with open(os.path.join(t, "sig"), "wb") as f:
+                f.write(sig)
+            with open(os.path.join(t, "msg"), "wb") as f:
+                f.write(message)
+            r = subprocess.run(["openssl", "dgst", "-sha256", "-verify", pem, "-signature",
+                                os.path.join(t, "sig"), os.path.join(t, "msg")], capture_output=True, text=True)
+            if r.returncode == 0:
+                return archive
+    raise SystemExit("CRX signature by the Widevine component key did not verify")
+
+
+def fetch():
+    version, urls, sha256, size = query()
+    say("Widevine %s (%.1f MB) from Google's component updater" % (version, size / 1e6))
+    archive = verify_crx(download(urls, sha256, size))
+    z = zipfile.ZipFile(io.BytesIO(archive))
+    dest = os.path.join(DATA, version)
+    tmp = dest + ".tmp"
+    shutil.rmtree(tmp, ignore_errors=True)
+    for name in ("manifest.json", "LICENSE", LIB):
+        out = os.path.join(tmp, name)
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        with z.open(name) as src, open(out, "wb") as dst:
+            shutil.copyfileobj(src, dst)
+    os.chmod(os.path.join(tmp, LIB), 0o755)
+    shutil.rmtree(dest, ignore_errors=True)
+    os.replace(tmp, dest)
+    for old in os.listdir(DATA):
+        if old != version:
+            shutil.rmtree(os.path.join(DATA, old), ignore_errors=True)
+    return version
+
+
+# --- Firefox profiles ---
+
+def profiles():
+    for root in FIREFOX_ROOTS:
+        ini = os.path.join(root, "profiles.ini")
+        if not os.path.exists(ini):
+            continue
+        c = configparser.ConfigParser(interpolation=None)
+        c.read(ini)
+        for s in c.sections():
+            if not s.startswith("Profile") or "Path" not in c[s]:
+                continue
+            p = c[s]["Path"]
+            path = os.path.join(root, p) if c[s].get("IsRelative", "1") == "1" else p
+            if os.path.isdir(path):
+                yield path
+
+
+def prefs_block(version):
+    return "\n".join([BEGIN,
+                      'user_pref("media.gmp-widevinecdm.version", "%s");' % version,
+                      'user_pref("media.gmp-widevinecdm.visible", true);',
+                      'user_pref("media.gmp-widevinecdm.enabled", true);',
+                      'user_pref("media.gmp-widevinecdm.autoupdate", false);',
+                      'user_pref("media.eme.enabled", true);',
+                      'user_pref("media.eme.encrypted-media-encryption-scheme.enabled", true);',
+                      END, ""])
+
+
+def set_user_js(profile, block):
+    path = os.path.join(profile, "user.js")
+    try:
+        with open(path) as f:
+            text = f.read()
+    except OSError:
+        text = ""
+    if BEGIN in text:
+        head, rest = text.split(BEGIN, 1)
+        text = head + (rest.split(END, 1)[1].lstrip("\n") if END in rest else "")
+    text = OLD_BLOCK.sub("", text)
+    new = text + block
+    with open(path + ".widevine-arm64-tmp", "w") as f:
+        f.write(new)
+    os.replace(path + ".widevine-arm64-tmp", path)
+
+
+def deploy(version):
+    src = os.path.join(DATA, version)
+    changed = []
+    for prof in profiles():
+        gmp = os.path.join(prof, "gmp-widevinecdm")
+        dest = os.path.join(gmp, version)
+        lib = os.path.join(dest, "libwidevinecdm.so")
+        fresh = not (os.path.exists(lib) and filecmp(lib, os.path.join(src, LIB)))
+        if fresh:
+            os.makedirs(dest, exist_ok=True)
+            shutil.copy2(os.path.join(src, LIB), lib)
+            shutil.copy2(os.path.join(src, "manifest.json"), os.path.join(dest, "manifest.json"))
+        if os.path.isdir(gmp):
+            for old in os.listdir(gmp):
+                if old != version:
+                    shutil.rmtree(os.path.join(gmp, old), ignore_errors=True)
+        before = read(os.path.join(prof, "user.js"))
+        if prefs_block(version) not in before:
+            set_user_js(prof, prefs_block(version))
+            fresh = True
+        if fresh:
+            changed.append(prof)
+    return changed
+
+
+def read(path):
+    try:
+        with open(path) as f:
+            return f.read()
+    except OSError:
+        return ""
+
+
+def filecmp(a, b):
+    return os.path.getsize(a) == os.path.getsize(b) and \
+        hashlib.sha256(open(a, "rb").read()).digest() == hashlib.sha256(open(b, "rb").read()).digest()
+
+
+def firefox_running():
+    # the browser process itself (comm), not command lines that mention it
+    return subprocess.run(["pgrep", "-x", "firefox"], capture_output=True).returncode == 0
+
+
+def report(changed):
+    for p in changed:
+        say("installed for Firefox profile %s" % p.replace(HOME, "~"))
+    if changed and firefox_running():
+        say("Restart Firefox for it to load Widevine.")
+
+
+# --- commands ---
+
+def cmd_install(args):
+    version = fetch()
+    lic = read(os.path.join(DATA, version, "LICENSE")).strip()
+    if "--accept-license" not in args:
+        print("\nWidevine is Google's proprietary DRM module. Its licence:\n\n%s\n" % lic)
+        if input("Accept and install? [y/N] ").strip().lower() not in ("y", "yes"):
+            shutil.rmtree(DATA, ignore_errors=True)
+            raise SystemExit("not installed")
+    save_state({"accepted": True, "version": version})
+    changed = deploy(version)
+    if not changed and not list(profiles()):
+        say("No Firefox profile yet; it is added when Firefox has made one (the daily update).")
+    report(changed)
+
+
+def cmd_update(args):
+    state = load_state()
+    if not state.get("accepted"):
+        return
+    version = state.get("version", "0")
+    try:
+        latest, _, _, _ = query()
+    except (OSError, ValueError, KeyError) as e:
+        say("update check failed: %s" % e)
+        latest = version
+    if vkey(latest) > vkey(version) or not os.path.exists(os.path.join(DATA, version, LIB)):
+        version = fetch()
+        state["version"] = version
+        save_state(state)
+    report(deploy(version))
+
+
+def cmd_status(args):
+    state = load_state()
+    print("installed: %s" % (state.get("version") if state.get("accepted") else "no"))
+    for prof in profiles():
+        gmp = os.path.join(prof, "gmp-widevinecdm")
+        print("%s: %s" % (prof.replace(HOME, "~"), ", ".join(sorted(os.listdir(gmp))) if os.path.isdir(gmp) else "none"))
+
+
+def cmd_remove(args):
+    for prof in profiles():
+        shutil.rmtree(os.path.join(prof, "gmp-widevinecdm"), ignore_errors=True)
+        if OLD_BLOCK.search(read(os.path.join(prof, "user.js"))):
+            set_user_js(prof, "")
+            say("removed from %s" % prof.replace(HOME, "~"))
+    shutil.rmtree(DATA, ignore_errors=True)
+    try:
+        os.remove(STATE)
+    except OSError:
+        pass
+
+
+def main():
+    global quiet
+    args = sys.argv[1:]
+    quiet = "--quiet" in args
+    cmds = {"install": cmd_install, "update": cmd_update, "status": cmd_status, "remove": cmd_remove}
+    if not args or args[0] not in cmds:
+        print(__doc__.split("\n\n")[2] if len(__doc__.split("\n\n")) > 2 else __doc__)
+        sys.exit(2)
+    if os.uname().machine != "aarch64":
+        sys.exit("widevine-arm64 is for Linux arm64")
+    adopt_earlier()
+    cmds[args[0]](args[1:])
+
+
+if __name__ == "__main__":
+    main()
