@@ -1,3 +1,0 @@
-etc/sudoers.d/libertine-lxd-sudo
-usr/bin/libertine-lxd-setup
-usr/lib/python*/*/libertine/LxdContainer.py

@@ -10,5 +10,3 @@ its directory. Upstream changes come in with
 | `lomiri-appimage/` | t70-pro-multi-os/lomiri-appimage (archived) |
 | `widevine-arm64/` | t70-pro-multi-os/widevine-arm64 (archived) |
 | `hybris-vulkan/` | t70-pro-multi-os/hybris-vulkan (archived) |
-| `libertine/` | t70-pro-multi-os/libertine (archived) |
-| `lomiri-filemanager-app/` | t70-pro-multi-os/lomiri-filemanager-app (archived) |

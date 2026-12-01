@@ -1,5 +1,0 @@
-{
-    "policy_version": "@APPARMOR_POLICY@",
-    "template": "unconfined",
-    "policy_groups": []
-}

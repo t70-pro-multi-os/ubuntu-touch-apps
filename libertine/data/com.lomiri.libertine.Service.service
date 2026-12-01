@@ -1,4 +1,0 @@
-[D-BUS Service]
-Name=com.lomiri.libertine.Service
-Exec=/usr/bin/libertined
-SystemdService=libertine.service
