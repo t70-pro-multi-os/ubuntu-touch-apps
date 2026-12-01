@@ -1,4 +1,17 @@
-t70pro-widevine (0.1) unstable; urgency=medium
+widevine-arm64 (0.2) unstable; urgency=medium
+
+  * Named for what it is, Widevine for Firefox on Linux arm64, not after one
+    device: the command, package and user units are widevine-arm64; the
+    state is ~/.config/widevine-arm64.json, the module folder
+    ~/.local/share/widevine-arm64. What an earlier version kept under
+    another name (a "<name>-widevine.json" state, a "<name>-widevine" folder,
+    a marked user.js block) is taken over by its shape. The environment
+    variable is WIDEVINE_ARM64_PRODVERSION.
+  * A compiled Python cache that had been committed by mistake is gone.
+
+ -- lexia lim <limlexia@gmail.com>  Tue, 01 Dec 2026 20:52:57 +0900
+
+widevine-arm64 (0.1) unstable; urgency=medium
 
   * Widevine for Firefox on Linux arm64, from Google's component updater
     (the package Chromium fetches), checked by SHA-256 and CRX3 signature,

@@ -1,0 +1,9 @@
+[Unit]
+Description=Keep the Widevine module of Firefox current
+Documentation=https://github.com/t70-pro-multi-os/widevine-arm64
+# Only once the user has installed it (widevine-arm64 install).
+ConditionPathExists=%h/.config/widevine-arm64.json
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/widevine-arm64 update --quiet

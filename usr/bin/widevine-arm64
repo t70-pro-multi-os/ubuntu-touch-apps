@@ -10,10 +10,10 @@ Chromium does, and installs it the way Firefox installs its own downloads:
 gmp-widevinecdm/<version>/ in each Firefox profile (snap, Flatpak or
 native), with the prefs that tell Firefox which version is there.
 
-  t70pro-widevine install [--accept-license]   fetch, show the CDM licence, install
-  t70pro-widevine update [--quiet]             if installed: newer version, new profiles
-  t70pro-widevine status
-  t70pro-widevine remove
+  widevine-arm64 install [--accept-license]   fetch, show the CDM licence, install
+  widevine-arm64 update [--quiet]             if installed: newer version, new profiles
+  widevine-arm64 status
+  widevine-arm64 remove
 
 The package is checked before use: its SHA-256 from the update server's
 answer (over HTTPS), and its CRX3 header: a SHA256-with-RSA proof whose
@@ -27,6 +27,7 @@ import hashlib
 import io
 import json
 import os
+import re
 import shutil
 import struct
 import subprocess
@@ -37,24 +38,60 @@ import zipfile
 
 APPID = "oimompecagnajdejgnnjijobebaeigek"  # Widevine CDM component
 UPDATE_URL = "https://update.googleapis.com/service/update2/json"
-PRODVERSION = os.environ.get("T70_WIDEVINE_PRODVERSION", "158.0.8127.88")
+PRODVERSION = os.environ.get("WIDEVINE_ARM64_PRODVERSION", "158.0.8127.88")
 HOME = os.path.expanduser("~")
-DATA = os.path.join(os.environ.get("XDG_DATA_HOME", os.path.join(HOME, ".local/share")), "t70pro-widevine")
-STATE = os.path.join(os.environ.get("XDG_CONFIG_HOME", os.path.join(HOME, ".config")), "t70pro-widevine.json")
+DATA = os.path.join(os.environ.get("XDG_DATA_HOME", os.path.join(HOME, ".local/share")), "widevine-arm64")
+STATE = os.path.join(os.environ.get("XDG_CONFIG_HOME", os.path.join(HOME, ".config")), "widevine-arm64.json")
 FIREFOX_ROOTS = (
     os.path.join(HOME, "snap/firefox/common/.mozilla/firefox"),
     os.path.join(HOME, ".var/app/org.mozilla.firefox/.mozilla/firefox"),
     os.path.join(HOME, ".mozilla/firefox"),
 )
 LIB = "_platform_specific/linux_arm64/libwidevinecdm.so"
-BEGIN = "// t70pro-widevine: begin (written by t70pro-widevine; edits here are replaced)"
-END = "// t70pro-widevine: end"
+BEGIN = "// widevine-arm64: begin (written by widevine-arm64; edits here are replaced)"
+END = "// widevine-arm64: end"
 quiet = False
 
 
 def say(msg):
     if not quiet:
         print(msg, flush=True)
+
+
+# What an earlier version of this tool kept under another name: a state
+# file "<name>-widevine.json" and a module folder "<name>-widevine", and its
+# marked block in each profile's user.js. Taken over once, by their shape.
+OLD_BLOCK = re.compile(r"^// [a-z0-9-]*widevine[a-z0-9-]*: begin.*?^// [a-z0-9-]*widevine[a-z0-9-]*: end\n?",
+                       re.M | re.S)
+
+
+def adopt_earlier():
+    config_dir, data_dir = os.path.dirname(STATE), os.path.dirname(DATA)
+    if not os.path.exists(STATE):
+        try:
+            names = sorted(os.listdir(config_dir))
+        except OSError:
+            names = []
+        for name in names:
+            path = os.path.join(config_dir, name)
+            if name.endswith("-widevine.json") and path != STATE:
+                try:
+                    with open(path) as f:
+                        if "version" in json.load(f):
+                            os.replace(path, STATE)
+                            break
+                except (OSError, ValueError):
+                    pass
+    if not os.path.exists(DATA):
+        try:
+            names = sorted(os.listdir(data_dir))
+        except OSError:
+            names = []
+        for name in names:
+            path = os.path.join(data_dir, name)
+            if name.endswith("-widevine") and path != DATA and os.path.isdir(path):
+                os.replace(path, DATA)
+                break
 
 
 def load_state():
@@ -252,10 +289,11 @@ def set_user_js(profile, block):
     if BEGIN in text:
         head, rest = text.split(BEGIN, 1)
         text = head + (rest.split(END, 1)[1].lstrip("\n") if END in rest else "")
+    text = OLD_BLOCK.sub("", text)
     new = text + block
-    with open(path + ".t70tmp", "w") as f:
+    with open(path + ".widevine-arm64-tmp", "w") as f:
         f.write(new)
-    os.replace(path + ".t70tmp", path)
+    os.replace(path + ".widevine-arm64-tmp", path)
 
 
 def deploy(version):
@@ -353,7 +391,7 @@ def cmd_status(args):
 def cmd_remove(args):
     for prof in profiles():
         shutil.rmtree(os.path.join(prof, "gmp-widevinecdm"), ignore_errors=True)
-        if BEGIN in read(os.path.join(prof, "user.js")):
+        if OLD_BLOCK.search(read(os.path.join(prof, "user.js"))):
             set_user_js(prof, "")
             say("removed from %s" % prof.replace(HOME, "~"))
     shutil.rmtree(DATA, ignore_errors=True)
@@ -372,7 +410,8 @@ def main():
         print(__doc__.split("\n\n")[2] if len(__doc__.split("\n\n")) > 2 else __doc__)
         sys.exit(2)
     if os.uname().machine != "aarch64":
-        sys.exit("t70pro-widevine is for Linux arm64")
+        sys.exit("widevine-arm64 is for Linux arm64")
+    adopt_earlier()
     cmds[args[0]](args[1:])
 
 

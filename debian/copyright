@@ -1,6 +1,6 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
-Upstream-Name: t70pro-widevine
-Source: https://github.com/t70-pro-multi-os/t70pro-widevine
+Upstream-Name: widevine-arm64
+Source: https://github.com/t70-pro-multi-os/widevine-arm64
 
 Files: *
 Copyright: 2026 lexia lim

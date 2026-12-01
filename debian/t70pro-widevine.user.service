@@ -1,9 +1,0 @@
-[Unit]
-Description=Keep the Widevine module of Firefox current
-Documentation=https://github.com/t70-pro-multi-os/t70pro-widevine
-# Only once the user has installed it (t70pro-widevine install).
-ConditionPathExists=%h/.config/t70pro-widevine.json
-
-[Service]
-Type=oneshot
-ExecStart=/usr/bin/t70pro-widevine update --quiet

@@ -1,7 +1,7 @@
-# t70pro-widevine
+# widevine-arm64
 
-Widevine DRM for Firefox on Linux arm64, for the T70 Pro's Ubuntu Touch and
-any other arm64 Linux with Firefox.
+Widevine DRM for Firefox on Linux arm64: Ubuntu Touch and any other arm64
+Linux with Firefox.
 
 Mozilla offers no Widevine module to Firefox on Linux arm64 (its update
 server answers with nothing), so DRM video fails; Netflix reports F7701-1003.
@@ -10,10 +10,10 @@ its component updater (component `oimompecagnajdejgnnjijobebaeigek`). This
 tool fetches that same package:
 
 ```
-t70pro-widevine install      # shows Google's licence for the module, then installs
-t70pro-widevine status
-t70pro-widevine update       # what the daily user timer runs
-t70pro-widevine remove
+widevine-arm64 install      # shows Google's licence for the module, then installs
+widevine-arm64 status
+widevine-arm64 update       # what the daily user timer runs
+widevine-arm64 remove
 ```
 
 What it does:
@@ -24,7 +24,7 @@ What it does:
   signed crx_id must be the Widevine component's, a SHA256-with-RSA proof's
   public key must hash to it, and its signature over the archive must
   verify (`openssl dgst`). A tampered or wrong file is refused.
-- Keeps the module in `~/.local/share/t70pro-widevine/<version>/` and copies
+- Keeps the module in `~/.local/share/widevine-arm64/<version>/` and copies
   `libwidevinecdm.so` and `manifest.json` into `gmp-widevinecdm/<version>/`
   of each Firefox profile (snap `~/snap/firefox/common/.mozilla/firefox`,
   Flatpak `~/.var/app/org.mozilla.firefox/.mozilla/firefox`, native
