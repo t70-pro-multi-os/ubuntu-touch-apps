@@ -1,0 +1,4 @@
+usr/bin/lomiri-appimage-run
+usr/libexec/lomiri-appimage/integrate
+usr/lib/systemd/user/lomiri-appimage-integrate.service
+etc/lomiri-appimage/chromium-gpu

@@ -1,0 +1,1 @@
+usr/lib/systemd/user/lomiri-appimage-integrate.service usr/lib/systemd/user/graphical-session.target.wants/lomiri-appimage-integrate.service

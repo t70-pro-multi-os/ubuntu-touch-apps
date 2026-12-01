@@ -1,0 +1,426 @@
+#!/usr/bin/python3
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""App list entries for AppImages, as Android shows an app once installed.
+
+Watches ~/Applications and ~/Downloads. For each type 2 AppImage built for
+this machine's architecture, it reads the desktop entry and the icon from the
+AppImage's squashfs without running anything (unsquashfs at the offset after
+the ELF runtime) and writes ~/.local/share/applications/lomiri-appimage-<id>.desktop,
+which runs the file through lomiri-appimage-run. An entry goes when its file
+goes. AppImages for another architecture (x86_64 ones on an arm64 device)
+get no entry; the reason is logged. Chromium-based AppImages (Electron apps)
+are marked so that lomiri-appimage-run starts them as Wayland clients with the
+input method, as X11 clients they get no on-screen keyboard.
+
+Entries that an earlier version of this integration wrote under another
+name (an X-...-AppImage key, run by a *-appimage-run that is no longer
+installed) are removed with their icons, and autostart entries that ran
+such a runner run this one instead.
+
+An AppImage that adds itself to autostart (~/.config/autostart) usually
+writes the path it runs from, /tmp/.mount_<random>/..., which is gone after
+a restart (LibrePods). Such an entry's Exec is rewritten to run the
+AppImage through lomiri-appimage-run, matched by the program name of the
+AppImage's own desktop entry.
+
+  integrate            watch (the session service)
+  integrate --once     one pass, then exit
+"""
+
+import configparser
+import hashlib
+import os
+import platform
+import re
+import shlex
+import shutil
+import struct
+import subprocess
+import sys
+import tempfile
+
+from gi.repository import Gio, GLib
+
+HOME = os.path.expanduser("~")
+WATCHED = [os.path.join(HOME, "Applications"), os.path.join(HOME, "Downloads")]
+DATA = GLib.get_user_data_dir()
+APPS = os.path.join(DATA, "applications")
+ICONS = os.path.join(DATA, "lomiri-appimage", "icons")
+PREFIX = "lomiri-appimage-"
+KEY = "X-Lomiri-AppImage"
+# Bumped when entries change shape, so that older ones are written again.
+FORMAT_KEY = "X-Lomiri-AppImage-Format"
+FORMAT = "3"
+# The program name in the AppImage's own Exec, for autostart entries.
+PROGRAM_KEY = "X-Lomiri-AppImage-Program"
+CHROMIUM_KEY = "X-Lomiri-AppImage-Chromium"
+AUTOSTART = os.path.join(GLib.get_user_config_dir(), "autostart")
+MOUNT_PREFIX = "/tmp/.mount_"
+# Files only Chromium, and so Electron, ships.
+CHROMIUM_FILES = {"chrome-sandbox", "v8_context_snapshot.bin", "chrome_100_percent.pak"}
+RUN = "/usr/bin/lomiri-appimage-run"
+# ELF e_machine of this machine.
+MACHINES = {"aarch64": 0xB7, "x86_64": 0x3E, "armv7l": 0x28, "i686": 0x03}
+MACHINE = MACHINES.get(platform.machine())
+
+
+def log(*args):
+    print(*args, flush=True)
+
+
+def inspect(path):
+    """(squashfs offset, None) for a type 2 AppImage of this machine, else
+    (None, reason)."""
+    try:
+        with open(path, "rb") as f:
+            head = f.read(64)
+            if len(head) < 64 or head[:4] != b"\x7fELF":
+                return None, "not an ELF file"
+            if head[8:11] != b"AI\x02":
+                return None, "not a type 2 AppImage"
+            endian = "<" if head[5] == 1 else ">"
+            machine = struct.unpack_from(endian + "H", head, 18)[0]
+            if MACHINE is not None and machine != MACHINE:
+                return None, "built for another architecture (ELF machine 0x%x)" % machine
+            if head[4] == 2:
+                shoff = struct.unpack_from(endian + "Q", head, 0x28)[0]
+                shentsize, shnum = struct.unpack_from(endian + "HH", head, 0x3A)
+            else:
+                shoff = struct.unpack_from(endian + "I", head, 0x20)[0]
+                shentsize, shnum = struct.unpack_from(endian + "HH", head, 0x2E)
+            offset = shoff + shentsize * shnum
+            f.seek(offset)
+            if f.read(4) != b"hsqs":
+                return None, "no squashfs after the runtime"
+            return offset, None
+    except OSError as e:
+        return None, str(e)
+
+
+def unsquash(path, offset, dest, patterns):
+    subprocess.run(["unsquashfs", "-q", "-n", "-f", "-o", str(offset), "-d", dest, path] + patterns,
+                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=120)
+
+
+def is_chromium(path, offset):
+    """Whether the AppImage carries Chromium (an Electron app), from its file
+    list."""
+    try:
+        listing = subprocess.run(["unsquashfs", "-l", "-o", str(offset), path],
+                                 capture_output=True, text=True, timeout=120).stdout
+    except (OSError, subprocess.SubprocessError):
+        return False
+    return any(os.path.basename(line.strip()) in CHROMIUM_FILES for line in listing.splitlines())
+
+
+def entry_format(target):
+    try:
+        with open(target, encoding="utf-8") as f:
+            for line in f:
+                if line.startswith(FORMAT_KEY + "="):
+                    return line.split("=", 1)[1].strip()
+    except OSError:
+        pass
+    return None
+
+
+def read_entry(root):
+    for name in sorted(os.listdir(root)):
+        if name.endswith(".desktop") and os.path.isfile(os.path.join(root, name)):
+            parser = configparser.RawConfigParser(strict=False, interpolation=None)
+            parser.optionxform = str
+            try:
+                parser.read(os.path.join(root, name), encoding="utf-8")
+                return dict(parser["Desktop Entry"])
+            except (configparser.Error, KeyError, UnicodeDecodeError):
+                continue
+    return {}
+
+
+def find_icon(path, offset, root, icon):
+    """The best icon file in the extracted root, extracting the hicolor ones
+    if the root has none."""
+    candidates = []
+    if icon:
+        for ext in (".svg", ".png", ".xpm"):
+            candidates.append(os.path.join(root, icon + ext))
+    candidates.append(os.path.join(root, ".DirIcon"))
+    for c in candidates:
+        if os.path.isfile(c):  # follows .DirIcon's link when its target is there
+            return c
+    if icon:
+        unsquash(path, offset, root, ["usr/share/icons/hicolor/*/apps/%s.*" % icon,
+                                      "usr/share/pixmaps/%s.*" % icon])
+        best, best_size = None, -1
+        for dirpath, _, files in os.walk(root):
+            for f in files:
+                if f.startswith(icon + "."):
+                    full = os.path.join(dirpath, f)
+                    part = os.path.basename(os.path.dirname(os.path.dirname(full)))
+                    size = 100000 if part == "scalable" else int(part.split("x")[0]) if "x" in part and part.split("x")[0].isdigit() else 0
+                    if size > best_size:
+                        best, best_size = full, size
+        return best
+    return None
+
+
+def desktop_quote(arg):
+    return '"' + arg.replace("\\", "\\\\").replace('"', '\\"').replace("`", "\\`").replace("$", "\\$") + '"'
+
+
+def entry_id(path):
+    return hashlib.sha1(os.path.realpath(path).encode()).hexdigest()[:12]
+
+
+def integrate(path):
+    offset, reason = inspect(path)
+    if offset is None:
+        log("%s: no entry: %s" % (path, reason))
+        return
+    ident = entry_id(path)
+    target = os.path.join(APPS, PREFIX + ident + ".desktop")
+    if (os.path.exists(target) and os.path.getmtime(target) >= os.path.getmtime(path)
+            and entry_format(target) == FORMAT):
+        return
+    chromium = is_chromium(path, offset)
+    with tempfile.TemporaryDirectory(prefix="lomiri-appimage-") as tmp:
+        root = os.path.join(tmp, "root")
+        unsquash(path, offset, root, ["*.desktop", ".DirIcon", "*.png", "*.svg", "*.xpm"])
+        if not os.path.isdir(root):
+            log("%s: no entry: could not read it" % path)
+            return
+        entry = read_entry(root)
+        icon_file = find_icon(path, offset, root, entry.get("Icon", ""))
+        icon = "application-x-executable"
+        if icon_file:
+            os.makedirs(ICONS, exist_ok=True)
+            ext = os.path.splitext(icon_file)[1] if not icon_file.endswith(".DirIcon") else ".png"
+            icon = os.path.join(ICONS, ident + (ext or ".png"))
+            shutil.copyfile(icon_file, icon)
+    name = entry.get("Name") or os.path.basename(path).rsplit(".", 1)[0]
+    lines = ["[Desktop Entry]", "Type=Application", "Name=" + name]
+    for k, v in entry.items():
+        if k.startswith(("Name[", "Comment[", "GenericName[")) or k in ("Comment", "GenericName", "Categories",
+                                                                         "StartupWMClass", "MimeType", "Keywords"):
+            lines.append("%s=%s" % (k, v))
+    program = ""
+    try:
+        program = os.path.basename(shlex.split(entry.get("Exec", ""))[0])
+    except (ValueError, IndexError):
+        pass
+    lines += ["Icon=" + icon,
+              "Exec=%s %s%s %%U" % (RUN, "--chromium " if chromium else "", desktop_quote(path)),
+              "Terminal=false",
+              "%s=%s" % (KEY, path),
+              "%s=%s" % (PROGRAM_KEY, program),
+              "%s=%s" % (CHROMIUM_KEY, "true" if chromium else "false"),
+              "%s=%s" % (FORMAT_KEY, FORMAT)]
+    os.makedirs(APPS, exist_ok=True)
+    tmp_target = target + ".tmp"
+    with open(tmp_target, "w", encoding="utf-8") as f:
+        f.write("\n".join(lines) + "\n")
+    os.replace(tmp_target, target)
+    log("%s: entry %s (%s%s)" % (path, os.path.basename(target), name, ", Chromium" if chromium else ""))
+
+
+def appimages():
+    found = []
+    for d in WATCHED:
+        try:
+            for name in os.listdir(d):
+                full = os.path.join(d, name)
+                if name.lower().endswith(".appimage") and os.path.isfile(full):
+                    found.append(full)
+        except FileNotFoundError:
+            pass
+    return found
+
+
+def prune(present):
+    keep = {entry_id(p) for p in present}
+    try:
+        names = os.listdir(APPS)
+    except FileNotFoundError:
+        return
+    for name in names:
+        if not (name.startswith(PREFIX) and name.endswith(".desktop")):
+            continue
+        ident = name[len(PREFIX):-len(".desktop")]
+        if ident in keep:
+            continue
+        os.remove(os.path.join(APPS, name))
+        for ext in (".png", ".svg", ".xpm"):
+            icon = os.path.join(ICONS, ident + ext)
+            if os.path.exists(icon):
+                os.remove(icon)
+        log("removed %s: its AppImage is gone" % name)
+
+
+def stale_runner(word):
+    """A runner of an earlier version of this integration that is gone."""
+    return (word != RUN and os.path.basename(word).endswith("-appimage-run")
+            and not os.path.exists(word))
+
+
+def drop_stale_entries():
+    try:
+        names = os.listdir(APPS)
+    except FileNotFoundError:
+        return
+    for name in names:
+        if not name.endswith(".desktop") or name.startswith(PREFIX):
+            continue
+        full = os.path.join(APPS, name)
+        try:
+            with open(full, encoding="utf-8") as f:
+                lines = f.read().split("\n")
+        except (OSError, UnicodeDecodeError):
+            continue
+        marked = any(re.match(r"X-[A-Za-z0-9]+-AppImage=", line) for line in lines)
+        execs = [line.split("=", 1)[1].split() for line in lines if line.startswith("Exec=")]
+        if not (marked and execs and execs[0] and stale_runner(execs[0][0])):
+            continue
+        for line in lines:
+            if line.startswith("Icon=") and os.path.isabs(line[5:]) and os.path.isfile(line[5:]):
+                icon = line[5:]
+                os.remove(icon)
+                for d in (os.path.dirname(icon), os.path.dirname(os.path.dirname(icon))):
+                    try:
+                        os.rmdir(d)
+                    except OSError:
+                        break
+        os.remove(full)
+        log("removed %s: written by an earlier version of this integration" % name)
+
+
+def known_programs():
+    """{program name: (AppImage path, chromium)} from the app list entries."""
+    known = {}
+    try:
+        names = os.listdir(APPS)
+    except FileNotFoundError:
+        return known
+    for name in names:
+        if not (name.startswith(PREFIX) and name.endswith(".desktop")):
+            continue
+        values = {}
+        try:
+            with open(os.path.join(APPS, name), encoding="utf-8") as f:
+                for line in f:
+                    k, sep, v = line.rstrip("\n").partition("=")
+                    if sep:
+                        values[k] = v
+        except OSError:
+            continue
+        program, path = values.get(PROGRAM_KEY, ""), values.get(KEY, "")
+        if program and path and os.path.isfile(path):
+            known[program] = (path, values.get(CHROMIUM_KEY) == "true")
+    return known
+
+
+def fix_autostart():
+    """Autostart entries that run an AppImage from its temporary mount."""
+    try:
+        names = sorted(os.listdir(AUTOSTART))
+    except FileNotFoundError:
+        return
+    known = None
+    for name in names:
+        if not name.endswith(".desktop"):
+            continue
+        full = os.path.join(AUTOSTART, name)
+        try:
+            with open(full, encoding="utf-8") as f:
+                lines = f.read().split("\n")
+        except (OSError, UnicodeDecodeError):
+            continue
+        changed = False
+        for i, line in enumerate(lines):
+            key = line.split("=", 1)[0]
+            if key in ("Exec", "TryExec"):
+                words = line.split("=", 1)[1].split(None, 1)
+                if words and stale_runner(words[0]):
+                    lines[i] = "%s=%s%s" % (key, RUN, (" " + words[1]) if len(words) > 1 else "")
+                    changed = True
+                    program = None
+                    continue
+            if key not in ("Exec", "TryExec") or MOUNT_PREFIX not in line:
+                continue
+            value = line.split("=", 1)[1]
+            try:
+                words = shlex.split(value)
+            except ValueError:
+                continue
+            if not words or not words[0].startswith(MOUNT_PREFIX):
+                continue
+            if known is None:
+                known = known_programs()
+            program = os.path.basename(words[0])
+            if program not in known:
+                log("%s: runs %s from a temporary AppImage mount, and no AppImage here has that program"
+                    % (full, program))
+                continue
+            path, chromium = known[program]
+            if key == "TryExec":
+                lines[i] = "TryExec=" + RUN
+            else:
+                rest = value.split(None, 1)[1] if len(value.split(None, 1)) > 1 and value.startswith(words[0]) else ""
+                if not value.startswith(words[0]):
+                    rest = " ".join(desktop_quote(w) if " " in w else w for w in words[1:])
+                lines[i] = "Exec=%s %s%s%s" % (RUN, "--chromium " if chromium else "", desktop_quote(path),
+                                               (" " + rest) if rest else "")
+            changed = True
+        if changed:
+            tmp = full + ".lomiri-appimage-tmp"
+            with open(tmp, "w", encoding="utf-8") as f:
+                f.write("\n".join(lines))
+            os.replace(tmp, full)
+            log("%s: autostart runs through %s again" % (full, RUN))
+
+
+def scan():
+    present = appimages()
+    for path in present:
+        try:
+            integrate(path)
+        except Exception as e:  # one bad file must not stop the others
+            log("%s: no entry: %s" % (path, e))
+    prune(present)
+    try:
+        drop_stale_entries()
+    except Exception as e:
+        log("earlier entries: %s" % e)
+    try:
+        fix_autostart()
+    except Exception as e:
+        log("autostart: %s" % e)
+    return False
+
+
+def main():
+    if "--once" in sys.argv[1:]:
+        scan()
+        return
+    os.makedirs(WATCHED[0], exist_ok=True)
+    loop = GLib.MainLoop()
+    pending = []
+
+    def later(*_):
+        # A download is still being written: wait for it to settle.
+        for source in pending:
+            GLib.source_remove(source)
+        pending[:] = [GLib.timeout_add_seconds(5, scan)]
+
+    monitors = []
+    os.makedirs(AUTOSTART, exist_ok=True)
+    for d in WATCHED + [AUTOSTART]:
+        if os.path.isdir(d):
+            m = Gio.File.new_for_path(d).monitor_directory(Gio.FileMonitorFlags.WATCH_MOVES, None)
+            m.connect("changed", later)
+            monitors.append(m)
+    scan()
+    loop.run()
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,7 @@
+# How Chromium-based AppImages (Electron apps) started from the app list
+# draw (lomiri-appimage-run). The first non-comment word counts:
+#   default       Chromium's own choice (SwiftShader on the CPU here)
+#   angle-vulkan  ANGLE on Vulkan: the GPU through its Vulkan driver;
+#                 Chromium falls back to SwiftShader when it cannot start
+# ~/.config/lomiri-appimage/chromium-gpu, if present, is used instead of this file.
+default

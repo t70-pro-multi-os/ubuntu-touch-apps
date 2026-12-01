@@ -1,0 +1,60 @@
+lomiri-appimage (0.6) unstable; urgency=medium
+
+  * Named for what it is, AppImages in Lomiri's app list, not after one
+    device: the package lomiri-appimage, lomiri-appimage-run, the
+    lomiri-appimage-integrate user service, /etc/lomiri-appimage/chromium-gpu
+    (or ~/.config/lomiri-appimage/chromium-gpu), app list entries
+    lomiri-appimage-<id>.desktop with X-Lomiri-AppImage keys.
+  * Entries an earlier version wrote under its old name (an X-...-AppImage
+    key, run by a *-appimage-run that is no longer installed) are removed
+    with their icons, and autostart entries that ran such a runner run
+    lomiri-appimage-run instead.
+  * "angle-vulkan" in chromium-gpu no longer also needs one device's
+    Vulkan driver file: Chromium falls back to SwiftShader by itself when
+    ANGLE on Vulkan cannot start.
+
+ -- lexia lim <limlexia@gmail.com>  Tue, 01 Dec 2026 20:40:23 +0900
+
+lomiri-appimage (0.5) unstable; urgency=medium
+
+  * Autostart entries an AppImage writes with the path of its temporary
+    mount (/tmp/.mount_*), gone after a restart, are rewritten to run the
+    AppImage through lomiri-appimage-run (LibrePods). The app list entries
+    keep the AppImage's program name for that (format 3).
+
+ -- lexia lim <limlexia@gmail.com>  Tue, 01 Dec 2026 17:17:22 +0900
+
+lomiri-appimage (0.4) unstable; urgency=medium
+
+  * lomiri-appimage-run drops Lomiri's Qt settings (QT_QUICK_CONTROLS_STYLE=Suru,
+    the Lomiri platform theme, file selectors, the Maliit input module):
+    an AppImage's own Qt has none of them, and a Qt Quick Controls app
+    such as LibrePods could not load its window ("module "Suru" is not
+    installed"). Text fields use Qt's Wayland input method instead.
+
+ -- lexia lim <limlexia@gmail.com>  Mon, 30 Nov 2026 22:03:52 +0900
+
+lomiri-appimage (0.3) unstable; urgency=medium
+
+  * Chromium-based AppImages can draw through ANGLE on the GPU's
+    Vulkan driver instead of SwiftShader:
+    /etc/lomiri-appimage/chromium-gpu, or ~/.config/lomiri-appimage/chromium-gpu, says
+    "angle-vulkan" or "default" (shipped as "default" until the device
+    test shows ANGLE on Vulkan presenting under Lomiri).
+
+ -- lexia lim <limlexia@gmail.com>  Mon, 30 Nov 2026 00:40:04 +0900
+
+lomiri-appimage (0.2) unstable; urgency=medium
+
+  * Chromium-based AppImages (Electron apps) start as Wayland clients
+    with the Wayland input method, so the on-screen keyboard comes up;
+    entries of older format are written again.
+
+ -- lexia lim <limlexia@gmail.com>  Sun, 29 Nov 2026 12:11:52 +0900
+
+lomiri-appimage (0.1) unstable; urgency=medium
+
+  * App list entries for AppImages in ~/Applications and ~/Downloads, read
+    without running them; lomiri-appimage-run.
+
+ -- lexia lim <limlexia@gmail.com>  Sat, 28 Nov 2026 22:45:00 +0900

@@ -1,0 +1,70 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Runs an AppImage from the app list (lomiri-appimage-integrate's entries):
+#   lomiri-appimage-run [--chromium] <file.AppImage> [arguments...]
+# A downloaded AppImage is not executable yet; one of the user's own files is
+# made so first, as tapping a newly installed app just works on Android.
+#
+# --chromium marks a Chromium-based AppImage (an Electron app). Chromium
+# picks X11 unless XDG_SESSION_TYPE is wayland, which Lomiri does not set,
+# and X11 clients get no on-screen keyboard: it is started as a Wayland
+# client with the Wayland input method (text-input) instead, unless the
+# arguments already choose a platform.
+#
+# GPU: Chromium's GL through libhybris is unusable in its process (its own
+# TLS block sits where the Android GL libraries keep their thread state), so
+# it draws with SwiftShader on the CPU. ANGLE on Vulkan reaches the GPU
+# through its Vulkan driver without that GL state. It is used when
+# /etc/lomiri-appimage/chromium-gpu (or ~/.config/lomiri-appimage/chromium-gpu, which wins)
+# says "angle-vulkan"; "default" or no file leaves
+# Chromium's own choice. When ANGLE's Vulkan backend cannot start, Chromium
+# falls back to SwiftShader by itself. Arguments that already pick a GL or
+# ANGLE backend are left alone.
+#
+# Qt: an AppImage brings its own Qt, without Ubuntu Touch's Suru style, the
+# Lomiri platform theme or the Maliit input plugin, while Lomiri hands every
+# app QT_QUICK_CONTROLS_STYLE=Suru and the rest. With the style missing a
+# Qt Quick Controls app cannot load its window at all ("module "Suru" is not
+# installed", LibrePods); with the Maliit plugin missing text fields get no
+# input method. Those variables are dropped, so the app uses its own style
+# and Qt's Wayland input method (text-input), which brings up Lomiri's
+# on-screen keyboard.
+set -eu
+chromium=
+if [ "${1:-}" = --chromium ]; then
+    chromium=1
+    shift
+fi
+[ $# -ge 1 ] || { echo "usage: lomiri-appimage-run [--chromium] <file.AppImage> [arguments...]" >&2; exit 2; }
+file=$1
+shift
+[ -f "$file" ] || { echo "lomiri-appimage-run: no such AppImage: $file" >&2; exit 1; }
+if [ ! -x "$file" ] && [ -O "$file" ]; then
+    chmod u+x -- "$file"
+fi
+# The AppImage's own runtime mounts it with FUSE (libfuse2, fusermount3).
+export APPIMAGE_SILENT_INSTALL=1
+unset QT_QUICK_CONTROLS_STYLE QT_QUICK_CONTROLS_MOBILE QT_QPA_PLATFORMTHEME QT_FILE_SELECTORS
+case "${QT_IM_MODULE:-}" in
+    [Mm]aliit) unset QT_IM_MODULE ;;
+esac
+if [ -n "$chromium" ]; then
+    case " $* " in
+        *" --ozone-platform="*|*" --ozone-platform "*) ;;
+        *) set -- --ozone-platform=wayland --enable-wayland-ime "$@" ;;
+    esac
+    gpu=default
+    for f in "${XDG_CONFIG_HOME:-$HOME/.config}/lomiri-appimage/chromium-gpu" /etc/lomiri-appimage/chromium-gpu; do
+        if [ -r "$f" ]; then
+            gpu=$(sed -n '/^[[:space:]]*[^#[:space:]]/{s/[[:space:]]//g;p;q}' "$f")
+            break
+        fi
+    done
+    if [ "$gpu" = angle-vulkan ]; then
+        case " $* " in
+            *" --use-angle="*|*" --use-gl="*|*" --disable-gpu "*) ;;
+            *) set -- --use-angle=vulkan --enable-features=Vulkan,VulkanFromANGLE,DefaultANGLEVulkan "$@" ;;
+        esac
+    fi
+fi
+exec "$file" "$@"

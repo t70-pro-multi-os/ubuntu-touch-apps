@@ -1,0 +1,11 @@
+[Unit]
+Description=App list entries for AppImages in ~/Applications and ~/Downloads
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+ExecStart=/usr/libexec/lomiri-appimage/integrate
+Restart=on-failure
+
+[Install]
+WantedBy=graphical-session.target
