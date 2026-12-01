@@ -1,0 +1,4 @@
+etc/sudoers.d/libertine-lxc-sudo
+usr/bin/libertine-lxc-setup
+usr/lib/python*/*/libertine/LxcContainer.py
+usr/share/libertine/libertine-lxc.conf

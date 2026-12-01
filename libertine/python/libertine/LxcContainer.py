@@ -1,0 +1,428 @@
+# Copyright 2015-2017 Canonical Ltd.
+# Copyright 2021 UBPorts foundation.
+#
+# This program is free software: you can redistribute it and/or modify it
+# under the terms of the GNU General Public License version 3, as published
+# by the Free Software Foundation.
+#
+# This program is distributed in the hope that it will be useful, but
+# WITHOUT ANY WARRANTY; without even the implied warranties of
+# MERCHANTABILITY, SATISFACTORY QUALITY, or FITNESS FOR A PARTICULAR
+# PURPOSE.  See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along
+# with this program.  If not, see <http://www.gnu.org/licenses/>.
+
+import contextlib
+import crypt
+import lxc
+import os
+import psutil
+import shlex
+import subprocess
+import shutil
+import sys
+import tempfile
+
+from .Libertine import BaseContainer
+from . import utils, HostInfo
+from libertine.ContainersConfig import ContainersConfig
+
+home_path = os.environ['HOME']
+
+
+def _check_lxc_net_entry(entry):
+    lxc_net_file = open('/etc/lxc/lxc-usernet')
+    found = False
+
+    for line in lxc_net_file:
+        if entry in line:
+            found = True
+            break
+
+    return found
+
+
+def _setup_host_environment(username):
+    lxc_net_entry = "%s veth lxcbr0 10" % str(username)
+
+    if not _check_lxc_net_entry(lxc_net_entry):
+        subprocess.Popen(["sudo", "libertine-lxc-setup", str(username)]).wait()
+
+
+def _get_lxc_default_config_path():
+    return os.path.join(home_path, '.config', 'lxc')
+
+
+def lxc_container(container_id):
+    config_path = utils.get_libertine_containers_dir_path()
+    if not os.path.exists(config_path):
+        os.makedirs(config_path)
+
+    container = lxc.Container(container_id, config_path)
+
+    return container
+
+
+def _dump_lxc_log(logfile):
+    if os.path.exists(logfile):
+        try:
+            with open(logfile, 'r') as fd:
+                for line in fd:
+                    print(line.lstrip())
+        except Exception as ex:
+            utils.get_logger().error(utils._("Could not open LXC log file: {logfile}").format(logfile=ex))
+
+
+def get_logfile(container):
+    try:
+        logfile = container.get_config_item('lxc.logfile')
+    except:
+        logfile = None
+
+    if not container.running or logfile is None or not os.path.exists(logfile):
+        logfile = os.path.join(tempfile.mkdtemp(), 'lxc-start.log')
+        container.append_config_item("lxc.logfile", logfile)
+        container.append_config_item("lxc.logpriority", "3")
+
+    return logfile
+
+def lxc_start(container):
+    lxc_log_file = get_logfile(container)
+
+    if container.state == 'STOPPED':
+        if not container.start():
+            utils.get_logger().error(utils._("Container failed to start."))
+            return False
+    elif container.state == 'FROZEN':
+        if not container.unfreeze():
+            utils.get_logger().error(utils._("Container failed to unfreeze."))
+            return False
+
+    if not container.wait("RUNNING", 10):
+        utils.get_logger().error(utils._("Container failed to enter the RUNNING state."))
+        return False
+
+    return True
+
+
+def lxc_stop(container, freeze_on_stop=False):
+    if container.state == 'STOPPED' or not container.running:
+        return True
+
+    if freeze_on_stop:
+        container.freeze()
+        if not container.wait("FROZEN", 10):
+            utils.get_logger().error(utils._("Container failed to enter the FROZEN state."))
+            return False
+    else:
+        container.stop()
+        if not container.wait("STOPPED", 10):
+            utils.get_logger().error(utils._("Container failed to enter the STOPPED state."))
+            return False
+
+    return True
+
+
+class EnvLxcSettings(contextlib.ExitStack):
+    """
+    Helper object providing a way to set the proxies for testing
+    
+    When running smoke tests on Jenkins, LXC create operations need the proxies
+    set, but subsequent apt operations cannot have the proxies set.  This will
+    set the proxies when called and unset the proxies when the context is
+    destroyed.
+    """
+    def __init__(self):
+        super().__init__()
+        self.set_proxy_env()
+        self.callback(lambda: self.del_proxy_env())
+
+    def set_proxy_env(self):
+        if 'LIBERTINE_JENKAAS_TESTING' in os.environ:
+            os.environ['http_proxy'] = 'http://squid.internal:3128'
+            os.environ['https_proxy'] = 'https://squid.internal:3128'
+
+    def del_proxy_env(self):
+        if 'LIBERTINE_JENKAAS_TESTING' in os.environ:
+            del os.environ['http_proxy']
+            del os.environ['https_proxy']
+
+
+class LibertineLXC(BaseContainer):
+    """
+    A concrete container type implemented using an LXC container.
+    """
+
+    def __init__(self, container_id, config, service):
+        super().__init__(container_id, 'lxc', config, service)
+        self.container = lxc_container(container_id)
+        self.host_info = HostInfo.HostInfo()
+        self._freeze_on_stop = config.get_freeze_on_stop(self.container_id)
+
+    def _setup_pulse(self):
+        pulse_socket_path = os.path.join(utils.get_libertine_runtime_dir(), 'pulse_socket')
+
+        os.environ['PULSE_SERVER'] = pulse_socket_path
+
+        lsof_cmd = 'lsof -n %s' % pulse_socket_path
+        args = shlex.split(lsof_cmd)
+        lsof = subprocess.Popen(args, stderr=subprocess.DEVNULL, stdout=subprocess.DEVNULL)
+        lsof.wait()
+
+        if not os.path.exists(pulse_socket_path) or lsof.returncode == 1:
+            pactl_cmd = (
+                'pactl load-module module-native-protocol-unix auth-anonymous=1 socket=%s'
+                % pulse_socket_path)
+            args = shlex.split(pactl_cmd)
+            subprocess.Popen(args).wait()
+
+    def _dynamic_bind_mounts(self):
+        self._config.refresh_database()
+        mounts = self._sanitize_bind_mounts(utils.get_common_xdg_user_directories() + \
+                                            self._config.get_container_bind_mounts(self.container_id))
+
+        data_dir = utils.get_libertine_container_home_dir(self.container_id)
+        for user_dir in utils.generate_binding_directories(mounts, home_path):
+            if os.path.isabs(user_dir[1]):
+                path = user_dir[1].strip('/')
+                fullpath = os.path.join(utils.get_libertine_container_rootfs_path(self.container_id), path)
+            else:
+                path = "{}/{}".format(home_path.strip('/'), user_dir[1])
+                fullpath = os.path.join(data_dir, user_dir[1])
+
+            os.makedirs(fullpath, exist_ok=True)
+
+            utils.get_logger().debug("Mounting {}:{} in container {}".format(user_dir[0], path, self.container_id))
+            xdg_user_dir_entry = (
+                "%s %s none bind,create=dir,optional"
+                % (user_dir[0], path)
+            )
+            self.container.append_config_item("lxc.mount.entry", xdg_user_dir_entry)
+
+    def _sanitize_bind_mounts(self, mounts):
+        return [mount.replace(" ", "\\040") for mount in mounts]
+
+    def timezone_needs_update(self):
+        with open(os.path.join(self.root_path, 'etc', 'timezone'), 'r') as fd:
+            return fd.read().strip('\n') != self.host_info.get_host_timezone()
+
+    def start_container(self):
+        if self.container.state == 'RUNNING':
+            return True
+
+        if self.container.state == 'STOPPED':
+            self._dynamic_bind_mounts()
+            self._setup_pulse()
+
+        self._config.update_container_install_status(self.container_id, "starting")
+        if not lxc_start(self.container):
+            self._config.update_container_install_status(self.container_id, self.container.state.lower())
+            _dump_lxc_log(get_logfile(self.container))
+            return False
+
+        self._config.update_container_install_status(self.container_id, "running")
+        return True
+
+    def stop_container(self):
+        stopped = False
+        self._config.refresh_database()
+
+        if self._service.container_operation_finished(self.container_id, self._app_name, self._pid):
+            self._config.update_container_install_status(self.container_id, self._get_stop_type_string(self._freeze_on_stop))
+
+            if lxc_stop(self.container, self._freeze_on_stop):
+                stopped = self._service.container_stopped(self.container_id)
+
+            self._config.update_container_install_status(self.container_id, self.container.state.lower())
+
+        return stopped
+
+    def restart_container(self):
+        if self.container.state != 'FROZEN':
+            utils.get_logger().warning(utils._("Container '{container_id}' is not frozen. Cannot restart.").format(container_id=self.container_id))
+            return False
+
+        if not (lxc_stop(self.container) and lxc_start(self.container)):
+            return False
+
+        return lxc_stop(self.container, self._freeze_on_stop)
+
+    def run_in_container(self, command_string):
+        cmd_args = shlex.split(command_string)
+        return self.container.attach_wait(lxc.attach_run_command, cmd_args)
+
+    def update_packages(self, update_locale=False):
+        if self.timezone_needs_update():
+            self.run_in_container("bash -c \'echo \"{}\" >/etc/timezone\'".format(
+                                  self.host_info.get_host_timezone()))
+            self.run_in_container("rm -f /etc/localtime")
+            self.run_in_container("dpkg-reconfigure -f noninteractive tzdata")
+
+        return super().update_packages(update_locale)
+
+    def destroy_libertine_container(self, force=True):
+        if not self.container.defined:
+            return False
+
+        if self.container.state == 'RUNNING' and not force:
+            utils.get_logger().error(utils._("Canceling destruction due to running container. Use --force to override."))
+            return False
+
+        if not lxc_stop(self.container):
+            utils.get_logger().error(utils._("Failed to force container to stop. Canceling destruction."))
+            return False
+
+        self.container.destroy()
+        return True
+
+    def create_libertine_container(self, password=None, multiarch=False):
+        if password is None:
+            return False
+
+        username = os.environ['USER']
+        user_id = os.getuid()
+        group_id = os.getgid()
+
+        _setup_host_environment(username)
+
+        # Generate the default lxc default config, if it doesn't exist
+        config_path = _get_lxc_default_config_path()
+        config_file = "%s/default.conf" % config_path
+
+        if not os.path.exists(config_path):
+            os.makedirs(config_path)
+
+        if not os.path.exists(config_file):
+            with open(config_file, "w+") as fd:
+                fd.write("lxc.network.type = veth\n")
+                fd.write("lxc.network.link = lxcbr0\n")
+                fd.write("lxc.network.flags = up\n")
+                fd.write("lxc.network.hwaddr = 00:16:3e:xx:xx:xx\n")
+                fd.write("lxc.id_map = u 0 100000 %s\n" % user_id)
+                fd.write("lxc.id_map = g 0 100000 %s\n" % group_id)
+                fd.write("lxc.id_map = u %s %s 1\n" % (user_id, user_id))
+                fd.write("lxc.id_map = g %s %s 1\n" % (group_id, group_id))
+                fd.write("lxc.id_map = u %s %s %s\n" % (user_id + 1, (user_id + 1) + 100000, 65536 - (user_id + 1)))
+                fd.write("lxc.id_map = g %s %s %s\n" % (group_id + 1, (group_id + 1) + 100000, 65536 - (user_id + 1)))
+
+        self.container.load_config(config_file)
+
+        self._create_libertine_user_data_dir()
+
+        with EnvLxcSettings():
+            lxc_logfile = get_logfile(self.container)
+            if not self.container.create("download", 0,
+                                         {"dist": "ubuntu",
+                                          "release": "focal",
+                                          "arch": self.architecture}):
+                utils.get_logger().error(utils._("Failed to create container"))
+                _dump_lxc_log(lxc_logfile)
+                return False
+
+        self.create_libertine_config()
+
+        utils.get_logger().info(utils._("starting container ..."))
+        if not self.start_container():
+            self.destroy_libertine_container()
+            return False
+
+        self.update_locale()
+
+        self.run_in_container("userdel -r ubuntu")
+        self.run_in_container("useradd -u 32011 -p {} -G sudo phablet".format(crypt.crypt(password)))
+                
+        # Paranoid android workaround
+        self.run_in_container("groupadd -g 3003 inet")
+        self.run_in_container("usermod -a -G inet root")
+        self.run_in_container("usermod -a -G inet phablet")
+
+        # Fix nameserver
+        # TODO: some more user friendly dns selection
+        self.run_in_container("rm /etc/resolv.conf")
+        self.run_in_container("bash -c \'echo \"nameserver 8.8.8.8\" >/etc/resolv.conf\'")
+        
+        #Fix apt
+        self.run_in_container("userdel _apt")
+        
+        if multiarch and self.architecture == 'amd64':
+            utils.get_logger().info(utils._("Adding i386 multiarch support..."))
+            self.run_in_container("dpkg --add-architecture i386")
+
+        utils.get_logger().info(utils._("Updating the contents of the container after creation..."))
+        self.update_packages()
+
+        for package in self.default_packages:
+            if not self.install_package(package, update_cache=False):
+                utils.get_logger().error(utils._("Failure installing '{package_name}' during container creation").format(package_name=package))
+                self.destroy_libertine_container()
+                return False
+
+        super().create_libertine_container()
+
+        utils.get_logger().info(utils._("stopping container ..."))
+        self.stop_container()
+
+        return True
+
+    def create_libertine_config(self):
+        user_id = os.getuid()
+        home_entry = (
+            "%s %s none bind,create=dir"
+            % (utils.get_libertine_container_home_dir(self.container_id),
+               home_path.strip('/'))
+        )
+
+        # Bind mount the user's home directory
+        self.container.append_config_item("lxc.mount.entry", home_entry)
+
+        # Bind mount the user's dconf back end
+        user_dconf_path = os.path.join(home_path, '.config', 'dconf')
+        user_dconf_entry = (
+            "%s %s none bind,create=dir,optional"
+            % (user_dconf_path, user_dconf_path.strip('/'))
+        )
+        self.container.append_config_item("lxc.mount.entry", user_dconf_entry)
+
+        # Setup the mounts for /run/user/$user_id
+        run_user_entry = "/run/user/%s run/user/%s none rbind,optional,create=dir" % (user_id, user_id)
+        self.container.append_config_item("lxc.mount.entry", "tmpfs run tmpfs rw,nodev,noexec,nosuid,size=5242880")
+        self.container.append_config_item("lxc.mount.entry",
+                                          "none run/user tmpfs rw,nodev,noexec,nosuid,size=104857600,mode=0755,create=dir")
+        self.container.append_config_item("lxc.mount.entry", run_user_entry)
+
+        self.container.append_config_item("lxc.include", "/usr/share/libertine/libertine-lxc.conf")
+        self.container.append_config_item("lxc.mount.entry", "/run/user/32011/ host_run none bind,create=dir 0 0")
+
+        # Dump it all to disk
+        self.container.save_config()
+
+    def start_application(self, app_exec_line, environ):
+        os.environ.clear()
+        os.environ.update(environ)
+
+        # Set up env for wayland app
+        self.run_in_container("mkdir /run/user/32011")
+        self.run_in_container("chown phablet:phablet /run/user/32011")
+        self.run_in_container("ln -s /host_run/wayland-0 /run/user/32011/")
+        
+        if not self.start_container():
+            self._service.container_stopped(self.container_id)
+            return
+
+        self._app_name = app_exec_line[0]
+
+        app_launch_cmd = "sudo -E -u " + "phablet" + " env QT_QPA_PLATFORM=wayland XDG_RUNTIME_DIR=/host_run WAYLAND_DISPLAY=wayland-0 DESKTOP_FILE_HINT=unity8.desktop PATH=/usr/bin"
+        cmd = shlex.split(app_launch_cmd)
+        app = self.container.attach(lxc.attach_run_command,
+                                    cmd + app_exec_line)
+
+        proc = psutil.Process(app)
+        self._pid = proc.pid
+
+        return proc
+
+    def finish_application(self, app):
+        os.waitpid(app.pid, 0)
+
+        self.stop_container()

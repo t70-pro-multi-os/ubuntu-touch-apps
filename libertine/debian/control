@@ -1,0 +1,208 @@
+Source: libertine
+Section: utils
+Priority: extra
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+Build-Depends: cmake,
+               cmake-extras,
+               debhelper-compat (= 13),
+               dh-python,
+               gobject-introspection,
+               intltool,
+               libdbustest1-dev (>= 14.04.0),
+               libgirepository1.0-dev,
+               libglib2.0-dev,
+               libgtest-dev,
+               libjson-glib-dev,
+               liblomirisystemsettings-dev,
+# `crypt` module is removed in Python 3.13. But python3-crypt-r provides
+# compatibility layer.
+               libpython3-stdlib (<< 3.13~) | python3-crypt-r,
+               lsb-release,
+               pkg-config,
+               python3-apt,
+               python3-dbus,
+               python3-dbusmock,
+               python3-dev,
+               python3-distro-info,
+               python3-gi,
+               python3-lxc,
+               python3-pexpect,
+               python3-psutil,
+               python3-pytest,
+               python3-testtools,
+               python3-xdg,
+               qtdeclarative5-dev,
+               systemd-dev,
+Standards-Version: 3.9.8
+Homepage: https://launchpad.net/libertine
+
+Package: libertine-manager-app
+Architecture: any
+Replaces: libertine (<= 1.4.3+17.04.20161118.1-0ubuntu1)
+Breaks: libertine (<= 1.4.3+17.04.20161118.1-0ubuntu1)
+Depends: libertine-qt-common,
+         libertine-tools,
+         python3-libertine-chroot | python3-libertine-lxd,
+         ${misc:Depends},
+         ${shlibs:Depends}
+Description: sandbox for running deb-packaged X11 apps on Ubuntu Personal
+ Provides a container and related tools to be able to create, maintain, and
+ integrate legacy deb-packaged applications generally based around the X11
+ display manager on an Ubuntu "Snappy Personal" system.
+
+Package: libertine
+Depends: libertine-manager-app,
+         ${misc:Depends}
+Architecture: all
+Priority: extra
+Section: oldlibs
+Description: transitional dummy package for libertine-manager-app
+ This is a transitional package to rename libertine as libertine-manager-app.
+ It can safely be removed.
+
+Package: lomiri-system-settings-libertine
+Architecture: any
+Depends: libertine-qt-common,
+         libertine-tools,
+         python3-libertine-chroot | python3-libertine-lxd,
+         ${misc:Depends},
+         ${shlibs:Depends}
+Enhances: lomiri-system-settings
+Description: system settings plugin for managing container-based applications
+ System Settings graphical interface to assist in the maintenance of legacy
+ deb-packaged applications generally based around the X11 display manager on
+ an Ubuntu "Snappy Personal" system.
+
+Package: libertine-qt-common
+Architecture: any
+Depends: qml-module-qtquick2,
+         qml-module-qtquick-dialogs,
+         qml-module-lomiri-components,
+         ${misc:Depends},
+         ${shlibs:Depends}
+Description: common files for qt-based libertine applications
+ Common QML source files and translations for managing libertine containers
+ and packages used in the standalone libertine application and system settings
+ plugin.
+
+Package: libertine-tools
+Architecture: any
+Depends: libglib2.0-bin,
+         python3-dbus,
+         python3-libertine,
+         ${misc:Depends},
+         ${python3:Depends},
+         ${shlibs:Depends}
+Recommends: python3-libertine-chroot
+Breaks: libertine-demo
+Replaces: libertine-demo
+Description: CLI tools for running deb-packaged X11 apps on Ubuntu Personal
+ Command-line tools that can be used for creating, manipulating, and using
+ the Ubuntu Personal sandbox for legacy Deb-packaged X11 applicatons.
+
+Package: libertined
+Architecture: all
+Multi-Arch: foreign
+Depends: procps,
+         python3-libertine,
+         python3-apt,
+         python3-dbus,
+         python3-gi,
+         ${misc:Depends},
+         ${shlibs:Depends},
+         ${python3:Depends}
+Breaks: libertine-tools (<< 1.5.2)
+Replaces: libertine-tools (<< 1.5.2)
+Description: d-bus service for managing libertine containers
+ D-Bus service for asynchronously discovering and managing classic applications
+ using libertine containers. Allows installation and removal of deb-packaged
+ X11 apps within an isolated sandbox.
+
+Package: liblibertine1
+Architecture: any
+Depends: libertined,
+         ${misc:Depends},
+         ${shlibs:Depends}
+Description: runtime for running deb-packaged X11 apps on Ubuntu Personal
+ Runtime library for creating and using the Ubuntu Personal sandbox for legacy
+ Deb-packaged X11 applicatons.  This library is used by the Libertine tools
+ and other software interacting with the Libertine container, such as scopes
+ or application launchers.
+
+Package: liblibertine-dev
+Section: libdevel
+Architecture: any
+Depends: liblibertine1 (= ${binary:Version}),
+         ${misc:Depends},
+         ${shlibs:Depends}
+Description: developer files for the Libertine application sandbox
+ Headers and shared libraries used to create the tools for creating and using
+ the Ubuntu Personal sandbox for legacy Deb-packaged X11 applicatons.
+
+Package: python3-libertine
+Architecture: all
+Section: python
+Multi-Arch: foreign
+Depends: lsb-release,
+         python3-distro-info,
+         python3-psutil,
+         python3-xdg,
+         xdg-user-dirs,
+         ${misc:Depends},
+         ${python3:Depends}
+Suggests: python3-libertine-chroot,
+          python3-libertine-lxc,
+          python3-libertine-lxd
+Description: Python3 scripts for the Libertine application sandbox
+ Python3 modules for the Libertine application sandbox tools.  Requires at
+ least one of the container back end modules installed to be of any use.
+
+Package: python3-libertine-lxc
+Architecture: any
+Section: python
+Multi-Arch: allowed
+Depends: libpython3-stdlib (<< 3.13~) | python3-crypt-r,
+         lxc-templates,
+         python3-libertine,
+         python3-lxc,
+         uidmap,
+         ${misc:Depends},
+         ${python3:Depends}
+Replaces: libertine-tools (<< 1.3)
+Breaks: libertine-tools (<< 1.3)
+Description: Python3 scripts for the Libertine application sandbox
+ This package provides the LXC-based container back end module for the
+ Libertine sandbox.  It requires support for unprivileged LXC containers in the
+ Linux kernel.
+
+Package: python3-libertine-lxd
+Architecture: any
+Section: python
+Multi-Arch: allowed
+Depends: lxd,
+         python3-libertine,
+         python3-pexpect,
+         python3-pylxd,
+         ${misc:Depends},
+         ${python3:Depends}
+Description: Python3 scripts for the Libertine application sandbox
+ This package provides the LXD-based container back end module for the
+ Libertine sandbox.  It requires support for unprivileged LXD containers in the
+ Linux kernel.
+
+Package: python3-libertine-chroot
+Architecture: any
+Section: python
+Multi-Arch: allowed
+Depends: bubblewrap,
+         debootstrap,
+         python3-libertine,
+         ${misc:Depends},
+         ${python3:Depends}
+Replaces: libertine-tools (<< 1.3.1)
+Breaks: libertine-tools (<< 1.3.1)
+Description: Python3 scripts for the Libertine application sandbox
+ This package provides the chroot-based container back end module for the
+ Libertine sandbox.  This container back end module is intended only for
+ curated containers distributed for devices that do not support unprivileged
+ LXC containers.
