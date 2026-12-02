@@ -10,8 +10,10 @@ driver:
 | `/usr/share/mesa-vulkan-panvk-v9/icd.d/panfrost_icd.aarch64.json` | its loader manifest |
 | `/usr/share/mesa-vulkan-panvk-v9/drirc.d/` | its driconf defaults (read from there, Mesa's `DATADIR`) |
 
-The distribution's Mesa stays as it is (OpenGL, EGL, GBM, its own Vulkan
-drivers): no file is shared with `mesa-vulkan-drivers` or `libgl1-mesa-dri`.
+The system's Mesa stays as it is: OpenGL, EGL and GBM come from it (the
+distribution's, or `mesa-gl-v9` built from the same Mesa tree), and its
+own Vulkan drivers from `mesa-vulkan-drivers`. No file is shared with
+those packages.
 
 ## Why outside the loader's search path
 

@@ -1,0 +1,137 @@
+#!/usr/bin/make -f
+# Mesa's OpenGL, OpenGL ES, EGL, GLX and GBM from the Mesa tree this
+# packaging is laid over (README.md). By default the binary packages carry
+# the distribution's names and paths and replace its Mesa; with the build
+# profile pkg.mesa-gl-v9.optin the same libraries are built for
+# /usr/lib/<multiarch>/mesa-gl-v9 and /usr/share/mesa-gl-v9 and go into
+# mesa-gl-v9-optin, beside the distribution's Mesa.
+#
+# No LTO (Ubuntu's Mesa builds without it too): linking libgallium (every
+# driver, the GLSL compiler and Valhall's Rust compiler) with it costs much
+# time and memory.
+export DEB_BUILD_MAINT_OPTIONS = hardening=+all optimize=-lto
+# Rust at opt-level 2, as in Mesa's own optimised builds: debhelper
+# configures Meson with --buildtype=plain, for which Meson gives rustc no
+# optimisation level, and rustc's default is 0. Kraid, the compiler of the
+# Valhall shaders, would be unoptimised while C and C++ get -O2 from
+# dpkg-buildflags. Meson takes RUSTFLAGS at configure time.
+export DEB_RUSTFLAGS_MAINT_APPEND = -Copt-level=2
+include /usr/share/dpkg/architecture.mk
+include /usr/share/dpkg/pkg-info.mk
+
+NAME := mesa-gl-v9
+BUILDDIR := obj-$(DEB_HOST_GNU_TYPE)
+TMP := $(CURDIR)/debian/tmp
+
+ifneq (,$(filter pkg.$(NAME).optin,$(DEB_BUILD_PROFILES)))
+OPTIN := 1
+LIBDIR := lib/$(DEB_HOST_MULTIARCH)/$(NAME)
+DATADIR := share/$(NAME)
+else
+LIBDIR := lib/$(DEB_HOST_MULTIARCH)
+DATADIR := share
+endif
+
+%:
+	dh $@ --buildsystem=meson
+
+# VERSION: Mesa names libgallium after its version (libgallium-<version>.so)
+# and puts the version in GL_VERSION and EGL_VERSION. With the package
+# version there, as in Ubuntu's Mesa, each build's frontends (EGL, GLX, GBM)
+# load only the libgallium of the same build, never the distribution's or
+# another build's, and eglinfo names the build that runs.
+#
+# --wrap-mode=default instead of nodownload: Ubuntu 26.04 has
+# wayland-protocols 1.47 (Mesa wants 1.50) and none of the Rust crates the
+# Valhall compiler (Kraid) builds with as Meson dependencies, so Meson
+# fetches those from the wraps in subprojects/, each checked against the
+# hash its wrap names. Nothing from them is installed (--skip-subprojects).
+# --libdir, --datadir: the last one given wins over debhelper's.
+#
+# Drivers: panfrost for the Mali GPU (Meson adds kmsro, which pairs a
+# display-only DRM device such as mediatek-drm with the GPU's render node);
+# llvmpipe and softpipe, which EGL, GLX and GBM fall back to when no GPU
+# driver takes the device; virgl, the driver for virtio-gpu's DRM device in
+# virtual machines (without 3D on the host, Mesa falls back to llvmpipe on
+# that device); zink, OpenGL on a Vulkan driver. No VA-API frontend: none of
+# these drivers decodes video on the Mali GPU. No OpenCL (rusticl): the
+# distribution's mesa-opencl-icd stays as it is.
+#
+# APIs: desktop OpenGL, OpenGL ES 2.0 and later, and OpenGL ES 1.1 (Mesa's
+# fixed-function pipeline on the same drivers), which programs reach through
+# libglvnd's libGLESv1_CM.so.1 (libgles1); with libglvnd Mesa installs no
+# GLES library of its own.
+#
+# Assertions are off (-Db_ndebug=true), as in the distribution's Mesa: a
+# failed assertion ends the program that hits it, and every program that
+# draws loads this library.
+override_dh_auto_configure:
+	echo '$(DEB_VERSION)' > VERSION
+	dh_auto_configure -- --wrap-mode=default \
+	    --libdir=$(LIBDIR) \
+	    --datadir=$(DATADIR) \
+	    -Dgallium-drivers=panfrost,llvmpipe,softpipe,virgl,zink \
+	    -Dvulkan-drivers= \
+	    -Dplatforms=x11,wayland \
+	    -Dopengl=true -Dgles1=enabled -Dgles2=enabled \
+	    -Degl=enabled -Dgbm=enabled -Dglx=dri -Dglvnd=enabled \
+	    -Dllvm=enabled -Dshared-llvm=enabled \
+	    -Dmesa-clc=enabled -Dinstall-mesa-clc=false \
+	    -Dpanfrost-rust=true \
+	    -Dgallium-va=disabled -Dgallium-rusticl=false -Dteflon=false \
+	    -Dvideo-codecs= \
+	    -Dzstd=enabled -Dexpat=enabled \
+	    -Dlmsensors=disabled -Dvalgrind=disabled -Dlibunwind=disabled \
+	    -Dtools= -Dbuild-tests=false \
+	    -Db_ndebug=true
+
+# Not packaged: the link-time names of the glvnd vendor libraries (only
+# libglvnd loads them, by their SONAME); the DRI interface header and its
+# pkg-config file (mesa-common-dev) and Mesa's EGL extension headers
+# (libegl1-mesa-dev), which the distribution's packages provide and which
+# depend on no particular build of the libraries. The optin build ships no
+# development files at all.
+override_dh_auto_install:
+	DESTDIR=$(TMP) meson install -C $(BUILDDIR) --no-rebuild --skip-subprojects
+	rm $(TMP)/usr/$(LIBDIR)/libEGL_mesa.so $(TMP)/usr/$(LIBDIR)/libGLX_mesa.so
+	rm $(TMP)/usr/include/GL/internal/dri_interface.h $(TMP)/usr/$(LIBDIR)/pkgconfig/dri.pc
+	rm $(TMP)/usr/include/EGL/eglext_angle.h $(TMP)/usr/include/EGL/eglmesaext.h
+ifdef OPTIN
+	rm $(TMP)/usr/include/gbm.h $(TMP)/usr/include/gbm_backend_abi.h \
+	    $(TMP)/usr/$(LIBDIR)/libgbm.so $(TMP)/usr/$(LIBDIR)/pkgconfig/gbm.pc
+	# libglvnd loads the vendor library named in the JSON file; the full
+	# path keeps it from loading the system's libEGL_mesa.so.0 when the
+	# library path does not name this directory.
+	sed -i 's,"libEGL_mesa\.so\.0","/usr/$(LIBDIR)/libEGL_mesa.so.0",' \
+	    $(TMP)/usr/$(DATADIR)/glvnd/egl_vendor.d/50_mesa.json
+	grep -q '"/usr/$(LIBDIR)/libEGL_mesa.so.0"' $(TMP)/usr/$(DATADIR)/glvnd/egl_vendor.d/50_mesa.json
+	# What a program needs in its environment to use this build (README.md):
+	# the library path for libgbm.so.1, libgallium and libGLX_mesa.so.0
+	# (programs link libgbm.so.1 themselves, and its DRI backend has to be
+	# this build's), the EGL vendor file, and the DRI stubs for X servers.
+	printf '%s\n' \
+	    'LD_LIBRARY_PATH=/usr/$(LIBDIR)' \
+	    '__EGL_VENDOR_LIBRARY_FILENAMES=/usr/$(DATADIR)/glvnd/egl_vendor.d/50_mesa.json' \
+	    'LIBGL_DRIVERS_PATH=/usr/$(LIBDIR)/dri' \
+	    > $(TMP)/usr/$(DATADIR)/env
+endif
+
+# A program built against the replacement libraries depends on this build or
+# a later one (-V): these packages have no symbols files. The optin build's
+# libraries are found through LD_LIBRARY_PATH only: they get no shlibs
+# entries and no ldconfig trigger, and their dependencies on one another stay
+# inside the package.
+ifdef OPTIN
+override_dh_makeshlibs:
+
+override_dh_shlibdeps:
+	dh_shlibdeps -l/usr/$(LIBDIR)
+else
+override_dh_makeshlibs:
+	dh_makeshlibs -V
+endif
+
+override_dh_clean:
+	dh_clean
+	rm -rf subprojects/packagecache subprojects/.wraplock
+	find subprojects -mindepth 1 -maxdepth 1 -type d ! -name packagefiles -exec rm -rf {} +

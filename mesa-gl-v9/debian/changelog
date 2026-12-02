@@ -1,0 +1,10 @@
+mesa-gl-v9 (1) unstable; urgency=medium
+
+  * Mesa's OpenGL, OpenGL ES 1.1, 2.0 and later, EGL, GLX and GBM
+    (panfrost, llvmpipe, softpipe, virgl, zink) from a Mesa tree given at
+    build time, as the distribution's binary packages (mesa-libgallium,
+    libgbm1, libgbm-dev, libegl-mesa0, libgl1-mesa-dri, libglx-mesa0) that
+    replace them, or with the build profile pkg.mesa-gl-v9.optin as
+    mesa-gl-v9-optin beside them.
+
+ -- lexia lim <limlexia@gmail.com>  Wed, 02 Dec 2026 20:46:55 +0900
