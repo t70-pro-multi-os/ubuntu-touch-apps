@@ -58,5 +58,5 @@ Description: PanVK Vulkan driver with Mali Valhall v9 (Mali-G57, G68, G77, G78)
  keeps OpenGL, EGL and GBM) and outside the Vulkan loader's search path: the
  manifest /usr/share/mesa-vulkan-panvk-v9/icd.d/panfrost_icd.aarch64.json is
  used only when VK_DRIVER_FILES or VK_ADD_DRIVER_FILES names it. On v9 the
- driver also wants PAN_I_WANT_A_BROKEN_VULKAN_DRIVER=1: it is not
- conformant yet.
+ driver also wants PAN_I_WANT_A_BROKEN_VULKAN_DRIVER=1: it is not a
+ conformant Vulkan implementation there.

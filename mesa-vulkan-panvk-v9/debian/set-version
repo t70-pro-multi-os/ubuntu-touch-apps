@@ -3,15 +3,18 @@
 #
 # Run in the Mesa tree, after this debian/ is copied in: puts this build's
 # entry on top of debian/changelog. The version is Mesa's own (VERSION),
-# the date and abbreviated name of the Mesa commit, and this packaging's
-# revision (the version of debian/changelog's top entry), so every Mesa
-# revision built with this packaging gets its own version, in order:
-#   27.0.0~devel+git20261201.f68fa3c5aef1+p1
+# the time and abbreviated name of the Mesa commit, and this packaging's
+# revision (the version of debian/changelog's top entry):
+#   27.0.0~devel+git<YYYYmmddHHMMSS>.<12-digit commit>+p<revision>
+# so every Mesa revision built with this packaging gets its own version,
+# ordered by commit time. The time is the commit's, to the second and in
+# UTC, so that two commits of one day sort by when they were made, not by
+# their names, whatever time zone they were made in.
 set -eu
 [ -f VERSION ] && [ -d debian ] || { echo "run in the Mesa tree" >&2; exit 1; }
 packaging=$(dpkg-parsechangelog -S Version)
 base=$(sed -e 's/-devel$/~devel/' -e 's/-rc/~rc/' VERSION)
-date=$(git log -1 --format=%cd --date=format:%Y%m%d)
+date=$(TZ=UTC0 git log -1 --format=%cd --date=format-local:%Y%m%d%H%M%S)
 short=$(git rev-parse --short=12 HEAD)
 full=$(git rev-parse HEAD)
 when=$(git log -1 --format=%cD)

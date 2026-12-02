@@ -4,6 +4,12 @@
 # the driver (every Mali generation plus the Rust compiler) with it costs
 # much time and memory, for a gain not measured on this driver.
 export DEB_BUILD_MAINT_OPTIONS = hardening=+all optimize=-lto
+# Rust at opt-level 2, as in Mesa's own optimised builds: debhelper
+# configures Meson with --buildtype=plain, for which Meson gives rustc no
+# optimisation level, and rustc's default is 0. Kraid, the compiler of the
+# driver's shaders, would be unoptimised while C and C++ get -O2 from
+# dpkg-buildflags. Meson takes RUSTFLAGS at configure time.
+export DEB_RUSTFLAGS_MAINT_APPEND = -Copt-level=2
 include /usr/share/dpkg/architecture.mk
 
 NAME := mesa-vulkan-panvk-v9
@@ -23,7 +29,8 @@ TMP := $(CURDIR)/debian/tmp
 #
 # The driver's data (drirc.d) goes under /usr/share/$(NAME), which is also
 # where it reads it from (Mesa's DATADIR); the distribution's Mesa keeps
-# /usr/share/drirc.d. Assertions stay on while v9 is being brought up.
+# /usr/share/drirc.d. Assertions are on (-Db_ndebug=false): a broken
+# invariant in the v9 code stops the program where it breaks.
 override_dh_auto_configure:
 	dh_auto_configure -- --wrap-mode=default \
 	    --libdir=$(LIBDIR) \

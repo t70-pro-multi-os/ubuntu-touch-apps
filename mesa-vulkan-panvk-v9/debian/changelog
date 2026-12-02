@@ -1,3 +1,11 @@
+mesa-vulkan-panvk-v9 (2) unstable; urgency=medium
+
+  * Rust code, Kraid among it, is built at opt-level 2.
+  * The version carries the time of the Mesa commit to the second, in UTC.
+  * debian/copyright names the files under licenses other than MIT.
+
+ -- lexia lim <limlexia@gmail.com>  Wed, 02 Dec 2026 20:45:06 +0900
+
 mesa-vulkan-panvk-v9 (1) unstable; urgency=medium
 
   * PanVK alone (libvulkan_panfrost.so, its manifest and drirc.d) from a

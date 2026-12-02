@@ -24,19 +24,22 @@ never loads this driver unless asked:
 (`VK_ADD_DRIVER_FILES` adds it to the others instead.) A system that also
 runs a different GPU stack (on Halium devices, Android's kernel driver and
 libhybris) decides per boot whether to expose it. PanVK on Valhall v9 is
-not conformant yet and wants `PAN_I_WANT_A_BROKEN_VULKAN_DRIVER=1`.
+not a conformant Vulkan implementation and wants
+`PAN_I_WANT_A_BROKEN_VULKAN_DRIVER=1`.
 
 ## Building
 
 The Mesa tree comes from elsewhere, so one packaging serves any Mesa
 revision: copy `debian/` into the tree, run `debian/set-version` there
-(the version is Mesa's, the commit's date and name, and this packaging's
-revision, e.g. `27.0.0~devel+git20261201.f68fa3c5aef1+p1`), then
-`dpkg-buildpackage -b`.
+(the version is Mesa's, the commit's time and name, and this packaging's
+revision: `27.0.0~devel+git<YYYYmmddHHMMSS>.<12-digit commit>+p<revision>`,
+the time in UTC), then `dpkg-buildpackage -b`. Rust code, Kraid among it,
+is built at opt-level 2, C and C++ with the distribution's flags (`-O2`).
 
 The build fetches what Ubuntu 26.04 lacks through Mesa's Meson wraps
 (wayland-protocols 1.50 and the Rust crates of Kraid, the Valhall
 compiler), each checked against the hash in its wrap, so it needs network
 access. LLVM, Clang, libclc and the SPIR-V translator (21) are used at build
 time only, to compile Mesa's OpenCL C kernels; the driver does not link
-them. Assertions are on while v9 is being brought up.
+them. Assertions are on: a broken invariant in the v9 code stops the
+program where it breaks.
